@@ -1,0 +1,62 @@
+[
+  {
+    "id": "winged-garden-prominent-dragonfly-iris-pond-2026-11-28",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Dragonfly and Irises",
+    "asset": "winged-garden-prominent-dragonfly-iris-pond-2026-11-28.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic",
+    "previewAzimuth": 180
+  },
+  {
+    "id": "winged-garden-prominent-dragonfly-willow-stream-2026-11-28",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Dragonflies by the Willow Stream",
+    "asset": "winged-garden-prominent-dragonfly-willow-stream-2026-11-28.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic",
+    "previewAzimuth": 130
+  },
+  {
+    "id": "winged-garden-prominent-dragonfly-lotus-garden-2026-11-28",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Dragonfly Lotus Garden",
+    "asset": "winged-garden-prominent-dragonfly-lotus-garden-2026-11-28.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic",
+    "previewAzimuth": 180
+  },
+  {
+    "id": "winged-garden-prominent-dragonfly-wildflower-meadow-2026-11-28",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Dragonflies and Meadow Flowers",
+    "asset": "winged-garden-prominent-dragonfly-wildflower-meadow-2026-11-28.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic",
+    "previewAzimuth": 130
+  },
+  {
+    "id": "winged-garden-prominent-dragonfly-moonlit-reeds-2026-11-28",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Moonlit Dragonfly Lake",
+    "asset": "winged-garden-prominent-dragonfly-moonlit-reeds-2026-11-28.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic",
+    "previewAzimuth": 130
+  }
+]
