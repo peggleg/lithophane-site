@@ -57,7 +57,8 @@ export function cylinderPreview(canvas,{thumbnail=false}={}){
   ground.scale.set(-contactExtent*2,contactExtent*2,1);
   Object.assign(contactCamera,{left:-contactExtent,right:contactExtent,top:contactExtent,bottom:-contactExtent,far:Math.max(120,size.z+20)});
   contactCamera.position.set(0,0,ground.position.z-.1);contactCamera.lookAt(0,0,ground.position.z+1);contactCamera.updateProjectionMatrix();
-  const direction=new THREE.Vector3(.8,-1.2,standOnly?.95:.72).normalize();
+  const azimuth=!standOnly&&!parts&&Number.isFinite(model?.previewAzimuth)?model.previewAzimuth*Math.PI/180:null;
+  const direction=(azimuth===null?new THREE.Vector3(.8,-1.2,standOnly?.95:.72):new THREE.Vector3(Math.cos(azimuth),Math.sin(azimuth),.72)).normalize();
   const right=new THREE.Vector3(0,0,1).cross(direction).normalize(),up=direction.clone().cross(right).normalize();
   group.updateMatrixWorld(true);
   let halfWidth=0,halfHeight=0,depth=0;const point=new THREE.Vector3();

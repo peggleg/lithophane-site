@@ -1,0 +1,62 @@
+[
+  {
+    "id": "winged-garden-prominent-monarch-flowers-2026-11-28",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Monarch Butterfly Close-Up",
+    "asset": "winged-garden-prominent-monarch-flowers-2026-11-28.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic",
+    "previewAzimuth": 180
+  },
+  {
+    "id": "winged-garden-prominent-swallowtail-lavender-2026-11-28",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Swallowtails and Lavender",
+    "asset": "winged-garden-prominent-swallowtail-lavender-2026-11-28.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic",
+    "previewAzimuth": 180
+  },
+  {
+    "id": "winged-garden-prominent-morpho-orchids-2026-11-28",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Morpho Butterflies and Orchids",
+    "asset": "winged-garden-prominent-morpho-orchids-2026-11-28.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic",
+    "previewAzimuth": 180
+  },
+  {
+    "id": "winged-garden-prominent-butterfly-wreath-2026-11-28",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Butterfly Flower Garland",
+    "asset": "winged-garden-prominent-butterfly-wreath-2026-11-28.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic",
+    "previewAzimuth": 180
+  },
+  {
+    "id": "winged-garden-prominent-peacock-cosmos-2026-11-28",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Peacock Butterflies and Cosmos",
+    "asset": "winged-garden-prominent-peacock-cosmos-2026-11-28.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic",
+    "previewAzimuth": 120
+  }
+]

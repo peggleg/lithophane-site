@@ -35,7 +35,7 @@ function generate(){
   const {cols,rows}=cylinderImageGrid(settings);
   const [full,grid]=await Promise.all([cylinderArtwork(design,1536,512,settings.brightness),cylinderArtwork(design,cols,rows,settings.brightness)]);
   if(token!==revision)return;art=full;drawArt(full);
-  const w=workerFor(token);w.onmessage=({data})=>{if(token!==revision)return;if(data.error){stop();$('feedback').textContent=data.error;return;}model=data.model;stop();preview.setModel(model);
+  const w=workerFor(token);w.onmessage=({data})=>{if(token!==revision)return;if(data.error){stop();$('feedback').textContent=data.error;return;}model=data.model;model.previewAzimuth=design.previewAzimuth;stop();preview.setModel(model);
    $('dimensions').textContent=`Cylinder: 90 mm diameter × ${settings.height} mm · ${cylinderStands.find(s=>s.id===settings.stand).name} · ${model.seatZ} mm elevation`;
    $('assembly-note').textContent=model.note;
    $('feedback').textContent='Design ready. Rotate the model to inspect the full landscape.';
