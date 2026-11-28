@@ -4727,5 +4727,93 @@
     "rows": 1,
     "orientation": "landscape",
     "seamMode": "periodic"
+  },
+  {
+    "id": "winged-garden-monarch-meadow-2026-11-28",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Monarch Meadow",
+    "asset": "winged-garden-monarch-meadow-2026-11-28.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic"
+  },
+  {
+    "id": "winged-garden-butterfly-garden-2026-11-28",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Swallowtail Rose Garden",
+    "asset": "winged-garden-butterfly-garden-2026-11-28.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic"
+  },
+  {
+    "id": "winged-garden-butterfly-rainforest-2026-11-28",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Rainforest Butterfly Falls",
+    "asset": "winged-garden-butterfly-rainforest-2026-11-28.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic"
+  },
+  {
+    "id": "winged-garden-dragonfly-pond-2026-11-28",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Dragonflies over the Lily Pond",
+    "asset": "winged-garden-dragonfly-pond-2026-11-28.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic"
+  },
+  {
+    "id": "winged-garden-dragonfly-sunrise-2026-11-28",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Dragonflies in the Morning Mist",
+    "asset": "winged-garden-dragonfly-sunrise-2026-11-28.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic"
+  },
+  {
+    "id": "winged-garden-dragonfly-lanterns-2026-11-28",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Dragonflies in the Moonlit Garden",
+    "asset": "winged-garden-dragonfly-lanterns-2026-11-28.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic"
+  },
+  {
+    "id": "winged-garden-bees-wildflowers-2026-11-28",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Bumblebees and Wildflowers",
+    "asset": "winged-garden-bees-wildflowers-2026-11-28.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic"
+  },
+  {
+    "id": "winged-garden-moths-moonflowers-2026-11-28",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Luna Moths and Moonflowers",
+    "asset": "winged-garden-moths-moonflowers-2026-11-28.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic"
   }
 ]
