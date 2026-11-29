@@ -7,7 +7,7 @@ import {cylinderCatalogue,cylinderCollections} from '../src/cylinder-catalogue.j
 import baseline from '../src/fixtures/cylinder-insects-baseline-2026-11-28.json' with {type:'json'};
 import additions from '../src/fixtures/cylinder-insects-2026-11-28.json' with {type:'json'};
 test('winged insect cylinder collection adds eight panoramas while preserving all previous pictures and mappings',()=>{
- assert.deepEqual(seasonalDesigns,baseline.flat);
+ assert.deepEqual(seasonalDesigns.slice(0,baseline.flat.length),baseline.flat);
  assert.deepEqual(cylinderCatalogue.slice(0,baseline.cylinders.length),baseline.cylinders);
  assert.deepEqual(cylinderCollections.slice(0,baseline.collections.length),baseline.collections);
  for(const [file,sha] of Object.entries(baseline.assets))assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),sha,file);

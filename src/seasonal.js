@@ -1,3 +1,13 @@
+import daily20261129_0 from './assets/seasonal-daily-christmas-snow-globe-lighthouse-flat-2026-11-29.png';
+import daily20261129_1 from './assets/seasonal-daily-easter-mill-wheel-easter-basket-flat-2026-11-29.png';
+import daily20261129_2 from './assets/seasonal-daily-halloween-pumpkin-observatory-flat-2026-11-29.png';
+import daily20261129_3 from './assets/seasonal-daily-valentine-birdcage-of-paper-roses-flat-2026-11-29.png';
+import daily20261129_4 from './assets/seasonal-daily-newyear-midnight-observatory-pond-flat-2026-11-29.png';
+import daily20261129_5 from './assets/seasonal-daily-mother-wildflower-teapot-window-flat-2026-11-29.png';
+import daily20261129_6 from './assets/seasonal-daily-father-telescope-above-the-mountains-flat-2026-11-29.png';
+import daily20261129_7 from './assets/seasonal-daily-thanksgiving-acorn-squash-and-harvest-loaf-flat-2026-11-29.png';
+import daily20261129_8 from './assets/seasonal-daily-gonk-the-leaf-boat-gonk-flat-2026-11-29.png';
+import daily20261129_9 from './assets/seasonal-daily-animals-binturong-on-a-mossy-branch-flat-2026-11-29.png';
 import daily20261128_0 from './assets/seasonal-daily-christmas-sleigh-beneath-the-fir-flat-2026-11-28.png';
 import daily20261128_1 from './assets/seasonal-daily-easter-eggs-beside-the-spring-bridge-flat-2026-11-28.png';
 import daily20261128_2 from './assets/seasonal-daily-halloween-the-witchs-apothecary-flat-2026-11-28.png';
@@ -306,6 +316,16 @@ import {seasonalDesigns,sampleSize,artworkCell} from './postcards.js';
 export {seasonalDesigns} from './postcards.js';
 
 const atlases={
+ 'daily-christmas-snow-globe-lighthouse-flat-2026-11-29':daily20261129_0,
+ 'daily-easter-mill-wheel-easter-basket-flat-2026-11-29':daily20261129_1,
+ 'daily-halloween-pumpkin-observatory-flat-2026-11-29':daily20261129_2,
+ 'daily-valentine-birdcage-of-paper-roses-flat-2026-11-29':daily20261129_3,
+ 'daily-newyear-midnight-observatory-pond-flat-2026-11-29':daily20261129_4,
+ 'daily-mother-wildflower-teapot-window-flat-2026-11-29':daily20261129_5,
+ 'daily-father-telescope-above-the-mountains-flat-2026-11-29':daily20261129_6,
+ 'daily-thanksgiving-acorn-squash-and-harvest-loaf-flat-2026-11-29':daily20261129_7,
+ 'daily-gonk-the-leaf-boat-gonk-flat-2026-11-29':daily20261129_8,
+ 'daily-animals-binturong-on-a-mossy-branch-flat-2026-11-29':daily20261129_9,
  'daily-christmas-sleigh-beneath-the-fir-flat-2026-11-28':daily20261128_0,
  'daily-easter-eggs-beside-the-spring-bridge-flat-2026-11-28':daily20261128_1,
  'daily-halloween-the-witchs-apothecary-flat-2026-11-28':daily20261128_2,

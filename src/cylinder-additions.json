@@ -4935,5 +4935,115 @@
     "orientation": "landscape",
     "seamMode": "periodic",
     "previewAzimuth": 130
+  },
+  {
+    "id": "daily-christmas-polar-solstice-railway-cylinder-2026-11-29",
+    "collection": "christmas",
+    "season": "Christmas",
+    "name": "Polar Solstice Railway",
+    "asset": "daily-christmas-polar-solstice-railway-cylinder-2026-11-29.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic"
+  },
+  {
+    "id": "daily-easter-daffodil-river-and-easter-mill-cylinder-2026-11-29",
+    "collection": "easter",
+    "season": "Easter",
+    "name": "Daffodil River and Easter Mill",
+    "asset": "daily-easter-daffodil-river-and-easter-mill-cylinder-2026-11-29.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic"
+  },
+  {
+    "id": "daily-halloween-moonlit-lantern-garden-cylinder-2026-11-29",
+    "collection": "halloween",
+    "season": "Halloween",
+    "name": "Moonlit Lantern Garden",
+    "asset": "daily-halloween-moonlit-lantern-garden-cylinder-2026-11-29.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic"
+  },
+  {
+    "id": "daily-valentine-moonlit-heart-topiary-cylinder-2026-11-29",
+    "collection": "valentine",
+    "season": "Valentine’s Day",
+    "name": "Moonlit Heart Topiary",
+    "asset": "daily-valentine-moonlit-heart-topiary-cylinder-2026-11-29.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic"
+  },
+  {
+    "id": "daily-newyear-midnight-lantern-harbour-cylinder-2026-11-29",
+    "collection": "newyear",
+    "season": "New Year",
+    "name": "Midnight Lantern Harbour",
+    "asset": "daily-newyear-midnight-lantern-harbour-cylinder-2026-11-29.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic"
+  },
+  {
+    "id": "daily-mother-magnolia-glasshouse-paths-cylinder-2026-11-29",
+    "collection": "mother",
+    "season": "Mother’s Day",
+    "name": "Magnolia Glasshouse Paths",
+    "asset": "daily-mother-magnolia-glasshouse-paths-cylinder-2026-11-29.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic"
+  },
+  {
+    "id": "daily-father-alpine-lakeside-railway-cylinder-2026-11-29",
+    "collection": "father",
+    "season": "Father’s Day",
+    "name": "Alpine Lakeside Railway",
+    "asset": "daily-father-alpine-lakeside-railway-cylinder-2026-11-29.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic"
+  },
+  {
+    "id": "daily-thanksgiving-harvest-orchard-and-wheat-fields-cylinder-2026-11-29",
+    "collection": "thanksgiving",
+    "season": "Thanksgiving",
+    "name": "Harvest Orchard and Wheat Fields",
+    "asset": "daily-thanksgiving-harvest-orchard-and-wheat-fields-cylinder-2026-11-29.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic"
+  },
+  {
+    "id": "daily-gonk-moonlit-mushroom-garden-gonks-cylinder-2026-11-29",
+    "collection": "gonk",
+    "season": "Gonk",
+    "name": "Moonlit Mushroom Garden Gonks",
+    "asset": "daily-gonk-moonlit-mushroom-garden-gonks-cylinder-2026-11-29.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic"
+  },
+  {
+    "id": "daily-animals-binturong-rainforest-stream-cylinder-2026-11-29",
+    "collection": "animals",
+    "season": "Animals",
+    "name": "Binturong Rainforest Stream",
+    "asset": "daily-animals-binturong-rainforest-stream-cylinder-2026-11-29.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "periodic"
   }
 ]
