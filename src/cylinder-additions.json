@@ -5095,5 +5095,55 @@
     "row": 0,
     "rows": 1,
     "orientation": "landscape"
+  },
+  {
+    "id": "gingerbread-railway-2026-11-30",
+    "collection": "gingerbread",
+    "season": "Gingerbread",
+    "name": "Gingerbread Railway",
+    "asset": "gingerbread-railway-2026-11-30.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "gingerbread-sleigh-2026-11-30",
+    "collection": "gingerbread",
+    "season": "Gingerbread",
+    "name": "Moonlight Sleigh Ride",
+    "asset": "gingerbread-sleigh-2026-11-30.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "gingerbread-band-2026-11-30",
+    "collection": "gingerbread",
+    "season": "Gingerbread",
+    "name": "Gingerbread Christmas Band",
+    "asset": "gingerbread-band-2026-11-30.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "gingerbread-tree-2026-11-30",
+    "collection": "gingerbread",
+    "season": "Gingerbread",
+    "name": "Decorating the Christmas Tree",
+    "asset": "gingerbread-tree-2026-11-30.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "gingerbread-candy-2026-11-30",
+    "collection": "gingerbread",
+    "season": "Gingerbread",
+    "name": "Candy Festival",
+    "asset": "gingerbread-candy-2026-11-30.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
   }
 ]
