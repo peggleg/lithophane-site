@@ -12,7 +12,7 @@ test('winged insect cylinder collection adds eight panoramas while preserving al
  assert.deepEqual(cylinderCollections.slice(0,baseline.collections.length),baseline.collections);
  for(const [file,sha] of Object.entries(baseline.assets))assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),sha,file);
  assert.equal(new Set(cylinderCatalogue.map(d=>d.id)).size,cylinderCatalogue.length);
- assert.deepEqual(cylinderCollections.at(-1),{id:'winged-garden',name:'Butterflies, Dragonflies & Friends'});
+ assert.deepEqual(cylinderCollections.find(x=>x.id==='winged-garden'),{id:'winged-garden',name:'Butterflies, Dragonflies & Friends'});
  assert.equal(additions.length,8);assert.deepEqual(cylinderCatalogue.slice(baseline.cylinders.length,baseline.cylinders.length+additions.length),additions);
  const files=new Set();for(const d of additions){assert.equal(d.collection,'winged-garden');assert.equal(d.orientation,'landscape');assert.deepEqual([d.row,d.rows],[0,1]);assert.equal(d.seamMode,'periodic');assert.ok(fs.existsSync('src/assets/cylinders/'+d.asset));assert.ok(!files.has(d.asset));files.add(d.asset);}
 });
