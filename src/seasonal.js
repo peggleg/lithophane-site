@@ -1,3 +1,13 @@
+import daily20261201_0 from './assets/seasonal-daily-christmas-december-first-flat-2026-12-01.png';
+import daily20261201_1 from './assets/seasonal-daily-easter-december-first-flat-2026-12-01.png';
+import daily20261201_2 from './assets/seasonal-daily-halloween-december-first-flat-2026-12-01.png';
+import daily20261201_3 from './assets/seasonal-daily-valentine-december-first-flat-2026-12-01.png';
+import daily20261201_4 from './assets/seasonal-daily-newyear-december-first-flat-2026-12-01.png';
+import daily20261201_5 from './assets/seasonal-daily-mother-december-first-flat-2026-12-01.png';
+import daily20261201_6 from './assets/seasonal-daily-father-december-first-flat-2026-12-01.png';
+import daily20261201_7 from './assets/seasonal-daily-thanksgiving-december-first-flat-2026-12-01.png';
+import daily20261201_8 from './assets/seasonal-daily-gonk-december-first-flat-2026-12-01.png';
+import daily20261201_9 from './assets/seasonal-daily-animals-okapi-forest-flat-2026-12-01.png';
 import daily20261129_0 from './assets/seasonal-daily-christmas-snow-globe-lighthouse-flat-2026-11-29.png';
 import daily20261129_1 from './assets/seasonal-daily-easter-mill-wheel-easter-basket-flat-2026-11-29.png';
 import daily20261129_2 from './assets/seasonal-daily-halloween-pumpkin-observatory-flat-2026-11-29.png';
@@ -316,6 +326,17 @@ import {seasonalDesigns,sampleSize,artworkCell} from './postcards.js';
 export {seasonalDesigns} from './postcards.js';
 
 const atlases={
+ 'daily-christmas-december-first-flat-2026-12-01':daily20261201_0,
+ 'daily-easter-december-first-flat-2026-12-01':daily20261201_1,
+ 'daily-halloween-december-first-flat-2026-12-01':daily20261201_2,
+ 'daily-valentine-december-first-flat-2026-12-01':daily20261201_3,
+ 'daily-newyear-december-first-flat-2026-12-01':daily20261201_4,
+ 'daily-mother-december-first-flat-2026-12-01':daily20261201_5,
+ 'daily-father-december-first-flat-2026-12-01':daily20261201_6,
+ 'daily-thanksgiving-december-first-flat-2026-12-01':daily20261201_7,
+ 'daily-gonk-december-first-flat-2026-12-01':daily20261201_8,
+ 'daily-animals-okapi-forest-flat-2026-12-01':daily20261201_9,
+
  'daily-christmas-snow-globe-lighthouse-flat-2026-11-29':daily20261129_0,
  'daily-easter-mill-wheel-easter-basket-flat-2026-11-29':daily20261129_1,
  'daily-halloween-pumpkin-observatory-flat-2026-11-29':daily20261129_2,

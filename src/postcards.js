@@ -1,3 +1,4 @@
+import daily20261201 from './fixtures/seasonal-additions-2026-12-01-daily.json' with {type:'json'};
 import daily20261129 from './fixtures/seasonal-additions-2026-11-29-daily.json' with {type:'json'};
 import daily20261128 from './fixtures/seasonal-additions-2026-11-28-daily.json' with {type:'json'};
 import daily20261127 from './fixtures/seasonal-additions-2026-11-27-daily.json' with {type:'json'};
@@ -1722,6 +1723,7 @@ export const seasonalDesigns=[
  ...daily20261127,
  ...daily20261128,
  ...daily20261129,
+ ...daily20261201,
 ];
 export function sampleSize(design){return postcardSize(design.orientation);}
 
