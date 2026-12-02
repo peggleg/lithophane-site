@@ -5245,5 +5245,536 @@
     "row": 0,
     "rows": 1,
     "orientation": "landscape"
+  },
+  {
+    "id": "christmas-new-panorama-1-2026-12-02",
+    "collection": "christmas",
+    "season": "Christmas",
+    "name": "Christmas — Panorama 1",
+    "asset": "christmas-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "christmas-new-panorama-2-2026-12-02",
+    "collection": "christmas",
+    "season": "Christmas",
+    "name": "Christmas — Panorama 2",
+    "asset": "christmas-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "easter-new-panorama-1-2026-12-02",
+    "collection": "easter",
+    "season": "Easter",
+    "name": "Easter — Panorama 1",
+    "asset": "easter-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "easter-new-panorama-2-2026-12-02",
+    "collection": "easter",
+    "season": "Easter",
+    "name": "Easter — Panorama 2",
+    "asset": "easter-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "halloween-new-panorama-1-2026-12-02",
+    "collection": "halloween",
+    "season": "Halloween",
+    "name": "Halloween — Panorama 1",
+    "asset": "halloween-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "halloween-new-panorama-2-2026-12-02",
+    "collection": "halloween",
+    "season": "Halloween",
+    "name": "Halloween — Panorama 2",
+    "asset": "halloween-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "valentine-new-panorama-1-2026-12-02",
+    "collection": "valentine",
+    "season": "Valentine’s Day",
+    "name": "Valentine’s Day — Panorama 1",
+    "asset": "valentine-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "valentine-new-panorama-2-2026-12-02",
+    "collection": "valentine",
+    "season": "Valentine’s Day",
+    "name": "Valentine’s Day — Panorama 2",
+    "asset": "valentine-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "newyear-new-panorama-1-2026-12-02",
+    "collection": "newyear",
+    "season": "New Year 2027",
+    "name": "New Year — Panorama 1",
+    "asset": "newyear-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "newyear-new-panorama-2-2026-12-02",
+    "collection": "newyear",
+    "season": "New Year 2027",
+    "name": "New Year — Panorama 2",
+    "asset": "newyear-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "mother-new-panorama-1-2026-12-02",
+    "collection": "mother",
+    "season": "Mother’s Day",
+    "name": "Mother’s Day — Panorama 1",
+    "asset": "mother-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "mother-new-panorama-2-2026-12-02",
+    "collection": "mother",
+    "season": "Mother’s Day",
+    "name": "Mother’s Day — Panorama 2",
+    "asset": "mother-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "father-new-panorama-1-2026-12-02",
+    "collection": "father",
+    "season": "Father’s Day",
+    "name": "Father’s Day — Panorama 1",
+    "asset": "father-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "father-new-panorama-2-2026-12-02",
+    "collection": "father",
+    "season": "Father’s Day",
+    "name": "Father’s Day — Panorama 2",
+    "asset": "father-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "thanksgiving-new-panorama-1-2026-12-02",
+    "collection": "thanksgiving",
+    "season": "Thanksgiving",
+    "name": "Thanksgiving — Panorama 1",
+    "asset": "thanksgiving-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "thanksgiving-new-panorama-2-2026-12-02",
+    "collection": "thanksgiving",
+    "season": "Thanksgiving",
+    "name": "Thanksgiving — Panorama 2",
+    "asset": "thanksgiving-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "gonk-new-panorama-1-2026-12-02",
+    "collection": "gonk",
+    "season": "Gonk",
+    "name": "Gonk — Panorama 1",
+    "asset": "gonk-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "gonk-new-panorama-2-2026-12-02",
+    "collection": "gonk",
+    "season": "Gonk",
+    "name": "Gonk — Panorama 2",
+    "asset": "gonk-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "animals-new-panorama-1-2026-12-02",
+    "collection": "animals",
+    "season": "Animals",
+    "name": "Animals — Panorama 1",
+    "asset": "animals-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "animals-new-panorama-2-2026-12-02",
+    "collection": "animals",
+    "season": "Animals",
+    "name": "Animals — Panorama 2",
+    "asset": "animals-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "cartoons-new-panorama-1-2026-12-02",
+    "collection": "cartoons",
+    "season": "Cartoons",
+    "name": "Cartoons — Panorama 1",
+    "asset": "cartoons-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "cartoons-new-panorama-2-2026-12-02",
+    "collection": "cartoons",
+    "season": "Cartoons",
+    "name": "Cartoons — Panorama 2",
+    "asset": "cartoons-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "gaming-new-panorama-1-2026-12-02",
+    "collection": "gaming",
+    "season": "Gaming",
+    "name": "Gaming — Panorama 1",
+    "asset": "gaming-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "gaming-new-panorama-2-2026-12-02",
+    "collection": "gaming",
+    "season": "Gaming",
+    "name": "Gaming — Panorama 2",
+    "asset": "gaming-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "kids-tv-new-panorama-1-2026-12-02",
+    "collection": "kids-tv",
+    "season": "Kids TV Shows",
+    "name": "Kids TV Shows — Panorama 1",
+    "asset": "kids-tv-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "kids-tv-new-panorama-2-2026-12-02",
+    "collection": "kids-tv",
+    "season": "Kids TV Shows",
+    "name": "Kids TV Shows — Panorama 2",
+    "asset": "kids-tv-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "christmas-movies-new-panorama-1-2026-12-02",
+    "collection": "christmas-movies",
+    "season": "Christmas Movies",
+    "name": "Christmas Movies — Panorama 1",
+    "asset": "christmas-movies-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "christmas-movies-new-panorama-2-2026-12-02",
+    "collection": "christmas-movies",
+    "season": "Christmas Movies",
+    "name": "Christmas Movies — Panorama 2",
+    "asset": "christmas-movies-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "movies-new-panorama-1-2026-12-02",
+    "collection": "movies",
+    "season": "Movies",
+    "name": "Movies — Panorama 1",
+    "asset": "movies-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "movies-new-panorama-2-2026-12-02",
+    "collection": "movies",
+    "season": "Movies",
+    "name": "Movies — Panorama 2",
+    "asset": "movies-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "sport-new-panorama-1-2026-12-02",
+    "collection": "sport",
+    "season": "Sport",
+    "name": "Sport — Panorama 1",
+    "asset": "sport-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "sport-new-panorama-2-2026-12-02",
+    "collection": "sport",
+    "season": "Sport",
+    "name": "Sport — Panorama 2",
+    "asset": "sport-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "snoopy-new-panorama-2-2026-12-02",
+    "collection": "snoopy",
+    "season": "Snoopy",
+    "name": "Snoopy — Panorama 2",
+    "asset": "snoopy-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "narrow"
+  },
+  {
+    "id": "fantasy-new-panorama-1-2026-12-02",
+    "collection": "fantasy",
+    "season": "Fantasy Worlds",
+    "name": "Fantasy Worlds — Panorama 1",
+    "asset": "fantasy-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "fantasy-new-panorama-2-2026-12-02",
+    "collection": "fantasy",
+    "season": "Fantasy Worlds",
+    "name": "Fantasy Worlds — Panorama 2",
+    "asset": "fantasy-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "vehicles-new-panorama-1-2026-12-02",
+    "collection": "vehicles",
+    "season": "Vehicles",
+    "name": "Vehicles — Panorama 1",
+    "asset": "vehicles-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "vehicles-new-panorama-2-2026-12-02",
+    "collection": "vehicles",
+    "season": "Vehicles",
+    "name": "Vehicles — Panorama 2",
+    "asset": "vehicles-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "space-new-panorama-1-2026-12-02",
+    "collection": "space",
+    "season": "Space Exploration",
+    "name": "Space Exploration — Panorama 1",
+    "asset": "space-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "space-new-panorama-2-2026-12-02",
+    "collection": "space",
+    "season": "Space Exploration",
+    "name": "Space Exploration — Panorama 2",
+    "asset": "space-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "underwater-new-panorama-1-2026-12-02",
+    "collection": "underwater",
+    "season": "Underwater Life",
+    "name": "Underwater Life — Panorama 1",
+    "asset": "underwater-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "underwater-new-panorama-2-2026-12-02",
+    "collection": "underwater",
+    "season": "Underwater Life",
+    "name": "Underwater Life — Panorama 2",
+    "asset": "underwater-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "superheroes-new-panorama-1-2026-12-02",
+    "collection": "superheroes",
+    "season": "Superheroes",
+    "name": "Superheroes — Panorama 1",
+    "asset": "superheroes-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "superheroes-new-panorama-2-2026-12-02",
+    "collection": "superheroes",
+    "season": "Superheroes",
+    "name": "Superheroes — Panorama 2",
+    "asset": "superheroes-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "tv-comedy-new-panorama-1-2026-12-02",
+    "collection": "tv-comedy",
+    "season": "TV Comedy",
+    "name": "TV Comedy — Panorama 1",
+    "asset": "tv-comedy-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "tv-comedy-new-panorama-2-2026-12-02",
+    "collection": "tv-comedy",
+    "season": "TV Comedy",
+    "name": "TV Comedy — Panorama 2",
+    "asset": "tv-comedy-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "highland-cows-new-panorama-1-2026-12-02",
+    "collection": "highland-cows",
+    "season": "Highland Cows",
+    "name": "Highland Cows — Panorama 1",
+    "asset": "highland-cows-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "highland-cows-new-panorama-2-2026-12-02",
+    "collection": "highland-cows",
+    "season": "Highland Cows",
+    "name": "Highland Cows — Panorama 2",
+    "asset": "highland-cows-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "capybaras-new-panorama-1-2026-12-02",
+    "collection": "capybaras",
+    "season": "Capybaras",
+    "name": "Capybaras — Panorama 1",
+    "asset": "capybaras-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "capybaras-new-panorama-2-2026-12-02",
+    "collection": "capybaras",
+    "season": "Capybaras",
+    "name": "Capybaras — Panorama 2",
+    "asset": "capybaras-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "winged-garden-new-panorama-1-2026-12-02",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Butterflies, Dragonflies & Friends — Panorama 1",
+    "asset": "winged-garden-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "winged-garden-new-panorama-2-2026-12-02",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "Butterflies, Dragonflies & Friends — Panorama 2",
+    "asset": "winged-garden-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "gingerbread-new-panorama-1-2026-12-02",
+    "collection": "gingerbread",
+    "season": "Gingerbread",
+    "name": "Gingerbread — Panorama 1",
+    "asset": "gingerbread-new-panorama-1-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "gingerbread-new-panorama-2-2026-12-02",
+    "collection": "gingerbread",
+    "season": "Gingerbread",
+    "name": "Gingerbread — Panorama 2",
+    "asset": "gingerbread-new-panorama-2-2026-12-02.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
   }
 ]
