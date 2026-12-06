@@ -17,7 +17,7 @@ export const cylinderStands=Object.freeze([
  {id:'tall-tripod',name:'Three-leg stand',group:'Elevated',height:85,colour:'#c5a37c',style:'tripod'},
  {id:'tall-woodland',name:'Winter woodland pedestal',group:'Elevated',height:85,colour:'#e9dfcc',style:'woodland'},
 ]);
-export const cylinderDefaults=Object.freeze({kind:'cylinder',printer:'a1-mini',stand:'desktop-plain',lightSource:'tealight',detail:'standard',height:94,min:.8,max:3,fitDiameter:39,tripodPegWidth:10.5,brightness:0,rotation:0});
+export const cylinderDefaults=Object.freeze({kind:'cylinder',printer:'a1-mini',stand:'desktop-plain',lightSource:'tealight',detail:'standard',height:94,min:.8,max:3,fitDiameter:39,tripodPegWidth:10.5,brightness:0,invert:false,rotation:0});
 export function cylinderImageGrid(settings){
  const p=cylinderSettings(settings),fine=p.detail==='fine';
  return {cols:fine?768:512,rows:Math.round(p.height/(fine?0.367:0.55))+1};
@@ -26,6 +26,7 @@ export function cylinderSettings(input={}){
  const p={...cylinderDefaults,...input,kind:'cylinder'};p.printer=printerKey(p);
  if(!cylinderStands.some(s=>s.id===p.stand))throw Error('Choose one of the eight stands.');
  const fit=cylinderLightFits[p.lightSource];if(!fit)throw Error('Choose an LED light source.');
+ if(typeof p.invert!=='boolean')throw Error('Choose a valid inversion setting.');
  if(!['standard','fine'].includes(p.detail))throw Error('Choose standard or fine detail.');
  if(input.fitDiameter===undefined)p.fitDiameter=fit.recessDiameter;
  if(![p.height,p.min,p.max,p.fitDiameter,p.brightness,p.rotation].every(Number.isFinite)||p.height<70||p.height>Math.min(150,printLimit(p))||p.min<.8||p.max>3||p.max<p.min||p.fitDiameter<fit.minDiameter||p.fitDiameter>fit.maxDiameter||Math.abs(p.brightness)>40||p.rotation<0||p.rotation>360)throw Error(`Use height 70–150 mm, wall thickness 0.8–3 mm and ${fit.name} clearance diameter ${fit.minDiameter}–${fit.maxDiameter} mm.`);
