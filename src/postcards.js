@@ -1686,7 +1686,7 @@ const daily20261116=[
   }
 ];
 
-export const seasonalDesigns=[
+const allSeasonalDesigns=[
  ...originalDesigns.map(d=>({...d,atlas:'original',orientation:'portrait'})),
  ...newPortraits.flatMap(([atlas,season,designs])=>designs.map(([id,name,description],i)=>({id,name,description,season,atlas,column:i%2,row:Math.floor(i/2),orientation:'portrait'}))),
  ...landscapeGroups.flatMap(([atlas,designs])=>designs.map(([id,season,name,description],i)=>({id,name,description,season,atlas,column:i%2,row:Math.floor(i/2),orientation:'landscape'}))),
@@ -1725,6 +1725,8 @@ export const seasonalDesigns=[
  ...daily20261129,
  ...daily20261201,
 ];
+const removedFlatSections=new Set(["Animals", "Capybaras", "Cartoons", "Fantasy Worlds", "Gaming", "Highland Cows", "Space Exploration", "Superheroes", "TV Comedy", "Underwater Life", "Vehicles"]);
+export const seasonalDesigns=allSeasonalDesigns.filter(design=>!removedFlatSections.has(design.season));
 export function sampleSize(design){return postcardSize(design.orientation);}
 
 export function artworkCell(design,imageWidth,imageHeight){
