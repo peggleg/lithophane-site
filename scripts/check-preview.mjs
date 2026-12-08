@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {builtPages} from '../src/pages.js';
 const dir='dist-preview',html=fs.readFileSync(`${dir}/index.html`,'utf8'),headers=fs.readFileSync(`${dir}/_headers`,'utf8');
 assert.match(html,/<meta name="robots" content="noindex, nofollow"/);
 assert.ok(!html.includes('rel="canonical"'));assert.ok(!html.includes('property="og:url"'));
@@ -11,7 +12,7 @@ assert.ok(headers.includes('sha256-'+createHash('sha256').update(schema).digest(
 for(const match of html.matchAll(/(?:src|href)="(\/(?:assets\/[^"\s]+|favicon\.svg))"/g))assert.ok(fs.existsSync(dir+match[1]),`Missing asset ${match[1]}`);
 console.log('Preview indexing policy, root assets, sitemap omission and CSP hash passed.');
 
-for(const page of ['index.html','cylinders/index.html','hooks/index.html','lithophane/index.html','stained-glass/index.html','colouring-postcards/index.html','folding-fan/index.html','nameplates/index.html','keyrings/index.html','clickers/index.html','desk/index.html','coasters/index.html','kitchen/index.html','bathroom/index.html','mounts/index.html','pegboards/index.html','seeds/index.html','crochet/index.html','games/index.html']){
+for(const page of builtPages.map(p=>p.html)){
  const content=fs.readFileSync(`${dir}/${page}`,'utf8');
  assert.ok(!/japandi/i.test(content));assert.match(content,/A1 mini is selected by default; choose the optional 256 mm printer size/);
  assert.match(content,/<meta name="robots" content="noindex, nofollow"/);
