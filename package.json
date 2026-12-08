@@ -15,7 +15,7 @@
     "pages:deploy:preview": "npm run build:preview && npm run check:preview && npx --yes wrangler@4.151.1 pages deploy dist-preview --project-name peggleg-lithophane --branch preview/lithophane",
     "check:resolution": "node scripts/validate-resolution.mjs",
     "test:browser": "node scripts/check-studio-browser.mjs",
-    "test:browser:smoke": "node scripts/run-browser-checks.mjs scripts/check-navigation-browser.mjs scripts/check-homepage-browser.mjs scripts/check-webgl-fallback-browser.mjs scripts/check-desk-browser.mjs scripts/check-product-browser.mjs scripts/check-studio-browser.mjs scripts/check-studio-layout-browser.mjs scripts/check-fan-crop-browser.mjs scripts/check-cylinder-only-browser.mjs scripts/check-hooks-browser.mjs scripts/check-ornaments-browser.mjs",
+    "test:browser:smoke": "node scripts/run-browser-checks.mjs scripts/check-navigation-browser.mjs scripts/check-homepage-browser.mjs scripts/check-webgl-fallback-browser.mjs scripts/check-stale-export-browser.mjs scripts/check-desk-browser.mjs scripts/check-product-browser.mjs scripts/check-studio-browser.mjs scripts/check-studio-layout-browser.mjs scripts/check-fan-crop-browser.mjs scripts/check-cylinder-only-browser.mjs scripts/check-hooks-browser.mjs scripts/check-ornaments-browser.mjs",
     "test:browser:all": "node scripts/run-browser-checks.mjs --all",
     "test:clickers": "node scripts/check-clicker-browser.mjs",
     "test:fan": "node scripts/check-fan-crop-browser.mjs",
