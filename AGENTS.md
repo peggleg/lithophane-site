@@ -6,7 +6,6 @@ Apply this policy to current generators and every future addition:
 - Character wall hooks and their mounts (`hooks`) use the reinforced 30% gyroid, four walls and 5/5 skins. Automatic normal supports cover curved hook undersides and the integral release leaf. Separate-colour mode packs one colour per plate; AMS mode reserves space for its prime tower.
 - Standard lightweight items: 8% gyroid sparse infill and 2 wall loops.
 - User-requested load-bearing exception: desk clamps, mounted accessories and future pegboard panels/supports use 30% gyroid, 4 wall loops, 5 top and 5 bottom layers. Use `isLoadBearingPrint` in the shared profile source. This is a conservative starting profile, not a load rating; preserve safe print orientation and require physical load/creep and latch-fatigue tests.
-- Pet bowl risers (`pet-bowl-riser`), lead wall racks (`pet-leads`) and open book stands (`reading-stand`) also use the reinforced 30% gyroid, 4 walls and 5/5 skins through `isLoadBearingPrint`; other Pets, Photography and Reading items retain ordinary 8%/2/3 settings.
 - Cupboard hinge halves and their printed M5-sized bolts/nuts use the reinforced 30% gyroid, 4 walls and 5/5 skins as per-object overrides. Cases/doors retain ordinary 8%/2/3 settings. Preserve `part.printKind` through 3MF object settings, ZIP part sidecars and filament estimates.
 - Keyrings and nameplates: 2 top layers and 2 bottom layers.
 - Lithophanes and fans: preserve their existing 4 top and 4 bottom layers.
@@ -18,8 +17,6 @@ Apply this policy to current generators and every future addition:
 Use `src/print-profile.js` as the shared source. Pass the generator kind to profile, export, filament estimate and display helpers; do not hard-code a universal skin-layer count. Keep UI, guides, 3MF settings, ZIP sidecars and estimates consistent. Confirm profile coverage in tests when adding a generator.
 
 3MF must be a complete recognised Bambu Studio project, not a generic geometry archive with an ignored JSON attachment. Keep the selected printer/0.4 mm/PLA starting profile explicit in UI and guides (A1 mini by default; Bambu A1 for the optional 256 mm size). Set minimum shell thickness to zero so it does not silently increase the requested skin-layer count. For export changes, run `npm run test:bambu-import` against the actual slicer (set `BAMBU_STUDIO_PATH`); archive JSON assertions alone do not prove import compatibility. The CLI also bypasses desktop preset inheritance. Run `scripts/check-bambu-desktop.py` in an isolated Bambu GUI test session and verify a desktop Open Project / Save Project round trip; preserve intentional process keys in `different_settings_to_system`, including each generator's skin-layer policy.
-
-- The original Circa calendar (`reading-calendar`) retains standard 8% gyroid, 2 walls and 3/3 skins, with normal automatic supports for the original pointer saddle and cap recesses. The prime tower starts off to leave room for the 168 mm date wheel on A1 mini; normal filament-change nozzle purging remains. Its fixed 176 mm spine is printed diagonally to remain within the A1 mini 170 mm per-axis allowance. Preserve four AMS filament slots and the exact original geometry.
 
 # Printer size policy
 

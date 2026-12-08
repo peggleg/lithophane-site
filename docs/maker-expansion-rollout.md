@@ -1,5 +1,7 @@
 # Maker studio redesign and approved expansion
 
+> Pets, Photography and Reading were retired in November 2026. Their products are no longer part of this roadmap.
+
 User authorization: redesign the site first, commit only to preview/lithophane and confirm Cloudflare deployment, then implement all proposed additions. Bookends are explicitly excluded. Existing generators, sample collections, compact Menu, remembered Light/Dark, printer limits and profile exceptions must remain functional. No production deployment.
 
 Stage 1: broader Design Studio identity, lively collection accents, grouped navigation, searchable actual-model catalogue, responsive editor presentation. This stage must deploy before new product functionality is enabled.
