@@ -1,7 +1,7 @@
 import {cylinderCatalogue,cylinderCollections} from '../src/cylinder-catalogue.js';
 import {chromium} from 'playwright';import fs from 'node:fs/promises';import assert from 'node:assert/strict';
 const dir='artifacts/cylinders';await fs.mkdir(dir,{recursive:true});
-const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox','--enable-unsafe-swiftshader']});
+const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox','--enable-unsafe-swiftshader']});
 try{
  const page=await browser.newPage({viewport:{width:1440,height:1100}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  const origin=process.env.CYLINDER_ORIGIN||'http://localhost:4175';await page.goto(origin+'/cylinders/');

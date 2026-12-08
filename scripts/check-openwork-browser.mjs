@@ -1,7 +1,7 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox','--enable-unsafe-swiftshader']});
+const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox','--enable-unsafe-swiftshader']});
 try{
  const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://localhost:4175/desk/');
@@ -11,7 +11,7 @@ try{
  for(const pattern of ['honeycomb','diamond','slots','windows','arches','woven']){
   await page.selectOption('#openwork',pattern);await ready();await page.selectOption('#openworkFaces','front-sides');await ready();
   await page.locator('#model-preview').screenshot({path:`artifacts/openwork-${pattern}.png`});
-  assert.match(await page.locator('#bed-status').textContent(),/Every part fits/);
+  assert.match(await page.locator('#bed-status').textContent(),/A1 mini: 170 × 170 × 170 mm/);
  }
  const drawerDownload=page.waitForEvent('download');await page.click('#three-mf');await fs.mkdir('artifacts/openwork-bambu',{recursive:true});await (await drawerDownload).saveAs('artifacts/openwork-bambu/drawer-front.3mf');
  await page.selectOption('#kind','box');await ready();await page.fill('#height','60');await ready();

@@ -8,7 +8,7 @@ import {cylinderStands} from '../src/cylinder-settings.js';
 // Run a Vite development server first (port 4176 by default).
 const origin=process.env.CYLINDER_RENDER_ORIGIN||'http://localhost:4176';
 const m=await init();m.setup();
-const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox','--enable-unsafe-swiftshader']});
+const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox','--enable-unsafe-swiftshader']});
 await fs.mkdir('artifacts/cylinders/stand-renders',{recursive:true});
 try{
  const page=await browser.newPage({viewport:{width:800,height:600},deviceScaleFactor:2}),errors=[];
