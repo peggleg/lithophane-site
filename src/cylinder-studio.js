@@ -9,11 +9,11 @@ import {cylinderOnly} from './cylinder-export.js';
 
 const $=id=>document.getElementById(id),thumbs=import.meta.glob('./assets/cylinder-stands/*.webp',{eager:true,query:'?url',import:'default'});
 let state={...cylinderDefaults},design=cylinderDesigns[0],model=null,worker=null,timer,revision=0,busy=false,art=null;
-const preview=cylinderPreview($('model-canvas'));
+let preview=null;try{preview=cylinderPreview($('model-canvas'));}catch{$('model-preview').textContent='3D preview needs WebGL. You can still generate and download your design.';}
 const picker=mountPrinterPicker(printer=>{state.printer=printer;generate();});
 const buttons=['stl','three-mf','cylinder-stl','cylinder-three-mf','stand-download','stand-three-mf','test-fit','fit-three-mf','print-guide','tripod-joint-test','tripod-legs'];
 function showLightFit(){const fit=cylinderLightFits[state.lightSource],kit=state.lightSource==='bambu001',input=$('fitDiameter');input.min=fit.minDiameter;input.max=fit.maxDiameter;input.value=state.fitDiameter;$('light-fit-help').textContent=kit?`The 59 × 8 mm kit sits in a 5 mm deep recess with a 5 mm open cable channel; it projects 3 mm above the deck. Default diameter: ${fit.recessDiameter.toFixed(1)} mm. Print the small fit cup first.`:'Default 39 mm gives 1 mm total diameter clearance. The recess is 3 mm deep. Print the small fit cup first.';}
-function showStand(value){$('stand-only').checked=value;$('lit').disabled=value;preview.setStandOnly(value);$('parts-view').checked=false;preview.setParts(false);}
+function showStand(value){$('stand-only').checked=value;$('lit').disabled=value;preview?.setStandOnly(value);$('parts-view').checked=false;preview?.setParts(false);}
 function controls(){for(const id of buttons)$(id).disabled=!model||busy;$('panorama-download').disabled=!art||busy;$('cancel').hidden=!busy;}
 function stop(){clearTimeout(timer);worker?.terminate();worker=null;busy=false;controls();}
 function workerFor(token){const w=new Worker(new URL('./cylinder-worker.js',import.meta.url),{type:'module'});worker=w;w.onerror=()=>{if(token===revision){stop();$('feedback').textContent='Could not build the design. Change a setting to retry.';}};return w;}
@@ -26,7 +26,7 @@ function drawArt(value){
 function generate(){
  const tripod=state.stand==='tall-tripod';
  for(const id of ['tripod-fit-options','tripod-joint-test','tripod-legs'])$(id).hidden=!tripod;
- const token=++revision;stop();model=null;art=null;controls();preview.setModel(null);$('dimensions').textContent='';$('filament-estimate').textContent='';$('export-status').textContent='';$('rotation-value').textContent=state.rotation+'°';
+ const token=++revision;stop();model=null;art=null;controls();preview?.setModel(null);$('dimensions').textContent='';$('filament-estimate').textContent='';$('export-status').textContent='';$('rotation-value').textContent=state.rotation+'°';
  for(const b of $('stand-gallery').children)b.setAttribute('aria-pressed',String(b.dataset.stand===state.stand));
  for(const b of document.querySelectorAll('[data-design]'))b.setAttribute('aria-pressed',String(b.dataset.design===design.id));
  let settings;try{settings={...cylinderSettings(state),designId:design.id,designName:design.name};}catch(e){$('feedback').textContent=e.message;return;}
@@ -35,7 +35,7 @@ function generate(){
   const {cols,rows}=cylinderImageGrid(settings);
   const [full,grid]=await Promise.all([cylinderArtwork(design,1536,512,settings.brightness,settings.invert),cylinderArtwork(design,cols,rows,settings.brightness,settings.invert)]);
   if(token!==revision)return;art=full;drawArt(full);
-  const w=workerFor(token);w.onmessage=({data})=>{if(token!==revision)return;if(data.error){stop();$('feedback').textContent=data.error;return;}model=data.model;model.previewAzimuth=design.previewAzimuth;stop();preview.setModel(model);
+  const w=workerFor(token);w.onmessage=({data})=>{if(token!==revision)return;if(data.error){stop();$('feedback').textContent=data.error;return;}model=data.model;model.previewAzimuth=design.previewAzimuth;stop();preview?.setModel(model);
    $('dimensions').textContent=`Cylinder: 90 mm diameter × ${settings.height} mm · ${cylinderStands.find(s=>s.id===settings.stand).name} · ${model.seatZ} mm elevation`;
    $('assembly-note').textContent=model.note;
    $('feedback').textContent='Design ready. Rotate the model to inspect the full landscape.';
@@ -70,10 +70,10 @@ $('invert').onchange=()=>{state.invert=$('invert').checked;generate();};
 $('lightSource').oninput=()=>{state.lightSource=$('lightSource').value;state.fitDiameter=cylinderLightFits[state.lightSource].recessDiameter;showLightFit();generate();};
 $('detail').onchange=()=>{state.detail=$('detail').value;generate();};
 for(const id of ['height','min','max','fitDiameter','tripodPegWidth','brightness','rotation'])$(id).oninput=()=>{state[id]=Number($(id).value);generate();};
-$('stand-only').onchange=()=>{$('lit').disabled=$('stand-only').checked;preview.setStandOnly($('stand-only').checked);};
-$('lit').onchange=()=>preview.setLit($('lit').checked);$('parts-view').onchange=()=>preview.setParts($('parts-view').checked);$('reset-view').onclick=()=>preview.reset();
+$('stand-only').onchange=()=>{$('lit').disabled=$('stand-only').checked;preview?.setStandOnly($('stand-only').checked);};
+$('lit').onchange=()=>preview?.setLit($('lit').checked);$('parts-view').onchange=()=>preview?.setParts($('parts-view').checked);$('reset-view').onclick=()=>preview?.reset();
 $('cancel').onclick=()=>{++revision;stop();model=null;art=null;controls();$('feedback').textContent='Cancelled. Change a setting to rebuild.';};
-$('reset').onclick=()=>{state={...cylinderDefaults};picker.reset();for(const id of ['height','min','max','fitDiameter','tripodPegWidth','brightness','rotation','stand','lightSource','detail'])$(id).value=state[id];showLightFit();$('invert').checked=state.invert;$('parts-view').checked=false;$('lit').checked=true;preview.setParts(false);preview.setLit(true);selectCollection('christmas');};
+$('reset').onclick=()=>{state={...cylinderDefaults};picker.reset();for(const id of ['height','min','max','fitDiameter','tripodPegWidth','brightness','rotation','stand','lightSource','detail'])$(id).value=state[id];showLightFit();$('invert').checked=state.invert;$('parts-view').checked=false;$('lit').checked=true;preview?.setParts(false);preview?.setLit(true);selectCollection('christmas');};
 function exportFile(format,{standOnly=false,cylinderOnly:onlyCylinder=false,test=false,tripodTest=false,legsOnly=false}={}){
  if(!model||busy)return;const token=revision,original=model;stop();busy=true;controls();$('export-status').textContent='Preparing your download…';
  const w=workerFor(token);const send=m=>w.postMessage({action:'export',format,model:m});
@@ -93,5 +93,5 @@ $('cylinder-stl').onclick=()=>exportFile('single-stl',{cylinderOnly:true});$('cy
 $('stand-three-mf').onclick=()=>exportFile('3mf',{standOnly:true});$('fit-three-mf').onclick=()=>exportFile('3mf',{test:true});
 $('tripod-joint-test').onclick=()=>exportFile('3mf',{tripodTest:true});$('tripod-legs').onclick=()=>exportFile('3mf',{legsOnly:true});
 $('panorama-download').onclick=()=>{if(!art||busy)return;art.canvas.toBlob(blob=>{if(blob)save([blob],'peggleg-'+design.id+'-seamless-landscape.png','image/png');},'image/png');};
-window.addEventListener('pagehide',()=>{++revision;stop();preview.dispose();});
+window.addEventListener('pagehide',()=>{++revision;stop();preview?.dispose();});
 selectCollection('christmas');
