@@ -1,11 +1,11 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
-import {pageInfo}from '../src/seo.js';
+import {builtPages, navLinks} from '../src/pages.js';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox','--enable-unsafe-swiftshader']});
 try{
  const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
- for(const route of Object.values(pageInfo).map(p=>p.path)){
-  await page.goto('http://localhost:4175/'+route);
+ for(const entry of builtPages){
+  await page.goto('http://localhost:4175/'+entry.path);
   const menu=page.getByRole('button',{name:'Menu',exact:true}),nav=page.locator('#site-navigation');
   await menu.waitFor();
   for(const width of [1440,900,390,320]){
@@ -13,13 +13,13 @@ try{
    for(const theme of ['light','dark']){
     if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('.theme-control').click();
     assert.equal(await menu.isVisible(),true);assert.equal(await nav.isVisible(),false);
-    await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');assert.equal(await nav.isVisible(),true);assert.equal(await nav.locator('a').count(),Object.keys(pageInfo).length);
+    await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');assert.equal(await nav.isVisible(),true);assert.equal(await nav.locator('a').count(),navLinks.length);
     const box=await nav.boundingBox();assert.ok(box.x>=0&&box.x+box.width<=width+1);
     const links=await nav.locator('a').all();let previous=-Infinity;for(const link of links){const r=await link.boundingBox();assert.ok(r.y>previous);previous=r.y;}
     await page.keyboard.press('Escape');assert.equal(await nav.isVisible(),false);assert.equal(await menu.evaluate(el=>el===document.activeElement),true);
     await page.keyboard.press('Enter');await page.keyboard.press('Tab');assert.equal(await nav.locator('a').first().evaluate(el=>el===document.activeElement),true);
     await page.keyboard.press('Escape');await menu.click();const openBox=await nav.boundingBox();await page.mouse.click(5,openBox.y+10);assert.equal(await nav.isVisible(),false);assert.equal(await menu.getAttribute('aria-expanded'),'false');
-    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`${route} ${width} ${theme}`);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`${entry.id} ${width} ${theme}`);
    }
   }
  }
