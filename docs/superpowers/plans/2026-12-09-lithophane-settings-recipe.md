@@ -1,6 +1,6 @@
 # Lithophane Settings Recipe Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Save and load the `/lithophane/` panel, printer and photo-adjustment settings as a local JSON recipe.
 
@@ -45,7 +45,7 @@ Each focus has an assertion in Task 2 or Task 3.
 - Consumes: the existing `#studio .controls` DOM.
 - Produces: `mountSettingsRecipe({page, fields, collect})` returning the inserted fieldset. Save builds `{format:'design-studio-recipe', version:1, page, createdAt, settings:collect()}` and downloads `<page>-settings-YYYY-MM-DD.json`.
 
-- [ ] **Step 1: Write the failing save test**
+- [x] **Step 1: Write the failing save test**
 
 Create `scripts/check-settings-recipe-browser.mjs` with a Playwright launch matching the other checks and this first test:
 
@@ -72,12 +72,12 @@ assert.ok(!('photo' in recipe.settings));
 assert.ok(!('overlay' in recipe.settings));
 ```
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `node scripts/check-settings-recipe-browser.mjs`
 Expected: FAIL because `#recipe-save` does not exist.
 
-- [ ] **Step 3: Implement the shell and save path**
+- [x] **Step 3: Implement the shell and save path**
 
 In `src/settings-recipe.js`:
 
@@ -98,12 +98,12 @@ In `src/style.css` add:
 
 Add `scripts/check-settings-recipe-browser.mjs` to `test:browser:smoke` after the stale-export check.
 
-- [ ] **Step 4: Run the save test**
+- [x] **Step 4: Run the save test**
 
 Run: `node scripts/check-settings-recipe-browser.mjs`
 Expected: PASS with the downloaded recipe assertions.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/settings-recipe.js src/main.js src/style.css scripts/check-settings-recipe-browser.mjs package.json
@@ -123,7 +123,7 @@ git commit -m "feat: add lithophane settings recipe export"
 - Consumes: `mountSettingsRecipe` from Task 1.
 - Produces: `apply(settings)` supplied by `main.js`; it returns a status string or throws `Error` with user-facing text. The shell reads at most 64 KiB and validates before calling `apply`.
 
-- [ ] **Step 1: Extend the test with load and rejection cases**
+- [x] **Step 1: Extend the test with load and rejection cases**
 
 After the save assertions:
 
@@ -141,12 +141,12 @@ assert.equal(await page.locator('#invert').isChecked(), true);
 
 Add a wrong-page recipe, an invalid-select recipe, malformed JSON and a 65 KiB file, each loaded with `setInputFiles`; assert the status contains `lithophane`, `frame`, `JSON` and `64 KiB` respectively, and that `#width` remains `120`.
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `node scripts/check-settings-recipe-browser.mjs`
 Expected: FAIL at the first load assertion because `#recipe-load` is not wired.
 
-- [ ] **Step 3: Implement load validation and the lithophane apply**
+- [x] **Step 3: Implement load validation and the lithophane apply**
 
 In `src/settings-recipe.js`:
 
@@ -171,12 +171,12 @@ In `src/main.js`, supply `apply(settings)`:
 - Call `layoutMode(); render();`.
 - Return `Settings loaded. Photos and generated files are not included.` or, when `frame==='lantern'`, `Settings loaded. Lantern photos are not included.`
 
-- [ ] **Step 4: Run the load test**
+- [x] **Step 4: Run the load test**
 
 Run: `node scripts/check-settings-recipe-browser.mjs`
 Expected: PASS, including the wrong-page, invalid-select, malformed and oversized rejections.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/settings-recipe.js src/main.js scripts/check-settings-recipe-browser.mjs
@@ -196,7 +196,7 @@ git commit -m "feat: load and validate lithophane settings recipes"
 - Consumes: the completed recipe UI and validation from Tasks 1–2.
 - Produces: mobile and error-free coverage, plus a changelog entry.
 
-- [ ] **Step 1: Add the mobile assertion**
+- [x] **Step 1: Add the mobile assertion**
 
 At the end of the browser script:
 
@@ -208,12 +208,12 @@ assert.equal(await page.locator('#recipe-load').isVisible(), true);
 assert.deepEqual(errors, []);
 ```
 
-- [ ] **Step 2: Run the full script**
+- [x] **Step 2: Run the full script**
 
 Run: `node scripts/check-settings-recipe-browser.mjs`
 Expected: PASS with no page errors and no horizontal overflow.
 
-- [ ] **Step 3: Add the changelog entry**
+- [x] **Step 3: Add the changelog entry**
 
 Under `## 2026-12-09` in `CHANGELOG.md`, add:
 
@@ -221,7 +221,7 @@ Under `## 2026-12-09` in `CHANGELOG.md`, add:
 - Added local JSON settings recipes for the lithophane studio: printer, frame, panel, crop and tone settings, with validation and no photo/model content.
 ```
 
-- [ ] **Step 4: Run the relevant checks**
+- [x] **Step 4: Run the relevant checks**
 
 Run:
 ```sh
@@ -232,7 +232,7 @@ node scripts/check-stale-export-browser.mjs
 ```
 Expected: all pass. The recipe check is already in `test:browser:smoke`, so CI runs it with the full smoke suite.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add scripts/check-settings-recipe-browser.mjs CHANGELOG.md
