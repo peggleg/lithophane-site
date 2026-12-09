@@ -88,6 +88,10 @@ Processing is local to the visitor's browser. There are no upload endpoints, ana
 - The backlit preview is an illustrative tone curve, not a calibrated prediction of filament transmission.
 - 3MF archive checks do not prove sliced toolpaths. Confirm the selected profile after import in Bambu Studio or OrcaSlicer.
 
+## Licence
+
+The original code, artwork, models and documentation are proprietary; see [LICENSE](LICENSE). Third-party components remain under their own licences; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Visitor photos and models exported from a visitor's own photo are not claimed.
+
 ## Documentation
 
 - [CHANGELOG.md](CHANGELOG.md) — recent changes and detailed feature history.
