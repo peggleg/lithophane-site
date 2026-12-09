@@ -102,8 +102,12 @@ try {
   await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.includes('64 KiB'));
   assert.equal(await page.inputValue('#width'), '120');
 
+  await page.setViewportSize({width: 390, height: 850});
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  assert.equal(await page.locator('#recipe-save').isVisible(), true);
+  assert.equal(await page.locator('#recipe-load').isVisible(), true);
   assert.deepEqual(errors, []);
-  console.log('Lithophane recipe saved, reloaded and rejected wrong-page, invalid, malformed and oversized files.');
+  console.log('Lithophane recipe saved, reloaded, rejected invalid files and fits a 390 px viewport.');
 } finally {
   await browser.close();
   await fs.rm(dir, {recursive: true, force: true});
