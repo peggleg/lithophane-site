@@ -297,9 +297,9 @@ This third-party material is not covered by the proprietary notice in
 
 ## Development-only tools
 
-Vite, Playwright, jsQR and pngjs are development and test tools. They are not
-part of the built site. Their licences are recorded in `package-lock.json` and
-in their packages.
+Vite, Playwright, Sharp, jsQR and pngjs are development and asset/test tools.
+They are not part of the built site. Their licences are recorded in
+`package-lock.json` and in their packages.
 
 ## Permission
 

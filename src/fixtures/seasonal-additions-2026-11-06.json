@@ -11,8 +11,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-christmas-the-citrus-christmas-wreath-2026-11-06.png",
-    "sha256": "722b2bbe30565044007df2b8a87a574d8c902cdfc13d15880a8f032b3e394264"
+    "asset": "src/assets/seasonal-christmas-the-citrus-christmas-wreath-2026-11-06.webp",
+    "sha256": "bdcb89df936c3754a4d1e42d453d762d1bdcb66bc4149c9fc46cf982012978f2"
   },
   {
     "id": "easter-the-porcelain-easter-egg-2026-11-06",
@@ -26,8 +26,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-easter-the-porcelain-easter-egg-2026-11-06.png",
-    "sha256": "e4c848570b2b8fa4f5bd932d90d79f17c533dbadb1b8ec64c3318322f664146e"
+    "asset": "src/assets/seasonal-easter-the-porcelain-easter-egg-2026-11-06.webp",
+    "sha256": "f5146ce029c4ef6a732caef788d51c805ebedf04d476222a4c0f504887b7efbe"
   },
   {
     "id": "halloween-the-haunted-pipe-organ-2026-11-06",
@@ -41,8 +41,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-halloween-the-haunted-pipe-organ-2026-11-06.png",
-    "sha256": "a890e8092d1955a9aaaf144548ef500448d6326651ed97dc2349bdfaf59e0b14"
+    "asset": "src/assets/seasonal-halloween-the-haunted-pipe-organ-2026-11-06.webp",
+    "sha256": "92910fe11178eed396023cc13100a32b1374bcb218438f0128f242ec33aa8ca5"
   },
   {
     "id": "valentine-the-chocolate-heart-box-2026-11-06",
@@ -56,8 +56,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-valentine-the-chocolate-heart-box-2026-11-06.png",
-    "sha256": "c7997c773ad41c4475a0de419b0026d7fd787ca6d4b466e8d0e123586677b44a"
+    "asset": "src/assets/seasonal-valentine-the-chocolate-heart-box-2026-11-06.webp",
+    "sha256": "4a25375cb24d166b9eb50aea8c066a23f2c377910dc5a97df5aa918eb42c05bc"
   },
   {
     "id": "newyear-the-midnight-astrolabe-2026-11-06",
@@ -71,8 +71,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-newyear-the-midnight-astrolabe-2026-11-06.png",
-    "sha256": "fb637dbcfdfc3d5046dfb40719ecc9a8d9c6061cce4d184ef346948cc7bfdef5"
+    "asset": "src/assets/seasonal-newyear-the-midnight-astrolabe-2026-11-06.webp",
+    "sha256": "e46038cbfba00b1e21ab000a74a943ddf78e145a63e6a3a96edd4ba4e0e9c84c"
   },
   {
     "id": "mother-the-gardener-s-watering-can-2026-11-06",
@@ -86,8 +86,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-mother-the-gardener-s-watering-can-2026-11-06.png",
-    "sha256": "a0d463567c143127582e5d53e6a1a3520084d6dc91dde86cbca0924fcd61c899"
+    "asset": "src/assets/seasonal-mother-the-gardener-s-watering-can-2026-11-06.webp",
+    "sha256": "308ad335eab746a1601954c3fdea0208c3b4794285171241162859f60d2abcd1"
   },
   {
     "id": "father-the-woodworker-s-bench-2026-11-06",
@@ -101,8 +101,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-father-the-woodworker-s-bench-2026-11-06.png",
-    "sha256": "6806629438f746754c95e5774be110cb7b2f694d9aba19c1dcdb02f9752148e2"
+    "asset": "src/assets/seasonal-father-the-woodworker-s-bench-2026-11-06.webp",
+    "sha256": "3cb1969c6fbe83649e2f640db3f91c6f1bda643aa9358d4fdea19e0b0b11157a"
   },
   {
     "id": "thanksgiving-the-harvest-table-2026-11-06",
@@ -116,7 +116,7 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-thanksgiving-the-harvest-table-2026-11-06.png",
-    "sha256": "7c1145f315eb71baed71712975276a046f66d49fd7ce5935312b3de2eec2d748"
+    "asset": "src/assets/seasonal-thanksgiving-the-harvest-table-2026-11-06.webp",
+    "sha256": "25217262cb339631d2a4dbf67d14a477bc011dd83a167232b20aa5eec0939c91"
   }
 ]

@@ -11,8 +11,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-christmas-snowbound-toymaker-2026-11-02.png",
-    "sha256": "de8557d1910c6bafdc5981894cf0bb6038c54a873cf3b60652118c630caafabd"
+    "asset": "src/assets/seasonal-christmas-snowbound-toymaker-2026-11-02.webp",
+    "sha256": "4b9abb4742144967eba2e73d1a2559322fd0df644c68b4089b92ae7f6ff723ae"
   },
   {
     "id": "easter-watermill-2026-11-02",
@@ -26,8 +26,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-easter-watermill-2026-11-02.png",
-    "sha256": "bccbbcb29ba347d91787dafcfd4d432ee1f181144976737158beb6cb1c5f49e1"
+    "asset": "src/assets/seasonal-easter-watermill-2026-11-02.webp",
+    "sha256": "c7ec650481d4d61defa234b7a07c90adf13dc6641502f57936beda267c774883"
   },
   {
     "id": "halloween-raven-belltower-2026-11-02",
@@ -41,8 +41,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-halloween-raven-belltower-2026-11-02.png",
-    "sha256": "21e79e7d755eacab2ec8d6fcb5aeab1d9ccf4a8cac584bca71e6187a75af286a"
+    "asset": "src/assets/seasonal-halloween-raven-belltower-2026-11-02.webp",
+    "sha256": "2ba396fabe5a0aac3002cade27a7d8157d9e32b79cc8bb74a44a09c0d5eb9899"
   },
   {
     "id": "valentine-tandem-canal-2026-11-02",
@@ -56,8 +56,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-valentine-tandem-canal-2026-11-02.png",
-    "sha256": "60693c7c210b8608092e13737841054dbc8e52b4bfb6b0013115dbe0312deef2"
+    "asset": "src/assets/seasonal-valentine-tandem-canal-2026-11-02.webp",
+    "sha256": "e4139b27d9acca86b9c4eea9049b4bb4cc5e8adc0e15968dd571a327b45bb041"
   },
   {
     "id": "newyear-midnight-station-2026-11-02",
@@ -71,8 +71,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-newyear-midnight-station-2026-11-02.png",
-    "sha256": "bda660a4698e4ef5d65e22424601d180c96c138521bf6a5e4b8bfacb6eb5bd68"
+    "asset": "src/assets/seasonal-newyear-midnight-station-2026-11-02.webp",
+    "sha256": "ea479441a85f67c5a85dee55bb685c9a25ab9a96cb337b823c4d77f840cc7596"
   },
   {
     "id": "mother-otter-iris-pool-2026-11-02",
@@ -86,8 +86,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-mother-otter-iris-pool-2026-11-02.png",
-    "sha256": "2790a95f774d49926c0869dac23a32495eeee95a68197b4e8eba20c925af7e67"
+    "asset": "src/assets/seasonal-mother-otter-iris-pool-2026-11-02.webp",
+    "sha256": "51c629a3870ec11b10820f9040a30f5f0f9d6d680b1a3e09772704ab84e01c86"
   },
   {
     "id": "father-kite-afternoon-2026-11-02",
@@ -101,8 +101,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-father-kite-afternoon-2026-11-02.png",
-    "sha256": "2e1d53b5a5fde6f957933b1a710efa9263c5bfe0491d65d33241a79dc7b0605a"
+    "asset": "src/assets/seasonal-father-kite-afternoon-2026-11-02.webp",
+    "sha256": "ff5f8eba20e134622323b81b4ad8f8a81b12cf760aea7c9cd530eb3a08824627"
   },
   {
     "id": "thanksgiving-covered-bridge-2026-11-02",
@@ -116,7 +116,7 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-thanksgiving-covered-bridge-2026-11-02.png",
-    "sha256": "8ef3d0202fa049ecab935f59a7d94b5f6920d21158b34385f2a3d2adbf5980b1"
+    "asset": "src/assets/seasonal-thanksgiving-covered-bridge-2026-11-02.webp",
+    "sha256": "b6ae5fe5b61eab3d7633d9815ff53021a0d08fd2eeaf629ca5b466ddcd3da9ab"
   }
 ]

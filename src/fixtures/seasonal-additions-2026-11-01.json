@@ -11,8 +11,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-christmas-carousel-2026-11-01.png",
-    "sha256": "0c84c1a7eb93f506f57cbce5be9c87f7fd33c556ee6ff781f24c97bdd79a3950"
+    "asset": "src/assets/seasonal-christmas-carousel-2026-11-01.webp",
+    "sha256": "fc48ab593a35f43d2ce1a11979b4a04ca73d9230af31dc03a336fdd305e6b049"
   },
   {
     "id": "easter-orchard-lambs-2026-11-01",
@@ -26,8 +26,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-easter-orchard-lambs-2026-11-01.png",
-    "sha256": "d88cbbb012d295eb554d0295edc3f349a247b9f986049ededa419152233f9e01"
+    "asset": "src/assets/seasonal-easter-orchard-lambs-2026-11-01.webp",
+    "sha256": "2a7fcb3ef2d187bb437cc6f409a4d6e545a18c4a2e25c25fe04f0677dff0f1be"
   },
   {
     "id": "halloween-owl-apothecary-2026-11-01",
@@ -41,8 +41,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-halloween-owl-apothecary-2026-11-01.png",
-    "sha256": "5b1cdef48ce02d160e8ddf3397bd621ec0f1a98a55d8184529b83ee0ed3949aa"
+    "asset": "src/assets/seasonal-halloween-owl-apothecary-2026-11-01.webp",
+    "sha256": "d0221ad8a5ce89f74e361b4459bdde1009d6b8a891dc63ed115bbe678b3877d0"
   },
   {
     "id": "valentine-heartwood-foxes-2026-11-01",
@@ -56,8 +56,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-valentine-heartwood-foxes-2026-11-01.png",
-    "sha256": "c0326cf0739e30542b7c3d41e18dc2b8a72a6245d686d8e12338f294ec402895"
+    "asset": "src/assets/seasonal-valentine-heartwood-foxes-2026-11-01.webp",
+    "sha256": "931642c3f11f7c6ea964d28ad4e85020473943f6a46c0286b3111b5a677ff59a"
   },
   {
     "id": "newyear-harbour-first-light-2026-11-01",
@@ -71,8 +71,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-newyear-harbour-first-light-2026-11-01.png",
-    "sha256": "d6b567545fd931b197f58cb5dacf6496aac45b6447fed12fa575f0d1a5522f89"
+    "asset": "src/assets/seasonal-newyear-harbour-first-light-2026-11-01.webp",
+    "sha256": "95f513f58a0a09fe8f8b5a61db7ed3e8924e610aca225de40cb061756257edad"
   },
   {
     "id": "mother-elephant-trunk-2026-11-01",
@@ -86,8 +86,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-mother-elephant-trunk-2026-11-01.png",
-    "sha256": "1153c452dd91deb4d855fc662a9dca89243cfb81afe63b5bbc59e1cc6b0dd1a9"
+    "asset": "src/assets/seasonal-mother-elephant-trunk-2026-11-01.webp",
+    "sha256": "c5fbc7a18a135fd59aa427ea0564be338c988098a49236d3521aa8e926a27fc7"
   },
   {
     "id": "father-stargazing-2026-11-01",
@@ -101,8 +101,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-father-stargazing-2026-11-01.png",
-    "sha256": "19e868062d6a00f8fc7759c817de1b4c70e84b003eee70f08eaa857e2219c7bb"
+    "asset": "src/assets/seasonal-father-stargazing-2026-11-01.webp",
+    "sha256": "cff1dcfdfc465f0173dd6ef148b4f6e8d0b09da34df098c0e124cd445dc238e8"
   },
   {
     "id": "thanksgiving-cider-press-2026-11-01",
@@ -116,7 +116,7 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-thanksgiving-cider-press-2026-11-01.png",
-    "sha256": "b5c8a882be449ecd4f057bc51076359c8ecdddefeda63e82db4a2c637c31aca5"
+    "asset": "src/assets/seasonal-thanksgiving-cider-press-2026-11-01.webp",
+    "sha256": "2ae0da26632cb6c05df35850ebbff780e215303b566c01948aed5c09ee5328a3"
   }
 ]

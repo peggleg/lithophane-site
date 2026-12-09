@@ -11,8 +11,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-christmas-christmas-handbells-2026-11-12.png",
-    "sha256": "614849b261ff7164ff6716d7c2281d9f1ff2af0e60538c05e7e2ba520257e301"
+    "asset": "src/assets/seasonal-christmas-christmas-handbells-2026-11-12.webp",
+    "sha256": "413cdebeb4e57c2e305cebe33056c6fbc39117358af49bd77713726a88c3b9e9"
   },
   {
     "id": "easter-chocolate-easter-egg-2026-11-12",
@@ -26,8 +26,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-easter-chocolate-easter-egg-2026-11-12.png",
-    "sha256": "b5c6a4aae0c945f42c1089722e835a417f164b65f652bb93451ef86f95c99c40"
+    "asset": "src/assets/seasonal-easter-chocolate-easter-egg-2026-11-12.webp",
+    "sha256": "b2e2f3b884e71eec2cac28352ad81d5eb5672055e27e5e9ef2fcf659ca71952a"
   },
   {
     "id": "halloween-witchs-broom-2026-11-12",
@@ -41,8 +41,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-halloween-witchs-broom-2026-11-12.png",
-    "sha256": "8248e4f1a9dcb75ff6e6504fc5bc5d116b5b94f9cbf6d708e50381d4f2798014"
+    "asset": "src/assets/seasonal-halloween-witchs-broom-2026-11-12.webp",
+    "sha256": "6e31abceb3aeab4ea07eeef2a9a3269174b7e4423f740836a0d1016f356b5684"
   },
   {
     "id": "valentine-locks-of-love-2026-11-12",
@@ -56,8 +56,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-valentine-locks-of-love-2026-11-12.png",
-    "sha256": "fab042f0d0bead626b98689a77f62ebcaa14bd1e568468bdaa80a933b26730af"
+    "asset": "src/assets/seasonal-valentine-locks-of-love-2026-11-12.webp",
+    "sha256": "29b10b46090df268cfa338e69d31cd6f8e3033ce446abf6e6fab3acbe7b02814"
   },
   {
     "id": "newyear-midnight-hourglass-2026-11-12",
@@ -71,8 +71,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-newyear-midnight-hourglass-2026-11-12.png",
-    "sha256": "98225042ab53adc0b9d61ece01797906d115126a2d40f16b7b59e5f8871dbe97"
+    "asset": "src/assets/seasonal-newyear-midnight-hourglass-2026-11-12.webp",
+    "sha256": "f7576da204eb28e0cbea7d63b55f16dbb68f4f7c3dfa5ce33f5a4c2444ed018a"
   },
   {
     "id": "mother-lilac-embroidery-2026-11-12",
@@ -86,8 +86,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-mother-lilac-embroidery-2026-11-12.png",
-    "sha256": "6d91d508ce65ca3ee1bee3a457640ed837d6561438395cfdf0fafb4074e8cbbe"
+    "asset": "src/assets/seasonal-mother-lilac-embroidery-2026-11-12.webp",
+    "sha256": "722cd521964e9c09078fb979cf76db610532aa14060a57a1118ca97e2d05763f"
   },
   {
     "id": "father-mountain-radio-2026-11-12",
@@ -101,8 +101,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-father-mountain-radio-2026-11-12.png",
-    "sha256": "c01fc38fc3a98e0babe2957b54066723548d0e22fb1f5c0318520eb0b965ae4d"
+    "asset": "src/assets/seasonal-father-mountain-radio-2026-11-12.webp",
+    "sha256": "dd6998fcddb06edaa9e664fc57230b257fcff6c8fd8476647e126fa7ea2d8ac5"
   },
   {
     "id": "thanksgiving-bread-autumn-apples-2026-11-12",
@@ -116,8 +116,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-thanksgiving-bread-autumn-apples-2026-11-12.png",
-    "sha256": "7a65e058e6cdbdf5f942e82f40444152213a6ca74219269476a39f3330888c50"
+    "asset": "src/assets/seasonal-thanksgiving-bread-autumn-apples-2026-11-12.webp",
+    "sha256": "d37aa4b58e30f60b5c3146c0cf90f2dd8a33a000262bc7ee92dac9c6e30456c3"
   },
   {
     "id": "gonk-fishing-gonk-2026-11-12",
@@ -131,7 +131,7 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-gonk-fishing-gonk-2026-11-12.png",
-    "sha256": "935d6cb2e8470de34ad56a8b097a00b5e48ad786259396939499221fdb7ad721"
+    "asset": "src/assets/seasonal-gonk-fishing-gonk-2026-11-12.webp",
+    "sha256": "dc3973faf84a7a0b9053856e093d52886441b8222de7cc5a452856cad3c4d156"
   }
 ]

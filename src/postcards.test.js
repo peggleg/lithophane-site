@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {PNG} from 'pngjs';
+import sharp from 'sharp';
 import {postcardSize,seasonalDesigns,FRAME_URL,sampleSize,artworkCell} from './postcards.js';
 const fixture=name=>JSON.parse(readFileSync(new URL('./fixtures/'+name,import.meta.url),'utf8'));
 const baseline=fixture('seasonal-baseline-2026-11-01.json');
@@ -33,7 +33,7 @@ test('the dated batch adds one original picture to each existing holiday, withou
   assert.ok(current.length>=prior.length+1,season);
   for(const orientation of ['portrait','landscape'])assert.ok(current.filter(d=>d.orientation===orientation).length>=prior.filter(d=>d.orientation===orientation).length,season+' '+orientation);
  }
- for(const addition of additions){const{asset,sha256,...design}=addition;assert.deepEqual(seasonalDesigns.find(d=>d.id===design.id),design);assert.ok(!baseline.designs.some(d=>d.id===design.id));assert.match(asset,/2026-11-01\.png$/);}
+ for(const addition of additions){const{asset,sha256,...design}=addition;assert.deepEqual(seasonalDesigns.find(d=>d.id===design.id),design);assert.ok(!baseline.designs.some(d=>d.id===design.id));assert.match(asset,/2026-11-01\.webp$/);}
  assert.equal(new Set(seasonalDesigns.map(d=>d.id)).size,seasonalDesigns.length);
  assert.equal(new Set(seasonalDesigns.map(d=>`${d.atlas},${d.column},${d.row}`)).size,seasonalDesigns.length);
 });
@@ -45,10 +45,10 @@ test('every sample has native postcard dimensions and a valid atlas crop',()=>{
   assert.ok(cell.x>=0&&cell.y>=0&&cell.x+cell.width<=1200+1e-9&&cell.y+cell.height<=1600+1e-9);
  }
 });
-test('new assets are distinct, detailed PNGs with full-image postcard crops and useful tonal range',()=>{
+test('new assets are distinct, detailed images with full-image postcard crops and useful tonal range',async()=>{
  const hashes=new Set();
  for(const design of additions){
-  const bytes=readFileSync(new URL('../'+design.asset,import.meta.url)),hash=sha(bytes),image=PNG.sync.read(bytes),cell=artworkCell(design,image.width,image.height),size=sampleSize(design);
+  const bytes=readFileSync(new URL('../'+design.asset,import.meta.url)),hash=sha(bytes),decoded=await sharp(bytes).ensureAlpha().raw().toBuffer({resolveWithObject:true}),image={data:decoded.data,width:decoded.info.width,height:decoded.info.height},cell=artworkCell(design,image.width,image.height),size=sampleSize(design);
   assert.equal(hash,design.sha256);assert.ok(!Object.values(baseline.assets).includes(hash));hashes.add(hash);
   assert.ok(image.width>=1000&&image.height>=1000,design.id);
   assert.ok(Math.abs(cell.width/cell.height-size.width/size.height)<1e-10,design.id);

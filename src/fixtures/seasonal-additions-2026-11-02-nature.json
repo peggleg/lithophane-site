@@ -11,8 +11,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-christmas-squirrel-post-2026-11-02.png",
-    "sha256": "7f93c21cd27ffd3d4ba89a9f8e6e58ee65ca963d8de48e7aa5590bf6cb59738b"
+    "asset": "src/assets/seasonal-christmas-squirrel-post-2026-11-02.webp",
+    "sha256": "bda5592fa0fcc53c530efe05b3f97bd6d6d4c382710d6f3bfd2c85b8fa3ebf78"
   },
   {
     "id": "easter-hedgehog-greenhouse-2026-11-02",
@@ -26,8 +26,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-easter-hedgehog-greenhouse-2026-11-02.png",
-    "sha256": "5e6a662f43a4bb3e66a2a0baf12b4ad238a18d6cfe65f20a35b21344ac2a8060"
+    "asset": "src/assets/seasonal-easter-hedgehog-greenhouse-2026-11-02.webp",
+    "sha256": "334ca1d838de7ae418a66a7d41285bdfab4eebbb62f45132f9b1fc3407e90038"
   },
   {
     "id": "halloween-deserted-observatory-2026-11-02",
@@ -41,8 +41,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-halloween-deserted-observatory-2026-11-02.png",
-    "sha256": "76e198415fccec07bc31413946c1c297e60d2d10661a3a113eef390f760b39f6"
+    "asset": "src/assets/seasonal-halloween-deserted-observatory-2026-11-02.webp",
+    "sha256": "c04ae63b243858c1ce4988e481f1cc12b3f6d5db5dd7bd3a237c7d7a221391c6"
   },
   {
     "id": "valentine-seahorse-embrace-2026-11-02",
@@ -56,8 +56,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-valentine-seahorse-embrace-2026-11-02.png",
-    "sha256": "a413da057ffd765515cdd432707625f47fa4c6d27d24c6a8df964d2eb03742a5"
+    "asset": "src/assets/seasonal-valentine-seahorse-embrace-2026-11-02.webp",
+    "sha256": "d3fd4e869673de36a82ae156e09b8ada6d9cd45b738f1805057eb8cd886f8512"
   },
   {
     "id": "newyear-lighthouse-bell-2026-11-02",
@@ -71,8 +71,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-newyear-lighthouse-bell-2026-11-02.png",
-    "sha256": "05720a056a292923de36e9da1892bc0f672aac1913fb4de45b8add156bbdc222"
+    "asset": "src/assets/seasonal-newyear-lighthouse-bell-2026-11-02.webp",
+    "sha256": "69b56ff862811e827bdde6c7c0bf0ed224101c4d1b575a40f4610acee737c958"
   },
   {
     "id": "mother-red-panda-magnolia-2026-11-02",
@@ -86,8 +86,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-mother-red-panda-magnolia-2026-11-02.png",
-    "sha256": "1920808539152b86d6bb46e3f15c71d93a94d65dae4bd131c2e7ebd07bfaafd4"
+    "asset": "src/assets/seasonal-mother-red-panda-magnolia-2026-11-02.webp",
+    "sha256": "b66a9f40c61c8f83b81c6ac76aaf5b3cd6f9f885d0b31a116966b0f87f7bbe9b"
   },
   {
     "id": "father-stag-dawn-ridge-2026-11-02",
@@ -101,8 +101,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-father-stag-dawn-ridge-2026-11-02.png",
-    "sha256": "7d85309e7cb4273219056489260c84ffc115d6fe5d2dae369daf6ed76c5a9aae"
+    "asset": "src/assets/seasonal-father-stag-dawn-ridge-2026-11-02.webp",
+    "sha256": "211e08ea16c81410dc9d5ef9c97b875527f90b502568ec2345b960f50e50dfc0"
   },
   {
     "id": "thanksgiving-quail-harvest-gate-2026-11-02",
@@ -116,7 +116,7 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-thanksgiving-quail-harvest-gate-2026-11-02.png",
-    "sha256": "e2c469c77fbec95c837dce99c3a83dbe78f3f2b672d7d68183e41dff8f195a43"
+    "asset": "src/assets/seasonal-thanksgiving-quail-harvest-gate-2026-11-02.webp",
+    "sha256": "15e6b562fb492d3a480a66b656b00555d257e00a1f86c3d06e21c306b651fd69"
   }
 ]
