@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import sharp from 'sharp';
 
 const browser = await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox','--enable-unsafe-swiftshader']});
 const dir = await fs.mkdtemp(join(tmpdir(), 'recipe-check-'));
@@ -11,10 +12,17 @@ const write = async (name, value) => {
   await fs.writeFile(path, value);
   return path;
 };
+const photo = join(dir, 'photo.png');
+await fs.writeFile(photo, await sharp({create: {width: 8, height: 8, channels: 3, background: {r: 128, g: 128, b: 128}}}).png().toBuffer());
 try {
   const page = await browser.newPage({viewport: {width: 1200, height: 1000}});
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  const loadExpect = async (path, text) => {
+    await page.locator('#recipe-status').evaluate(el => { el.textContent = ''; });
+    await page.setInputFiles('#recipe-file', path);
+    await page.waitForFunction(expected => document.querySelector('#recipe-status').textContent.includes(expected), text);
+  };
   await page.goto('http://localhost:4175/lithophane/');
   assert.equal(await page.locator('#recipe-save').isVisible(), true);
   await page.selectOption('#printer-size', '256');
@@ -82,32 +90,103 @@ try {
   assert.equal(await page.inputValue('#overlap'), '2');
   assert.equal(await page.inputValue('#clearance'), 'side');
 
-  const wrong = await write('wrong-page.json', JSON.stringify({format: 'design-studio-recipe', version: 1, page: 'desk', settings: {width: '99'}}));
-  await page.setInputFiles('#recipe-file', wrong);
-  await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.includes('not lithophane'));
+  await page.reload();
+  const large = await write('large.json', JSON.stringify({...recipe, settings: {...recipe.settings, 'printer-size': '256', width: '200', height: '200'}}));
+  await page.setInputFiles('#recipe-file', large);
+  await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.startsWith('Settings loaded'));
+  assert.equal(await page.inputValue('#printer-size'), '256');
+  assert.equal(await page.inputValue('#width'), '200');
+  assert.equal(await page.inputValue('#height'), '200');
+  assert.equal(await page.getAttribute('#width', 'max'), '256');
+
+  await page.reload();
+  const photoRecipe = await write('photo.json', JSON.stringify({...recipe, settings: {...recipe.settings, crop: 'cover', zoom: '150', panx: '40', pany: '60'}}));
+  await page.setInputFiles('#recipe-file', photoRecipe);
+  await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.startsWith('Settings loaded'));
+  await page.setInputFiles('#photo', photo);
+  await page.waitForFunction(() => !document.querySelector('#stl').disabled);
+  assert.equal(await page.inputValue('#zoom'), '150');
+  assert.equal(await page.inputValue('#panx'), '40');
+  assert.equal(await page.inputValue('#pany'), '60');
+  const photoDownloadPromise = page.waitForEvent('download');
+  await page.click('#recipe-save');
+  const photoDownload = await photoDownloadPromise;
+  const photoSaved = JSON.parse(await fs.readFile(await photoDownload.path(), 'utf8'));
+  assert.deepEqual(Object.keys(photoSaved.settings).sort(), Object.keys(recipe.settings).sort());
+  assert.ok(!JSON.stringify(photoSaved).includes('photo.png'));
+
+  const wrong = await write('wrong-page.json', JSON.stringify({...recipe, page: 'desk', settings: {width: '99'}}));
+  await loadExpect(wrong, 'not lithophane');
   assert.equal(await page.inputValue('#width'), '120');
 
-  const badFrame = await write('bad-frame.json', JSON.stringify({format: 'design-studio-recipe', version: 1, page: 'lithophane', settings: {frame: 'nope'}}));
-  await page.setInputFiles('#recipe-file', badFrame);
-  await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.includes('frame'));
+  const badFrame = await write('bad-frame.json', JSON.stringify({...recipe, settings: {frame: 'nope'}}));
+  await loadExpect(badFrame, 'frame');
   assert.equal(await page.inputValue('#frame'), 'custom');
 
   const malformed = await write('malformed.json', '{');
-  await page.setInputFiles('#recipe-file', malformed);
-  await page.waitForFunction(() => /invalid JSON/i.test(document.querySelector('#recipe-status').textContent));
+  await loadExpect(malformed, 'Invalid JSON');
   assert.equal(await page.inputValue('#width'), '120');
 
   const oversized = await write('oversized.json', 'x'.repeat(65 * 1024));
-  await page.setInputFiles('#recipe-file', oversized);
-  await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.includes('64 KiB'));
+  await loadExpect(oversized, '64 KiB');
   assert.equal(await page.inputValue('#width'), '120');
 
+  for (const [name, settings] of [
+    ['strict-width.json', {width: ' 130 '}],
+    ['strict-null.json', {overlap: null}],
+    ['strict-bool.json', {brightness: true}],
+    ['strict-hex.json', {width: '0x80'}],
+  ]) {
+    const path = await write(name, JSON.stringify({...recipe, settings: {...recipe.settings, ...settings}}));
+    await loadExpect(path, 'must be a number');
+    assert.equal(await page.inputValue('#width'), '120');
+  }
+
+  for (const [name, payload, text] of [
+    ['wrong-format.json', {...recipe, format: 'other'}, 'not a Design Studio recipe'],
+    ['wrong-version.json', {...recipe, version: 2}, 'Unsupported recipe version'],
+    ['array.json', [], 'JSON object'],
+    ['empty-settings.json', {...recipe, settings: {}}, 'no lithophane settings'],
+    ['unknown-settings.json', {...recipe, settings: {nope: 'x'}}, 'no lithophane settings'],
+    ['bad-checkbox.json', {...recipe, settings: {invert: 'yes'}}, 'true or false'],
+    ['out-of-range.json', {...recipe, settings: {...recipe.settings, width: '999'}}, 'Use panel'],
+  ]) {
+    const path = await write(name, JSON.stringify(payload));
+    await loadExpect(path, text);
+    assert.equal(await page.inputValue('#width'), '120');
+  }
+
+  const badMax = await write('bad-max.json', JSON.stringify({...recipe, settings: {...recipe.settings, min: '3', max: '1'}}));
+  await loadExpect(badMax, 'Use panel');
+  assert.equal(await page.inputValue('#width'), '120');
+
+  const badOverlap = await write('bad-overlap.json', JSON.stringify({...recipe, settings: {...recipe.settings, width: '20', overlap: '15'}}));
+  await loadExpect(badOverlap, 'Edge overlap');
+  assert.equal(await page.inputValue('#width'), '120');
+
+  await page.fill('#min', '3');
+  await page.fill('#max', '1');
+  const noDownload = page.waitForEvent('download', {timeout: 1000}).catch(() => null);
+  await page.click('#recipe-save');
+  assert.equal(await noDownload, null);
+  assert.match(await page.locator('#recipe-status').textContent(), /Cannot save recipe/);
+  await page.fill('#min', '1');
+  await page.fill('#max', '4');
+
+  const disabledFrame = await write('disabled-frame.json', JSON.stringify({...recipe, settings: {frame: ''}}));
+  await loadExpect(disabledFrame, 'frame');
+  assert.equal(await page.inputValue('#frame'), 'custom');
+
   await page.setViewportSize({width: 390, height: 850});
+  const longPage = await write('long-page.json', JSON.stringify({...recipe, page: 'x'.repeat(80), settings: {width: '120'}}));
+  await loadExpect(longPage, 'not lithophane');
+  assert.equal(await page.locator('#recipe-status').evaluate(el => el.scrollWidth <= el.clientWidth), true);
+  assert.equal(await page.locator('#settings-recipe').evaluate(el => el.getBoundingClientRect().right <= innerWidth), true);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   assert.equal(await page.locator('#recipe-save').isVisible(), true);
   assert.equal(await page.locator('#recipe-load').isVisible(), true);
   assert.deepEqual(errors, []);
-  console.log('Lithophane recipe saved, reloaded, rejected invalid files and fits a 390 px viewport.');
+  console.log('Lithophane recipe saved, reloaded, kept crop across photo load, rejected invalid files and fits a 390 px viewport.');
 } finally {
   await browser.close();
   await fs.rm(dir, {recursive: true, force: true});

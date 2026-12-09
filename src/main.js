@@ -20,6 +20,7 @@ const recipeFields=['printer-size','frame',...fields.filter(id=>id!=='overlay')]
 function collectRecipe(){const settings={};for(const id of recipeFields){const field=$(id);settings[id]=field.type==='checkbox'?field.checked:field.value;}return settings;}
 function applyRecipe(settings){
  cancelExport(false);
+ pendingCrop=!image&&['zoom','panx','pany'].some(id=>settings[id]!==undefined);
  if(settings['printer-size']!==undefined){const printer=$('printer-size');printer.value=settings['printer-size'];printer.dispatchEvent(new Event('input',{bubbles:true}));}
  if(settings.frame!==undefined)$('frame').value=settings.frame;
  for(const id of recipeFields){if(id==='printer-size'||id==='frame'||settings[id]===undefined)continue;const field=$(id);if(field.type==='checkbox')field.checked=settings[id];else field.value=settings[id];}
@@ -27,7 +28,7 @@ function applyRecipe(settings){
  render();
  return settings.frame==='lantern'?'Settings loaded. Lantern photos are not included.':'Settings loaded. Photos and generated files are not included.';
 }
-let image=null,worker=null,grid=null,loadId=0,exportId=0,exporting=false,loading=false,renderFrame=0;
+let image=null,worker=null,grid=null,loadId=0,exportId=0,exporting=false,loading=false,renderFrame=0,pendingCrop=false;
 let source={name:'My lithophane',custom:false};
 const canvas=$('preview'),ctx=canvas.getContext('2d',{willReadFrequently:true});
 const n=id=>Number($(id).value);
@@ -74,11 +75,18 @@ canvas.addEventListener('keydown',event=>{
  event.preventDefault();cancelExport(false);
  $('panx').value=Math.max(0,Math.min(100,n('panx')+delta[0]));$('pany').value=Math.max(0,Math.min(100,n('pany')+delta[1]));render();
 });
+function checkPanel(p,overlap){
+ if(![p.width,p.height,p.min,p.max,overlap].every(Number.isFinite)||p.width<20||p.width>printLimit(p)||p.height<20||p.height>printLimit(p)||p.min<0.6||p.min>3||p.max<p.min||p.max>6||overlap<0||overlap>15)throw Error(`Use panel sizes of 20–${printLimit(p)} mm, minimum thickness 0.6–3 mm, maximum thickness up to 6 mm and at least the minimum, and edge overlap of 0–15 mm.`);
+ if(2*overlap>=Math.min(p.width,p.height))throw Error('Edge overlap must leave a visible photo area.');
+}
 function settings(){
  const p={printer:printerPicker.get(),width:n('width'),height:n('height'),min:n('min'),max:n('max')};
- if(![p.width,p.height,p.min,p.max,n('overlap')].every(Number.isFinite)||p.width<20||p.width>printLimit(p)||p.height<20||p.height>printLimit(p)||p.min<0.6||p.min>3||p.max<p.min||p.max>6||n('overlap')<0||n('overlap')>15)throw Error(`Use panel sizes of 20–${printLimit(p)} mm, minimum thickness 0.6–3 mm, maximum thickness up to 6 mm and at least the minimum, and edge overlap of 0–15 mm.`);
- if(2*n('overlap')>=Math.min(p.width,p.height))throw Error('Edge overlap must leave a visible photo area.');
+ checkPanel(p,n('overlap'));
  return {...p,...planSampling(p.width,p.height,n('detail'))};
+}
+function validateRecipe(settings){
+ const candidate={...collectRecipe(),...settings};
+ checkPanel({printer:candidate['printer-size'],width:Number(candidate.width),height:Number(candidate.height),min:Number(candidate.min),max:Number(candidate.max)},Number(candidate.overlap));
 }
 function controlsEnabled(valid){for(const id of ['stl','three-mf','summary','test-fit'])$(id).disabled=!valid||exporting||loading;}
 function render(){
@@ -147,7 +155,7 @@ $('photo').addEventListener('input',async()=>{
   const decoded=await createImageBitmap(file,{imageOrientation:'from-image'});
   if(token!==loadId){decoded.close();return;}
   if(decoded.width*decoded.height>24000000){decoded.close();throw Error('Choose a photo no larger than 24 megapixels.');}
-  image?.close();image=decoded;source={name:file.name,custom:true};loading=false;resetCrop();render();
+  image?.close();image=decoded;source={name:file.name,custom:true};loading=false;if(pendingCrop)pendingCrop=false;else resetCrop();render();
  }catch{failedLoad(token,'This photo could not be opened. Choose a JPEG, PNG or WebP up to 24 megapixels.');}
 });
 function download(bytes,name,type){const url=URL.createObjectURL(bytes instanceof Blob?bytes:new Blob([bytes],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -209,7 +217,7 @@ $('summary').onclick=()=>{
  if(!grid)return;const p=grid;
  download(`LITHOPHANE — PRINT SUMMARY\n\n${printerSizeText(p)}\nPanel: ${p.width} × ${p.height} mm\nThickness: ${p.min}–${p.max} mm\nMesh: ${$('mesh-summary').textContent}\nMaterial estimate: ${$('material-estimate').textContent}\n${filamentAssumptions}\nCorner fit test: ${panelGrams(20,20,p.max).toFixed(1)} g PLA at the default settings.\n${$('fit-summary').textContent}\n\nPhoto adjustments: ${$('crop').value}, zoom ${n('zoom')}%, crop position ${n('panx')}% / ${n('pany')}%, brightness ${n('brightness')}, contrast ${n('contrast')}, invert ${$('invert').checked}\n\nSTARTING PRINT SETTINGS\nWhite PLA; 0.12–0.16 mm layers; 8% gyroid sparse infill; 2 wall loops; 4 top and bottom layers; vertical orientation with a brim. Slice at 100% scale in millimetres. Mesh spacing is independent of nozzle width and layer height. Inspect toolpaths; use the slicer for time and filament estimates. Thin photo areas may be filled by the shells. Gyroid can affect backlit image quality; test transmission and the corner fit before printing the panel.\n\nLIGHTING\nLED tealights only, no flame. Postcard frame for Bambu LED kit: 105 × 148 × 3 mm, portrait or landscape; cable exit in base. 0.2 mm is mechanical fit allowance, not thermal clearance. Ventilate, avoid pinched wires, follow manufacturer guidance and test temperatures.\n\nPostcard frame and licence: ${FRAME_URL}\nPhotos and models were generated locally and were not uploaded or stored by this app.\n`,exportFilename(`${source.name.replace(/\.(jpe?g|png|webp)$/i,'')}-print-summary`,p,'txt'),'text/plain');
 };
-$('reset').onclick=()=>{printerPicker.reset();$('width').max=$('height').max=170;lanternUI?.setPrinter('a1-mini');
+$('reset').onclick=()=>{pendingCrop=false;printerPicker.reset();$('width').max=$('height').max=170;lanternUI?.setPrinter('a1-mini');
  ++lanternReset;lanternUI?.reset();
  endDrag();
  ++loadId;loading=false;cancelExport(false);image?.close();image=null;source={name:'My lithophane',custom:false};grid=null;$('photo').value='';if($('save-dialog').open)$('save-dialog').close('cancel');
@@ -219,7 +227,7 @@ $('reset').onclick=()=>{printerPicker.reset();$('width').max=$('height').max=170
 };
 window.addEventListener('pagehide',()=>{$('reset').click();lanternUI?.dispose();cancelAnimationFrame(renderFrame);});
 $('choose-lantern').onclick=()=>{cancelExport(false);$('frame').value='lantern';layoutMode();$('studio').scrollIntoView({behavior:'smooth'});};
-mountSettingsRecipe({page:'lithophane',fields:recipeFields,collect:collectRecipe,apply:applyRecipe});
+mountSettingsRecipe({page:'lithophane',fields:recipeFields,collect:collectRecipe,apply:applyRecipe,validate:validateRecipe});
 render();
 mountSampleGallery($('seasonal-collections'),{drawArtwork:drawSeasonal,onUse:async(button)=>{
  const token=beginLoad();

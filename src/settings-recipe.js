@@ -1,4 +1,4 @@
-export function mountSettingsRecipe({page, fields, collect, apply}) {
+export function mountSettingsRecipe({page, fields, collect, apply, validate}) {
   const controls = document.querySelector('#studio .controls');
   if (!controls) return null;
   const fieldset = document.createElement('fieldset');
@@ -8,15 +8,21 @@ export function mountSettingsRecipe({page, fields, collect, apply}) {
   const status = fieldset.querySelector('#recipe-status');
   const fileInput = fieldset.querySelector('#recipe-file');
   fieldset.querySelector('#recipe-save').onclick = () => {
-    const recipe = {format: 'design-studio-recipe', version: 1, page, createdAt: new Date().toISOString(), settings: collect()};
-    const blob = new Blob([JSON.stringify(recipe, null, 2)], {type: 'application/json'});
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `${page}-settings-${new Date().toISOString().slice(0, 10)}.json`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    status.textContent = `Saved ${page} settings. Photos and generated files are not included.`;
+    try {
+      const settings = collect();
+      if (validate) validate(settings);
+      const recipe = {format: 'design-studio-recipe', version: 1, page, createdAt: new Date().toISOString(), settings};
+      const blob = new Blob([JSON.stringify(recipe, null, 2)], {type: 'application/json'});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${page}-settings-${new Date().toISOString().slice(0, 10)}.json`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      status.textContent = `Saved ${page} settings. Photos and generated files are not included.`;
+    } catch (error) {
+      status.textContent = `Cannot save recipe: ${error.message}`;
+    }
   };
   fieldset.querySelector('#recipe-load').onclick = () => fileInput.click();
   fileInput.onchange = async () => {
@@ -42,13 +48,11 @@ export function mountSettingsRecipe({page, fields, collect, apply}) {
         const element = document.getElementById(id);
         if (!element) continue;
         if (element.tagName === 'SELECT') {
-          if (typeof value !== 'string' || ![...element.options].some(option => option.value === value)) throw Error(`The ${id} setting is invalid.`);
+          if (typeof value !== 'string' || ![...element.options].some(option => !option.disabled && option.value === value)) throw Error(`The ${id} setting is invalid.`);
         } else if (element.type === 'checkbox') {
           if (typeof value !== 'boolean') throw Error(`The ${id} setting must be true or false.`);
         } else if (element.type === 'number' || element.type === 'range') {
-          const number = Number(value);
-          if (!Number.isFinite(number)) throw Error(`The ${id} setting must be a number.`);
-          if ((element.min !== '' && number < Number(element.min)) || (element.max !== '' && number > Number(element.max))) throw Error(`The ${id} setting is out of range.`);
+          if (typeof value !== 'string' || !/^(?:0|[1-9]\d*)(?:\.\d+)?$/.test(value)) throw Error(`The ${id} setting must be a number.`);
         } else if (typeof value !== 'string') {
           throw Error(`The ${id} setting is invalid.`);
         }
@@ -56,6 +60,7 @@ export function mountSettingsRecipe({page, fields, collect, apply}) {
         known += 1;
       }
       if (!known) throw Error(`This recipe has no ${page} settings.`);
+      if (validate) validate(settings);
       status.textContent = apply(settings);
     } catch (error) {
       status.textContent = `Could not load recipe: ${error.message}`;
