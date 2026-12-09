@@ -18,6 +18,15 @@ const printerPicker=mountPrinterPicker(()=>{cancelExport(false);$('width').max=$
 const fields=['width','height','min','max','detail','crop','zoom','panx','pany','brightness','contrast','invert','overlap','clearance','overlay'];
 const recipeFields=['printer-size','frame',...fields.filter(id=>id!=='overlay')];
 function collectRecipe(){const settings={};for(const id of recipeFields){const field=$(id);settings[id]=field.type==='checkbox'?field.checked:field.value;}return settings;}
+function applyRecipe(settings){
+ cancelExport(false);
+ if(settings['printer-size']!==undefined){const printer=$('printer-size');printer.value=settings['printer-size'];printer.dispatchEvent(new Event('input',{bubbles:true}));}
+ if(settings.frame!==undefined)$('frame').value=settings.frame;
+ for(const id of recipeFields){if(id==='printer-size'||id==='frame'||settings[id]===undefined)continue;const field=$(id);if(field.type==='checkbox')field.checked=settings[id];else field.value=settings[id];}
+ layoutMode();
+ render();
+ return settings.frame==='lantern'?'Settings loaded. Lantern photos are not included.':'Settings loaded. Photos and generated files are not included.';
+}
 let image=null,worker=null,grid=null,loadId=0,exportId=0,exporting=false,loading=false,renderFrame=0;
 let source={name:'My lithophane',custom:false};
 const canvas=$('preview'),ctx=canvas.getContext('2d',{willReadFrequently:true});
@@ -210,7 +219,7 @@ $('reset').onclick=()=>{printerPicker.reset();$('width').max=$('height').max=170
 };
 window.addEventListener('pagehide',()=>{$('reset').click();lanternUI?.dispose();cancelAnimationFrame(renderFrame);});
 $('choose-lantern').onclick=()=>{cancelExport(false);$('frame').value='lantern';layoutMode();$('studio').scrollIntoView({behavior:'smooth'});};
-mountSettingsRecipe({page:'lithophane',fields:recipeFields,collect:collectRecipe});
+mountSettingsRecipe({page:'lithophane',fields:recipeFields,collect:collectRecipe,apply:applyRecipe});
 render();
 mountSampleGallery($('seasonal-collections'),{drawArtwork:drawSeasonal,onUse:async(button)=>{
  const token=beginLoad();
