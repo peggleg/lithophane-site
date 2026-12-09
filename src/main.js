@@ -2,6 +2,7 @@ import {mountPrinterPicker} from './printer-picker.js';
 import {printLimit,printerSizeText} from './printer-settings.js';
 import {filamentAssumptionsFor,panelGrams} from './filament.js';
 import './theme.js';
+import {mountSettingsRecipe} from './settings-recipe.js';
 import {mountSampleGallery} from './sample-gallery.js';
 import './style.css';
 import {exportFilename,chooseSaveTarget} from './export-save.js';
@@ -15,6 +16,8 @@ const $=id=>document.getElementById(id);
 $('download-led-holder').href=postcardLedHolderUrl;
 const printerPicker=mountPrinterPicker(()=>{cancelExport(false);$('width').max=$('height').max=printLimit(printerPicker.get());lanternUI?.setPrinter(printerPicker.get());render();});$('width').max=$('height').max=170;
 const fields=['width','height','min','max','detail','crop','zoom','panx','pany','brightness','contrast','invert','overlap','clearance','overlay'];
+const recipeFields=['printer-size','frame',...fields.filter(id=>id!=='overlay')];
+function collectRecipe(){const settings={};for(const id of recipeFields){const field=$(id);settings[id]=field.type==='checkbox'?field.checked:field.value;}return settings;}
 let image=null,worker=null,grid=null,loadId=0,exportId=0,exporting=false,loading=false,renderFrame=0;
 let source={name:'My lithophane',custom:false};
 const canvas=$('preview'),ctx=canvas.getContext('2d',{willReadFrequently:true});
@@ -207,6 +210,7 @@ $('reset').onclick=()=>{printerPicker.reset();$('width').max=$('height').max=170
 };
 window.addEventListener('pagehide',()=>{$('reset').click();lanternUI?.dispose();cancelAnimationFrame(renderFrame);});
 $('choose-lantern').onclick=()=>{cancelExport(false);$('frame').value='lantern';layoutMode();$('studio').scrollIntoView({behavior:'smooth'});};
+mountSettingsRecipe({page:'lithophane',fields:recipeFields,collect:collectRecipe});
 render();
 mountSampleGallery($('seasonal-collections'),{drawArtwork:drawSeasonal,onUse:async(button)=>{
  const token=beginLoad();
