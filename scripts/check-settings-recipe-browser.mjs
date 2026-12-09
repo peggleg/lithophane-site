@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import sharp from 'sharp';
 
 const browser = await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox','--enable-unsafe-swiftshader']});
+const base = 'http://localhost:4175/lithophane/';
 const dir = await fs.mkdtemp(join(tmpdir(), 'recipe-check-'));
 const write = async (name, value) => {
   const path = join(dir, name);
@@ -15,7 +16,8 @@ const write = async (name, value) => {
 const photo = join(dir, 'photo.png');
 await fs.writeFile(photo, await sharp({create: {width: 8, height: 8, channels: 3, background: {r: 128, g: 128, b: 128}}}).png().toBuffer());
 try {
-  const page = await browser.newPage({viewport: {width: 1200, height: 1000}});
+  const context = await browser.newContext({viewport: {width: 1200, height: 1000}, permissions: ['clipboard-read', 'clipboard-write']});
+  const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   const loadExpect = async (path, text) => {
@@ -23,8 +25,11 @@ try {
     await page.setInputFiles('#recipe-file', path);
     await page.waitForFunction(expected => document.querySelector('#recipe-status').textContent.includes(expected), text);
   };
-  await page.goto('http://localhost:4175/lithophane/');
+  await page.goto(base);
   assert.equal(await page.locator('#recipe-save').isVisible(), true);
+  assert.equal(await page.locator('#recipe-share').textContent(), 'Copy link');
+  assert.equal(await page.locator('#recipe-save').evaluate(el => el.nextElementSibling.id), 'recipe-share');
+  assert.equal(await page.locator('#recipe-share').evaluate(el => el.nextElementSibling.id), 'recipe-load');
   await page.selectOption('#printer-size', '256');
   await page.fill('#width', '120');
   await page.fill('#height', '100');
@@ -50,6 +55,7 @@ try {
   assert.equal(recipe.format, 'design-studio-recipe');
   assert.equal(recipe.version, 1);
   assert.equal(recipe.page, 'lithophane');
+  assert.deepEqual(Object.keys(recipe), ['format', 'version', 'page', 'createdAt', 'settings']);
   assert.equal(recipe.settings['printer-size'], '256');
   assert.equal(recipe.settings.frame, 'custom');
   assert.equal(recipe.settings.width, '120');
@@ -82,8 +88,17 @@ try {
   assert.deepEqual(Object.keys(payload.settings).sort(), Object.keys(recipe.settings).sort());
   assert.ok(!('photo' in payload.settings));
   assert.ok(!('overlay' in payload.settings));
+  await page.waitForFunction(() => /^(Link copied|Link is in the address bar)/.test(document.querySelector('#recipe-status').textContent));
+  assert.match(await page.locator('#recipe-status').textContent(), /^Link copied/);
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  assert.equal(copied, await page.evaluate(() => location.href));
+  assert.ok(copied.length < 2000);
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {value: {writeText: () => Promise.reject(new Error('denied'))}, configurable: true}));
+  await page.click('#recipe-share');
+  await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.includes('address bar'));
+  assert.match(await page.evaluate(() => location.hash), /^#recipe=[A-Za-z0-9_-]+$/);
 
-  const shareUrl = `http://localhost:4175/lithophane/${hash}`;
+  const shareUrl = `${base}${hash}`;
   await page.goto('about:blank');
   await page.goto(shareUrl);
   await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.startsWith('Settings loaded from link'));
@@ -92,9 +107,28 @@ try {
   assert.equal(await page.inputValue('#height'), '100');
   assert.equal(await page.inputValue('#frame'), 'custom');
   assert.equal(await page.inputValue('#detail'), '0.1');
+  assert.equal(await page.inputValue('#crop'), 'contain');
+  assert.equal(await page.inputValue('#zoom'), '150');
+  assert.equal(await page.inputValue('#panx'), '40');
+  assert.equal(await page.inputValue('#pany'), '60');
+  assert.equal(await page.inputValue('#brightness'), '12');
+  assert.equal(await page.inputValue('#contrast'), '8');
   assert.equal(await page.locator('#invert').isChecked(), true);
+  assert.equal(await page.inputValue('#overlap'), '2');
+  assert.equal(await page.inputValue('#clearance'), 'side');
 
-  await page.reload();
+  await page.goto('http://localhost:4175/');
+  await page.goBack();
+  assert.match(await page.evaluate(() => location.hash), /^#recipe=/);
+  await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.startsWith('Settings loaded from link'));
+  assert.equal(await page.inputValue('#width'), '120');
+
+  await page.goto(base);
+  await page.evaluate(value => { location.hash = `recipe=${value}`; }, hash.slice(8));
+  await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.startsWith('Settings loaded from link'));
+  assert.equal(await page.inputValue('#width'), '120');
+
+  await page.goto(base);
   await page.setInputFiles('#recipe-file', recipePath);
   await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.startsWith('Settings loaded'));
   assert.equal(await page.inputValue('#printer-size'), '256');
@@ -202,9 +236,13 @@ try {
   await loadExpect(disabledFrame, 'frame');
   assert.equal(await page.inputValue('#frame'), 'custom');
 
-  const base = 'http://localhost:4175/lithophane/';
   await page.goto('about:blank');
   await page.goto(`${base}#recipe=not-valid`);
+  await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.includes('shared recipe'));
+  assert.equal(await page.inputValue('#width'), '105');
+
+  await page.goto('about:blank');
+  await page.goto(`${base}#recipe`);
   await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.includes('shared recipe'));
   assert.equal(await page.inputValue('#width'), '105');
 
@@ -224,6 +262,9 @@ try {
   await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.startsWith('Settings loaded from link'));
   await page.click('#reset');
   assert.equal(await page.evaluate(() => location.hash), '');
+  assert.equal(await page.locator('#recipe-status').textContent(), '');
+  await page.reload();
+  assert.equal(await page.inputValue('#width'), '105');
 
   await page.setViewportSize({width: 390, height: 850});
   const longPage = await write('long-page.json', JSON.stringify({...recipe, page: 'x'.repeat(80), settings: {width: '120'}}));

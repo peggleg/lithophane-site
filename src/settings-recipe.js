@@ -19,10 +19,10 @@ export function mountSettingsRecipe({page, fields, collect, apply, validate}) {
   controls.append(fieldset);
   const status = fieldset.querySelector('#recipe-status');
   const fileInput = fieldset.querySelector('#recipe-file');
-  const applyText = async (text, fromLink = false) => {
+  const applyText = (text, fromLink = false) => {
     const prefix = fromLink ? 'Could not load shared recipe' : 'Could not load recipe';
     try {
-      if (text.length > 64 * 1024) throw Error('Recipe data must be 64 KiB or smaller.');
+      if (new TextEncoder().encode(text).length > 64 * 1024) throw Error('Recipe data must be 64 KiB or smaller.');
       let data;
       try {
         data = JSON.parse(text);
@@ -105,22 +105,38 @@ export function mountSettingsRecipe({page, fields, collect, apply, validate}) {
     }
     try {
       await applyText(await file.text());
+    } catch (error) {
+      status.textContent = `Could not load recipe: ${error.message}`;
     } finally {
       fileInput.value = '';
     }
   };
-  const shared = location.hash.match(/^#recipe=(.+)$/);
-  if (shared) {
-    try {
-      applyText(decodeRecipe(shared[1]), true).catch(error => {
-        status.textContent = `Could not load shared recipe: ${error.message}`;
-      });
-    } catch (error) {
-      status.textContent = `Could not load shared recipe: ${error.message}`;
+  const applyHash = () => {
+    if (location.hash === '#recipe') {
+      status.textContent = 'Could not load shared recipe: invalid link.';
+      return;
     }
-  }
-  document.getElementById('reset')?.addEventListener('click', () => {
-    if (location.hash.startsWith('#recipe=')) history.replaceState(null, '', location.pathname + location.search);
+    const match = location.hash.match(/^#recipe=(.*)$/);
+    if (!match) return;
+    if (!match[1]) {
+      status.textContent = 'Could not load shared recipe: invalid link.';
+      return;
+    }
+    try {
+      applyText(decodeRecipe(match[1]), true);
+    } catch {
+      status.textContent = 'Could not load shared recipe: invalid link.';
+    }
+  };
+  if (location.hash.startsWith('#recipe')) applyHash();
+  window.addEventListener('hashchange', () => {
+    if (location.hash.startsWith('#recipe')) applyHash();
+  });
+  document.getElementById('reset')?.addEventListener('click', event => {
+    if (event.isTrusted && location.hash.startsWith('#recipe')) {
+      history.replaceState(null, '', location.pathname + location.search);
+      status.textContent = '';
+    }
   });
   return fieldset;
 }
