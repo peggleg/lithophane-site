@@ -51,7 +51,11 @@ The current suite is **385 Node tests**, a **12-script browser smoke suite** and
 - `npm run test:browser:smoke` covers navigation, homepage, WebGL fallback, stale exports, desk, products, text generators, studio layout, fans, cylinders, hooks and ornaments.
 - `npm run test:browser:all` runs every browser check that uses the standard preview server.
 
-[GitHub Actions](.github/workflows/ci.yml) runs the Node suite, both builds, `check:preview` and `check:resolution` on pull requests and pushes. A browser smoke job runs on every change, and the full browser suite runs nightly at 03:00 UTC. npm and Playwright browsers are cached. Checks that need a separate seasonal or alternate-origin server are not part of the nightly job until those servers have a CI recipe.
+[GitHub Actions](.github/workflows/ci.yml) runs the Node suite, `check:assets`, both builds, `check:preview` and `check:resolution` on pull requests and pushes. A browser smoke job runs on every change, and the full browser suite runs nightly at 03:00 UTC. npm and Playwright browsers are cached. Checks that need a separate seasonal or alternate-origin server are not part of the nightly job until those servers have a CI recipe.
+
+## Artwork assets
+
+Full-resolution image masters are archived outside Git; the repository keeps 1600 px app masters for flat and cylinder artwork. `npm run check:assets` enforces the 500 MiB tracked-repository budget. Restore the originals and the previous `src/seasonal.js` with `npm run assets:restore -- <archive>`. To rebuild derivatives, restore first, then run `ASSET_ARCHIVE_DIR=<new-archive> npm run assets:optimize`. Close preview servers and browser tabs using the artwork first; Windows can lock image files during replacement. Reverting the asset commit also restores the PNG imports.
 
 ## Deployment
 

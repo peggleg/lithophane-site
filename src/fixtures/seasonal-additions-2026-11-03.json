@@ -11,8 +11,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-christmas-glasshouse-2026-11-03.png",
-    "sha256": "e665fd1d9699ee0376ef244ee3a5e49937bd1103f55236294691e1249c8afeba"
+    "asset": "src/assets/seasonal-christmas-glasshouse-2026-11-03.webp",
+    "sha256": "44f13f352cf56125246e2307a214c8577b3f535bf2219052e4fad41f728c6396"
   },
   {
     "id": "easter-duckling-bridge-2026-11-03",
@@ -26,8 +26,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-easter-duckling-bridge-2026-11-03.png",
-    "sha256": "abadce5ad740c5254a76d5217e5bc3cb929eb1f9589b977aa7f60457bea9a229"
+    "asset": "src/assets/seasonal-easter-duckling-bridge-2026-11-03.webp",
+    "sha256": "f54d2676f6550428168191870fc2a4dff1bc3a18e7be0a2f5ec776481d93dda8"
   },
   {
     "id": "halloween-moonlit-conservatory-2026-11-03",
@@ -41,8 +41,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-halloween-moonlit-conservatory-2026-11-03.png",
-    "sha256": "70416dec2ae28c701ddc65842801c5f7b5db7afa4adfe0e1eab4249b201cb9ee"
+    "asset": "src/assets/seasonal-halloween-moonlit-conservatory-2026-11-03.webp",
+    "sha256": "4e2029a09f032dee3672f4c1d678f888e2d4ae18dc65a0dbc788597b4f1045c6"
   },
   {
     "id": "valentine-rose-locket-2026-11-03",
@@ -56,8 +56,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-valentine-rose-locket-2026-11-03.png",
-    "sha256": "85ff2445445c8e321696545280834f723f18b75dc5c992cdc80ed87b96886959"
+    "asset": "src/assets/seasonal-valentine-rose-locket-2026-11-03.webp",
+    "sha256": "87688a2e9624b95dfa210caf4e45b20a813485ca72bbe4f9fcc40d1f8a790194"
   },
   {
     "id": "newyear-mountain-bell-2026-11-03",
@@ -71,8 +71,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-newyear-mountain-bell-2026-11-03.png",
-    "sha256": "e513a909de74c29461004f3b0ca4ee22d9ecd7028e4611e57a0dfff593f87a75"
+    "asset": "src/assets/seasonal-newyear-mountain-bell-2026-11-03.webp",
+    "sha256": "8ff8e488175f3acdf0394b684522efc461e50a5d7e5f87134c8e67c1367ee414"
   },
   {
     "id": "mother-hedgehog-family-2026-11-03",
@@ -86,8 +86,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-mother-hedgehog-family-2026-11-03.png",
-    "sha256": "11d9c0b9a47f116532932d09050e3f0a6e8b0bb8f8da713532e283ef7247b63e"
+    "asset": "src/assets/seasonal-mother-hedgehog-family-2026-11-03.webp",
+    "sha256": "92675c37785f5e13957e7b3bbb784a0020d2773ff581a2662d2b6db07a4aa45f"
   },
   {
     "id": "father-canoe-adventure-2026-11-03",
@@ -101,8 +101,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-father-canoe-adventure-2026-11-03.png",
-    "sha256": "4387381c0cc1926f7b4a46be798a5177441de1930cbb675dcfbb06a290633a79"
+    "asset": "src/assets/seasonal-father-canoe-adventure-2026-11-03.webp",
+    "sha256": "011abd35328f95b20e839714b2a7a74e70f61fef526fcbb594ec668d5ed50b8a"
   },
   {
     "id": "thanksgiving-harvest-windmill-2026-11-03",
@@ -116,7 +116,7 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-thanksgiving-harvest-windmill-2026-11-03.png",
-    "sha256": "19534c4063d9927d3a2331e0091e8e4b098ec41320f7be6b2548ac701eb7bb23"
+    "asset": "src/assets/seasonal-thanksgiving-harvest-windmill-2026-11-03.webp",
+    "sha256": "057f93ba1eb13926e65b0b53462851a49bacb510f1ebeb6f5a596a99a2835eab"
   }
 ]

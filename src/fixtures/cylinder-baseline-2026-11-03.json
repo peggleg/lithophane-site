@@ -130,14 +130,14 @@
     }
   ],
   "assets": {
-    "christmas.webp": "12349355a7f89045c0a4de6a5a0d6635a7a60a5a7120d34c7b9453a9a84b090e",
-    "easter.webp": "ed9398aef28474c0108d590c956f571bd6ab540174690daac05613018b78e51b",
-    "father.webp": "752e35d7fa785605a913f22139c7357df247951c5e2bcd335f07624e02fabf02",
-    "halloween.webp": "991c6616baca693a7cf7814ec084467f487d72687b3972f88744eaca14034886",
-    "mother.webp": "5ffc8b6e00c74720e4c6b9319a195af7998008d6fd0d57a07a14ebe66b6a2512",
-    "newyear.webp": "e8a7136e219e7e716ed4375039dabbe212bf9b41f139a70be978db54b5eba445",
-    "thanksgiving.webp": "e23ec20a1f7ba49b40a358383680021ea2c67b4baabda670377ff8be08bb14e9",
-    "valentine.webp": "e9bd757a3f9ea8f5ae517d583f90360232da7b8151a9923edff6c5da5d0a60ea"
+    "christmas.webp": "e9b4ad9b10172ed659cadd5bcad8c430e7dea4c1f20fe3f7d40fca40e1a9e412",
+    "easter.webp": "e311e010e829e09d2e0260d9be63ea48e878b9b1a7ffae4f2804e294a6cc74f7",
+    "father.webp": "526157f22ecff71723b6c066b3777c0bbbbbcc267b2737f19e9d9e0f7a5602e2",
+    "halloween.webp": "fc6fc40d7f895f92c61e14246fbbf8768e716b83bad0c865a94496c9a62730b8",
+    "mother.webp": "98820e6e42eb1c39cf0b0ac10c7f6b4d7358f0b517ae9ab4cef119e18985cfbb",
+    "newyear.webp": "6d45e8123bfc813bd094671f374855914c9ba4fe32910f4ea818d5a1801d2c1f",
+    "thanksgiving.webp": "05dd97ab1c1b85d505ef0052d3deff2db813a8461772b8662ffcd0030925f729",
+    "valentine.webp": "f93f24bb06bc4b6349200d9f2446cb587dd7a531425aae4979cb4463964b8ccf"
   },
   "textureSha256": "6600e2814c2a6bf161388ab94eac32eb6b565fddd8212242a5bf0f87114fdf87"
 }

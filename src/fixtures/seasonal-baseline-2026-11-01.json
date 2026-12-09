@@ -483,16 +483,16 @@
     }
   ],
   "assets": {
-    "src/assets/holiday-postcards.png": "eb078d5e931411bf495af8a6a218c16584b658d59c695a92e5249e2d09160bf9",
-    "src/assets/valentine-portraits.png": "69f749dbc794631f478a21cba109e67162ebae185026b0e003d0ed8026b00be9",
-    "src/assets/newyear-portraits.png": "a59868a87b347395efb43a99a75879d11fdb6c3a46a2b5aa103bf55a6f4e7c39",
-    "src/assets/mother-portraits.png": "b69ecd15ce948b2dc845bb09e4a3e2fc32bfea74aafe4c681ff75de11b722a6e",
-    "src/assets/father-portraits.png": "51b8532e6d09221c817dcea6d4c6b879a2f8659780f182c989148f4b74819cbd",
-    "src/assets/thanksgiving-portraits.png": "eb943862c8f24f683d73da1dccce2e98d2e9795c7cbaec0c18e841ed64963282",
-    "src/assets/land-existing.png": "81a7d1b0059e205fd01801df8735f6bebc4a94912545f73529a2638b69bb2b6d",
-    "src/assets/land-autumn-love.png": "50d9bf20ed7dbd3a2210adacb5f5aa6a77bcb59474a334e97e8f4c71df1819cf",
-    "src/assets/land-newyear-mother.png": "4ed82e16c36c4d6194916c59214c956bee1b5e3b1f2b653ba7ecd827ef50147d",
-    "src/assets/land-father-thanks.png": "7ff8c165d90b1d15d9103f44a2fd495b11d4a6d02241b217623241d5cb31d0b9"
+    "src/assets/holiday-postcards.webp": "ace689a2017c43fedd908d101952de885fd6aee83516ca36013042a0ab4a32c1",
+    "src/assets/valentine-portraits.webp": "3b2887302dd966cd5cca618dc070ee6da0edfa7e68e2c2746a78f1db7342ce76",
+    "src/assets/newyear-portraits.webp": "3d2fc76b4247154505921aca851827d00a17e8dcddaad968b15b30c18c9de825",
+    "src/assets/mother-portraits.webp": "36b3b2e226caca117a69ae481e6d1ddada7c3ece4f436ef7a61af53524478f77",
+    "src/assets/father-portraits.webp": "54f2ed07b06e0f5afa24903451047ab43e46050ea62853062296ae87c356f24c",
+    "src/assets/thanksgiving-portraits.webp": "392f0b5780a2efb448d5fd08a2206a5ab624ad2620e9e2afe43920350957e748",
+    "src/assets/land-existing.webp": "2d43c7eedd645d7274c20093a52e3e21582389facd9948867b3f5cd955065504",
+    "src/assets/land-autumn-love.webp": "8065ddd197ca9ae2150fca1cc45c575543d97d12e8094378b5a2ea756765ded2",
+    "src/assets/land-newyear-mother.webp": "2a8fbb59aa63714cfabcdba7c02a010d1b69693af5f2de296bf2fce52cf3eb15",
+    "src/assets/land-father-thanks.webp": "c288ae0c2bc6f30230ca10840f86102a648d76a412c99b21dc743b4b56295ee7"
   },
   "cells": {
     "cottage": {

@@ -2,6 +2,11 @@
 
 Notable changes and detailed feature history for Design Studio. Current setup and verification live in [README.md](README.md).
 
+## 2026-12-09
+
+- Archived full-resolution artwork masters outside Git and replaced the tracked flat/cylinder artwork with 1600 px WebP derivatives.
+- Added `npm run assets:optimize`, `npm run assets:restore` and `npm run check:assets`; CI enforces the 500 MiB tracked-repository budget.
+
 ## 2026-12-08
 
 - Added GitHub Actions CI: Node tests, both builds, preview/resolution checks, a 12-script browser smoke job and a 70-script nightly browser suite.

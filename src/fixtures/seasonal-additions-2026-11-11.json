@@ -11,8 +11,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-advent-cottage-2026-11-11.png",
-    "sha256": "9456f5b38ed4c5a1cef80dfd549de76b115a0907ea36f066c586147bfedae450"
+    "asset": "src/assets/seasonal-advent-cottage-2026-11-11.webp",
+    "sha256": "4c6ef68835ed6d1ca529057fa7ec418ba82af8a4dda47afb04ae2ad846521eb3"
   },
   {
     "id": "easter-bread-wreath-2026-11-11",
@@ -26,8 +26,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-easter-bread-wreath-2026-11-11.png",
-    "sha256": "ebe10383171ace211b227efc92fc31aba204a026d6defcecf3626ded2a24e76a"
+    "asset": "src/assets/seasonal-easter-bread-wreath-2026-11-11.webp",
+    "sha256": "800c3c3e7dff470f647a1a71872b5190857d13bda907d3179760deb507756f94"
   },
   {
     "id": "lantern-and-spellbooks-2026-11-11",
@@ -41,8 +41,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-lantern-and-spellbooks-2026-11-11.png",
-    "sha256": "4eb36e1a5b27554c67e4b17da251d21f7e501b55f8d7f62ed3f8bc46d4d27a52"
+    "asset": "src/assets/seasonal-lantern-and-spellbooks-2026-11-11.webp",
+    "sha256": "cc0205a39b7d507d725b5486fec6a35966dca9430a0af700404a4fdb05b936fa"
   },
   {
     "id": "stained-glass-heart-2026-11-11",
@@ -56,8 +56,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-stained-glass-heart-2026-11-11.png",
-    "sha256": "e35f252352d0ba7e68cb959b6436e0bed458aba412bf2f8033f7f24ba2cbc08d"
+    "asset": "src/assets/seasonal-stained-glass-heart-2026-11-11.webp",
+    "sha256": "ef574d2c95576869a852d2050bd8393107134b9291b64e1c37001dc30f42561b"
   },
   {
     "id": "midnight-toast-2026-11-11",
@@ -71,8 +71,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-midnight-toast-2026-11-11.png",
-    "sha256": "e616801a3e3fbba207937165333cb51670c00e716a95aef4d7460f99746dec9a"
+    "asset": "src/assets/seasonal-midnight-toast-2026-11-11.webp",
+    "sha256": "d063d87bf1d96896bf65e975a0072a9eba1f8a906e886d86ad8a62440c06cdff"
   },
   {
     "id": "peonies-sewing-basket-2026-11-11",
@@ -86,8 +86,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-peonies-sewing-basket-2026-11-11.png",
-    "sha256": "73abd2c5bf9962aaef0c7105add7444d86d0d0abb02ddf34f6fd015d3f2f4830"
+    "asset": "src/assets/seasonal-peonies-sewing-basket-2026-11-11.webp",
+    "sha256": "0613452fb9945fa8dd0610b76a0df1d896bd503b0807493f905299bbed4547d3"
   },
   {
     "id": "camera-and-tools-2026-11-11",
@@ -101,8 +101,8 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-camera-and-tools-2026-11-11.png",
-    "sha256": "5e2e4f5ed95482f0797e78e16a6635413f9a9b2ac2fc35f0e998dbaea8ae2b8e"
+    "asset": "src/assets/seasonal-camera-and-tools-2026-11-11.webp",
+    "sha256": "0ad5ee6ca93c4a48f3dab6553b65b5a66be4fdeaef660594543a9172b6c8c65f"
   },
   {
     "id": "pears-lantern-light-2026-11-11",
@@ -116,7 +116,7 @@
     "columns": 1,
     "rows": 1,
     "cropToPostcard": true,
-    "asset": "src/assets/seasonal-pears-lantern-light-2026-11-11.png",
-    "sha256": "0f60755c588a04cfb98b437686aeb59683e3908886e40faadb69eb28cdcf1e49"
+    "asset": "src/assets/seasonal-pears-lantern-light-2026-11-11.webp",
+    "sha256": "6712ba13da3cc9c8285f70518bef51101139a97ebf46866e698ad0e82813de95"
   }
 ]
