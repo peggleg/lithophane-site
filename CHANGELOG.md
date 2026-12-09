@@ -4,6 +4,7 @@ Notable changes and detailed feature history for Design Studio. Current setup an
 
 ## 2026-12-09
 
+- Added local JSON settings recipes for the lithophane studio: printer, frame, panel, crop and tone settings, with validation and no photo/model content.
 - Archived full-resolution artwork masters outside Git and replaced the tracked flat/cylinder artwork with 1600 px WebP derivatives.
 - Added `npm run assets:optimize`, `npm run assets:restore` and `npm run check:assets`; CI enforces the 500 MiB tracked-repository budget.
 
