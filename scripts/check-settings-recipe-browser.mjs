@@ -69,6 +69,20 @@ try {
   assert.ok(!('photo' in recipe.settings));
   assert.ok(!('overlay' in recipe.settings));
 
+  assert.equal(await page.locator('#recipe-share').isVisible(), true);
+  await page.click('#recipe-share');
+  const hash = await page.evaluate(() => location.hash);
+  assert.match(hash, /^#recipe=[A-Za-z0-9_-]+$/);
+  const encoded = hash.slice(8).replace(/-/g, '+').replace(/_/g, '/');
+  const payload = JSON.parse(Buffer.from(encoded + '='.repeat((4 - encoded.length % 4) % 4), 'base64').toString('utf8'));
+  assert.equal(payload.format, 'design-studio-recipe');
+  assert.equal(payload.page, 'lithophane');
+  assert.equal(payload.settings['printer-size'], '256');
+  assert.equal(payload.settings.width, '120');
+  assert.deepEqual(Object.keys(payload.settings).sort(), Object.keys(recipe.settings).sort());
+  assert.ok(!('photo' in payload.settings));
+  assert.ok(!('overlay' in payload.settings));
+
   await page.reload();
   await page.setInputFiles('#recipe-file', recipePath);
   await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.startsWith('Settings loaded'));
