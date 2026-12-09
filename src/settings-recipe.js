@@ -109,5 +109,18 @@ export function mountSettingsRecipe({page, fields, collect, apply, validate}) {
       fileInput.value = '';
     }
   };
+  const shared = location.hash.match(/^#recipe=(.+)$/);
+  if (shared) {
+    try {
+      applyText(decodeRecipe(shared[1]), true).catch(error => {
+        status.textContent = `Could not load shared recipe: ${error.message}`;
+      });
+    } catch (error) {
+      status.textContent = `Could not load shared recipe: ${error.message}`;
+    }
+  }
+  document.getElementById('reset')?.addEventListener('click', () => {
+    if (location.hash.startsWith('#recipe=')) history.replaceState(null, '', location.pathname + location.search);
+  });
   return fieldset;
 }

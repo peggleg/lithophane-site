@@ -83,6 +83,17 @@ try {
   assert.ok(!('photo' in payload.settings));
   assert.ok(!('overlay' in payload.settings));
 
+  const shareUrl = `http://localhost:4175/lithophane/${hash}`;
+  await page.goto('about:blank');
+  await page.goto(shareUrl);
+  await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.startsWith('Settings loaded from link'));
+  assert.equal(await page.inputValue('#printer-size'), '256');
+  assert.equal(await page.inputValue('#width'), '120');
+  assert.equal(await page.inputValue('#height'), '100');
+  assert.equal(await page.inputValue('#frame'), 'custom');
+  assert.equal(await page.inputValue('#detail'), '0.1');
+  assert.equal(await page.locator('#invert').isChecked(), true);
+
   await page.reload();
   await page.setInputFiles('#recipe-file', recipePath);
   await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.startsWith('Settings loaded'));
@@ -191,6 +202,29 @@ try {
   await loadExpect(disabledFrame, 'frame');
   assert.equal(await page.inputValue('#frame'), 'custom');
 
+  const base = 'http://localhost:4175/lithophane/';
+  await page.goto('about:blank');
+  await page.goto(`${base}#recipe=not-valid`);
+  await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.includes('shared recipe'));
+  assert.equal(await page.inputValue('#width'), '105');
+
+  const wrongLink = Buffer.from(JSON.stringify({...recipe, page: 'desk'})).toString('base64url');
+  await page.goto('about:blank');
+  await page.goto(`${base}#recipe=${wrongLink}`);
+  await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.includes('not lithophane'));
+  assert.equal(await page.inputValue('#width'), '105');
+
+  await page.goto('about:blank');
+  await page.goto(`${base}#recipe=${'A'.repeat(90000)}`);
+  await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.includes('64 KiB'));
+  assert.equal(await page.inputValue('#width'), '105');
+
+  await page.goto('about:blank');
+  await page.goto(shareUrl);
+  await page.waitForFunction(() => document.querySelector('#recipe-status').textContent.startsWith('Settings loaded from link'));
+  await page.click('#reset');
+  assert.equal(await page.evaluate(() => location.hash), '');
+
   await page.setViewportSize({width: 390, height: 850});
   const longPage = await write('long-page.json', JSON.stringify({...recipe, page: 'x'.repeat(80), settings: {width: '120'}}));
   await loadExpect(longPage, 'not lithophane');
@@ -198,9 +232,10 @@ try {
   assert.equal(await page.locator('#settings-recipe').evaluate(el => el.getBoundingClientRect().right <= innerWidth), true);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   assert.equal(await page.locator('#recipe-save').isVisible(), true);
+  assert.equal(await page.locator('#recipe-share').isVisible(), true);
   assert.equal(await page.locator('#recipe-load').isVisible(), true);
   assert.deepEqual(errors, []);
-  console.log('Lithophane recipe saved, reloaded, kept crop across photo load, rejected invalid files and fits a 390 px viewport.');
+  console.log('Lithophane recipe saved, shared by link, reloaded, kept crop across photo load, rejected invalid files and fits a 390 px viewport.');
 } finally {
   await browser.close();
   await fs.rm(dir, {recursive: true, force: true});
