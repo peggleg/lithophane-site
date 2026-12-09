@@ -1,6 +1,6 @@
 # Lithophane Shareable Settings Link Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Add a Copy link button that shares the lithophane settings recipe in the URL hash and applies it on load.
 
@@ -40,7 +40,7 @@
 - Consumes: `mountSettingsRecipe({page, fields, collect, apply, validate})` from the recipe feature.
 - Produces: `#recipe-share` (Copy link) in the recipe actions; base64url helpers; one internal `applyText(text, fromLink)` used by file and hash import.
 
-- [ ] **Step 1: Write the failing share test**
+- [x] **Step 1: Write the failing share test**
 
 After the existing save assertions in `scripts/check-settings-recipe-browser.mjs`, click `#recipe-share` and assert:
 
@@ -55,12 +55,12 @@ assert.ok(!('photo' in payload.settings));
 assert.ok(!('overlay' in payload.settings));
 ```
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `node scripts/check-settings-recipe-browser.mjs`
 Expected: FAIL because `#recipe-share` does not exist.
 
-- [ ] **Step 3: Implement the share button and shared apply path**
+- [x] **Step 3: Implement the share button and shared apply path**
 
 In `src/settings-recipe.js`:
 
@@ -70,12 +70,12 @@ In `src/settings-recipe.js`:
 - `share()` builds the current recipe from `collect()`, runs `validate`, compact-JSON encodes it as base64url, sets `location.hash` to `#recipe=...`, and copies the full URL with `navigator.clipboard.writeText`. On clipboard failure, leave the hash and status `Link is in the address bar. Copy it to share.` On validation failure, show `Cannot create link: ...` and set no hash.
 - Base64url: UTF-8 bytes via `TextEncoder`, binary string, `btoa`, replace `+`→`-`, `/`→`_`, strip `=`; decode reverses it and restores padding.
 
-- [ ] **Step 4: Run the share test**
+- [x] **Step 4: Run the share test**
 
 Run: `node scripts/check-settings-recipe-browser.mjs`
 Expected: PASS with the decoded payload matching the saved settings.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/settings-recipe.js scripts/check-settings-recipe-browser.mjs
@@ -95,7 +95,7 @@ git commit -m "feat: add lithophane recipe share link"
 - Consumes: `applyText(text, true)` from Task 1.
 - Produces: hash auto-apply on mount; Reset clears `#recipe=`.
 
-- [ ] **Step 1: Extend the test with link load and rejection cases**
+- [x] **Step 1: Extend the test with link load and rejection cases**
 
 After the share assertions:
 
@@ -114,12 +114,12 @@ assert.equal(await page.locator('#invert').isChecked(), true);
 
 Add malformed and wrong-page hashes (`#recipe=not-valid`, and a base64url recipe with `page:'desk'`), each navigating via `about:blank` then the URL; assert the status contains `shared recipe` and the controls stay at defaults. Load a valid link and click `#reset`; assert `location.hash === ''`.
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `node scripts/check-settings-recipe-browser.mjs`
 Expected: FAIL because the hash is not applied on load.
 
-- [ ] **Step 3: Implement mount-time hash import and Reset cleanup**
+- [x] **Step 3: Implement mount-time hash import and Reset cleanup**
 
 In `src/settings-recipe.js`:
 
@@ -132,12 +132,12 @@ Add to `CHANGELOG.md` under `## 2026-12-09`:
 - Added a Copy link action for lithophane settings recipes; settings travel in the URL hash and are validated on load.
 ```
 
-- [ ] **Step 4: Run the full recipe check**
+- [x] **Step 4: Run the full recipe check**
 
 Run: `node scripts/check-settings-recipe-browser.mjs`
 Expected: PASS, including link round trip, malformed/wrong-page rejection, reset and 390 px layout.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/settings-recipe.js scripts/check-settings-recipe-browser.mjs CHANGELOG.md
