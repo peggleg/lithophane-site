@@ -28,7 +28,7 @@ function applyRecipe(settings){
  render();
  return settings.frame==='lantern'?'Settings loaded. Lantern photos are not included.':'Settings loaded. Photos and generated files are not included.';
 }
-let image=null,worker=null,grid=null,loadId=0,exportId=0,exporting=false,loading=false,renderFrame=0,pendingCrop=false;
+let image=null,worker=null,grid=null,loadId=0,exportId=0,exporting=false,loading=false,renderFrame=0,pendingCrop=false,calibrationWorker=null;
 let source={name:'My lithophane',custom:false};
 const canvas=$('preview'),ctx=canvas.getContext('2d',{willReadFrequently:true});
 const n=id=>Number($(id).value);
@@ -166,7 +166,27 @@ function askExportName(name){
   dialog.returnValue='cancel';dialog.showModal();input.focus();input.select();
  });
 }
+function stopCalibration(report=false){
+ if(!calibrationWorker)return;
+ calibrationWorker.terminate();calibrationWorker=null;$('calibration').disabled=false;$('cancel').hidden=true;
+ $('export-status').textContent=report?'Calibration cancelled.':'Calibration pack was not downloaded.';
+}
+function startCalibration(){
+ const printer=printerPicker.get();
+ cancelExport(false);$('calibration').disabled=true;$('cancel').hidden=false;$('export-status').textContent='Preparing calibration pack…';
+ try{calibrationWorker=new Worker(new URL('./calibration-worker.js',import.meta.url),{type:'module'});}catch{$('calibration').disabled=false;$('cancel').hidden=true;$('export-status').textContent='Could not prepare calibration pack.';return;}
+ calibrationWorker.onmessage=({data})=>{
+  if(data.error){stopCalibration();$('export-status').textContent='Could not prepare calibration pack: '+data.error;return;}
+  if(!data.chunks)return;
+  download(new Blob(data.chunks,{type:'application/zip'}),`lithophane-calibration-${printer}.zip`,'application/zip');
+  stopCalibration();
+  $('export-status').textContent='Downloaded calibration pack. Print both ladders and record the results.';
+ };
+ calibrationWorker.onerror=()=>{stopCalibration();$('export-status').textContent='Could not prepare calibration pack.';};
+ calibrationWorker.postMessage({printer});
+}
 function cancelExport(report=true){
+ stopCalibration(report);
  const wasExporting=exporting;++exportId;worker?.terminate();worker=null;exporting=false;
  if(wasExporting)$('export-status').textContent=report?'Export cancelled.':'Settings or photo changed; the previous export was cancelled.';
  $('progress').hidden=true;$('cancel').hidden=true;controlsEnabled(!!grid);
@@ -210,7 +230,7 @@ async function startExport(format,test=false){
   job.postMessage({panel,format,image:copy,adjustments:photoAdjustments,budget},copy?[copy]:[]);copy=null;
  }catch(e){copy?.close();if(token!==exportId)return;cancelExport(false);$('export-status').textContent=e.name==='AbortError'?'Save cancelled.':`Export failed: ${e.message}`;}
 }
-$('stl').onclick=()=>startExport('stl');$('three-mf').onclick=()=>startExport('3mf');$('test-fit').onclick=()=>startExport('stl',true);$('cancel').onclick=()=>cancelExport();
+$('stl').onclick=()=>startExport('stl');$('three-mf').onclick=()=>startExport('3mf');$('test-fit').onclick=()=>startExport('stl',true);$('calibration').onclick=startCalibration;$('cancel').onclick=()=>cancelExport();
 function resetCrop(){ $('zoom').value=100;$('panx').value=50;$('pany').value=50; }
 $('reset-crop').onclick=()=>{cancelExport(false);resetCrop();render();};
 $('summary').onclick=()=>{
@@ -225,7 +245,7 @@ $('reset').onclick=()=>{pendingCrop=false;printerPicker.reset();$('width').max=$
  $('invert').checked=false;$('overlay').checked=true;$('frame').value='postcard';layoutMode();
  canvas.width=1;canvas.height=1;canvas.style.display='none';$('empty').hidden=false;$('fit-overlay').hidden=true;$('material-estimate').textContent='Add a photo';$('export-status').textContent='Session cleared. Existing downloads stay on your device.';$('feedback').textContent='Everything happens in this browser. No account needed.';render();
 };
-window.addEventListener('pagehide',()=>{$('reset').click();lanternUI?.dispose();cancelAnimationFrame(renderFrame);});
+window.addEventListener('pagehide',()=>{stopCalibration();$('reset').click();lanternUI?.dispose();cancelAnimationFrame(renderFrame);});
 $('choose-lantern').onclick=()=>{cancelExport(false);$('frame').value='lantern';layoutMode();$('studio').scrollIntoView({behavior:'smooth'});};
 mountSettingsRecipe({page:'lithophane',fields:recipeFields,collect:collectRecipe,apply:applyRecipe,validate:validateRecipe});
 render();
