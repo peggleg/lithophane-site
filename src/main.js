@@ -3,6 +3,7 @@ import {printLimit,printerSizeText} from './printer-settings.js';
 import {filamentAssumptionsFor,panelGrams} from './filament.js';
 import './theme.js';
 import {mountSettingsRecipe} from './settings-recipe.js';
+import {printPackMetadata,printPackLicence} from './print-pack.js';
 import {mountSampleGallery} from './sample-gallery.js';
 import './style.css';
 import {exportFilename,chooseSaveTarget} from './export-save.js';
@@ -88,7 +89,7 @@ function validateRecipe(settings){
  const candidate={...collectRecipe(),...settings};
  checkPanel({printer:candidate['printer-size'],width:Number(candidate.width),height:Number(candidate.height),min:Number(candidate.min),max:Number(candidate.max)},Number(candidate.overlap));
 }
-function controlsEnabled(valid){for(const id of ['stl','three-mf','summary','test-fit'])$(id).disabled=!valid||exporting||loading;}
+function controlsEnabled(valid){for(const id of ['stl','three-mf','summary','test-fit','print-pack'])$(id).disabled=!valid||exporting||loading;}
 function render(){
  for(const b of document.querySelectorAll('[data-orientation]')){const size=postcardSize(b.dataset.orientation);b.setAttribute('aria-pressed',String(n('width')===size.width&&n('height')===size.height));}
  $('brightness-value').value=$('brightness').value;$('contrast-value').value=$('contrast').value;
@@ -193,19 +194,20 @@ function cancelExport(report=true){
 }
 async function startExport(format,test=false){
  if(!grid||loading)return;cancelExport(false);
- const panel=test?{printer:printerPicker.get(),width:20,height:20,min:grid.max,max:grid.max,cols:2,rows:2,tones:new Float32Array(4)}:{...grid};
+ const pack=format==='pack',panel=test?{printer:printerPicker.get(),width:20,height:20,min:grid.max,max:grid.max,cols:2,rows:2,tones:new Float32Array(4)}:{...grid};
  const photoAdjustments=adjustments(),budget=memoryBudget(navigator.deviceMemory);
  const token=exportId;let copy=null;
  try{
-  assertExportBudget(panel,format,budget,test?0:image.width*image.height);
+  assertExportBudget(panel,pack?'3mf':format,budget,test?0:image.width*image.height);
   if(!test&&typeof OffscreenCanvas==='undefined')throw Error('This browser does not support local image export. Try a current browser with OffscreenCanvas support.');
   if(source.custom)$('export-status').textContent='Choose a file name and save destination.';
-  const destination=await chooseSaveTarget({name:test?`${source.name.replace(/\.(jpe?g|png|webp)$/i,'')}-corner-test`:source.name,panel,format,custom:source.custom,picker:typeof window.showSaveFilePicker==='function'?window.showSaveFilePicker.bind(window):null,askName:askExportName});
+  const destination=await chooseSaveTarget({name:test?`${source.name.replace(/\.(jpe?g|png|webp)$/i,'')}-corner-test`:pack?`${source.name.replace(/\.(jpe?g|png|webp)$/i,'')}-print-pack`:source.name,panel,format:pack?'zip':format,custom:source.custom,picker:typeof window.showSaveFilePicker==='function'?window.showSaveFilePicker.bind(window):null,askName:askExportName});
   if(token!==exportId)return;
   if(!destination){$('export-status').textContent='Save cancelled.';return;}
-  exporting=true;controlsEnabled(false);$('progress').hidden=false;$('progress').value=0;$('cancel').hidden=false;$('export-status').textContent='Building your file locally at the selected spacing…';
+  exporting=true;controlsEnabled(false);$('progress').hidden=false;$('progress').value=0;$('cancel').hidden=false;$('export-status').textContent=pack?'Building your print pack locally…':'Building your file locally at the selected spacing…';
   if(!test)copy=await createImageBitmap(image);
   if(token!==exportId){copy?.close();return;}
+  const packData=pack?{guide:printSummary(panel),recipe:JSON.stringify({format:'design-studio-recipe',version:1,page:'lithophane',createdAt:new Date().toISOString(),settings:collectRecipe()}),metadata:printPackMetadata({panel,printer:panel.printer,frame:$('frame').value,frameUrl:$('frame').value==='custom'?'https://makerworld.com/en/@peggleg':FRAME_URL}),licence:printPackLicence()}:{};
   const job=new Worker(new URL('./export-worker.js',import.meta.url),{type:'module'});worker=job;
   job.onmessage=async({data})=>{
    if(token!==exportId)return;
@@ -227,16 +229,16 @@ async function startExport(format,test=false){
    }
   };
   job.onerror=()=>{if(token!==exportId)return;cancelExport(false);$('export-status').textContent='Export failed at the requested quality. The browser may have run out of memory. No lower-resolution file was generated; try another device or deliberately choose a smaller panel or wider spacing.';};
-  job.postMessage({panel,format,image:copy,adjustments:photoAdjustments,budget},copy?[copy]:[]);copy=null;
+  job.postMessage({panel,format,image:copy,adjustments:photoAdjustments,budget,...packData},copy?[copy]:[]);copy=null;
  }catch(e){copy?.close();if(token!==exportId)return;cancelExport(false);$('export-status').textContent=e.name==='AbortError'?'Save cancelled.':`Export failed: ${e.message}`;}
 }
-$('stl').onclick=()=>startExport('stl');$('three-mf').onclick=()=>startExport('3mf');$('test-fit').onclick=()=>startExport('stl',true);$('calibration').onclick=startCalibration;$('cancel').onclick=()=>cancelExport();
+$('stl').onclick=()=>startExport('stl');$('three-mf').onclick=()=>startExport('3mf');$('test-fit').onclick=()=>startExport('stl',true);$('print-pack').onclick=()=>startExport('pack');$('calibration').onclick=startCalibration;$('cancel').onclick=()=>cancelExport();
 function resetCrop(){ $('zoom').value=100;$('panx').value=50;$('pany').value=50; }
 $('reset-crop').onclick=()=>{cancelExport(false);resetCrop();render();};
-$('summary').onclick=()=>{
- if(!grid)return;const p=grid;
- download(`LITHOPHANE — PRINT SUMMARY\n\n${printerSizeText(p)}\nPanel: ${p.width} × ${p.height} mm\nThickness: ${p.min}–${p.max} mm\nMesh: ${$('mesh-summary').textContent}\nMaterial estimate: ${$('material-estimate').textContent}\n${filamentAssumptions}\nCorner fit test: ${panelGrams(20,20,p.max).toFixed(1)} g PLA at the default settings.\n${$('fit-summary').textContent}\n\nPhoto adjustments: ${$('crop').value}, zoom ${n('zoom')}%, crop position ${n('panx')}% / ${n('pany')}%, brightness ${n('brightness')}, contrast ${n('contrast')}, invert ${$('invert').checked}\n\nSTARTING PRINT SETTINGS\nWhite PLA; 0.12–0.16 mm layers; 8% gyroid sparse infill; 2 wall loops; 4 top and bottom layers; vertical orientation with a brim. Slice at 100% scale in millimetres. Mesh spacing is independent of nozzle width and layer height. Inspect toolpaths; use the slicer for time and filament estimates. Thin photo areas may be filled by the shells. Gyroid can affect backlit image quality; test transmission and the corner fit before printing the panel.\n\nLIGHTING\nLED tealights only, no flame. Postcard frame for Bambu LED kit: 105 × 148 × 3 mm, portrait or landscape; cable exit in base. 0.2 mm is mechanical fit allowance, not thermal clearance. Ventilate, avoid pinched wires, follow manufacturer guidance and test temperatures.\n\nPostcard frame and licence: ${FRAME_URL}\nPhotos and models were generated locally and were not uploaded or stored by this app.\n`,exportFilename(`${source.name.replace(/\.(jpe?g|png|webp)$/i,'')}-print-summary`,p,'txt'),'text/plain');
-};
+function printSummary(p){
+ return `LITHOPHANE — PRINT SUMMARY\n\n${printerSizeText(p)}\nPanel: ${p.width} × ${p.height} mm\nThickness: ${p.min}–${p.max} mm\nMesh: ${$('mesh-summary').textContent}\nMaterial estimate: ${$('material-estimate').textContent}\n${filamentAssumptions}\nCorner fit test: ${panelGrams(20,20,p.max).toFixed(1)} g PLA at the default settings.\n${$('fit-summary').textContent}\n\nPhoto adjustments: ${$('crop').value}, zoom ${n('zoom')}%, crop position ${n('panx')}% / ${n('pany')}%, brightness ${n('brightness')}, contrast ${n('contrast')}, invert ${$('invert').checked}\n\nSTARTING PRINT SETTINGS\nWhite PLA; 0.12–0.16 mm layers; 8% gyroid sparse infill; 2 wall loops; 4 top and bottom layers; vertical orientation with a brim. Slice at 100% scale in millimetres. Mesh spacing is independent of nozzle width and layer height. Inspect toolpaths; use the slicer for time and filament estimates. Thin photo areas may be filled by the shells. Gyroid can affect backlit image quality; test transmission and the corner fit before printing the panel.\n\nLIGHTING\nLED tealights only, no flame. Postcard frame for Bambu LED kit: 105 × 148 × 3 mm, portrait or landscape; cable exit in base. 0.2 mm is mechanical fit allowance, not thermal clearance. Ventilate, avoid pinched wires, follow manufacturer guidance and test temperatures.\n\nPostcard frame and licence: ${FRAME_URL}\nPhotos and models were generated locally and were not uploaded or stored by this app.\n`;
+}
+$('summary').onclick=()=>{if(!grid)return;download(printSummary(grid),exportFilename(`${source.name.replace(/\.(jpe?g|png|webp)$/i,'')}-print-summary`,grid,'txt'),'text/plain');};
 $('reset').onclick=()=>{pendingCrop=false;printerPicker.reset();$('width').max=$('height').max=170;lanternUI?.setPrinter('a1-mini');
  ++lanternReset;lanternUI?.reset();
  endDrag();

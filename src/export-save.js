@@ -1,5 +1,5 @@
 export function exportFilename(name,panel,format){
- const base=String(name).replace(/\.(?:jpe?g|png|webp|stl|3mf|txt)$/i,'').normalize('NFKC').replace(/[<>:"/\\|?*\x00-\x1f]/g,'').trim().replace(/\s+/g,'-').replace(/[. ]+$/g,'').slice(0,100)||'My-lithophane';
+ const base=String(name).replace(/\.(?:jpe?g|png|webp|stl|3mf|txt|zip)$/i,'').normalize('NFKC').replace(/[<>:"/\\|?*\x00-\x1f]/g,'').trim().replace(/\s+/g,'-').replace(/[. ]+$/g,'').slice(0,100)||'My-lithophane';
  return `${base}-${panel.width}x${panel.height}x${panel.max}mm.${format}`;
 }
 
