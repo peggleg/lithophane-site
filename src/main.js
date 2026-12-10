@@ -169,12 +169,12 @@ function askExportName(name){
 function stopCalibration(report=false){
  if(!calibrationWorker)return;
  calibrationWorker.terminate();calibrationWorker=null;$('calibration').disabled=false;$('cancel').hidden=true;
- if(report)$('export-status').textContent='Calibration cancelled.';
+ $('export-status').textContent=report?'Calibration cancelled.':'Calibration pack was not downloaded.';
 }
 function startCalibration(){
  const printer=printerPicker.get();
  cancelExport(false);$('calibration').disabled=true;$('cancel').hidden=false;$('export-status').textContent='Preparing calibration pack…';
- calibrationWorker=new Worker(new URL('./calibration-worker.js',import.meta.url),{type:'module'});
+ try{calibrationWorker=new Worker(new URL('./calibration-worker.js',import.meta.url),{type:'module'});}catch{$('calibration').disabled=false;$('cancel').hidden=true;$('export-status').textContent='Could not prepare calibration pack.';return;}
  calibrationWorker.onmessage=({data})=>{
   if(data.error){stopCalibration();$('export-status').textContent='Could not prepare calibration pack: '+data.error;return;}
   if(!data.chunks)return;

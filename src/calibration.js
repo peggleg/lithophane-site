@@ -44,6 +44,7 @@ export function calibrationGuide(printer) {
   return `LITHOPHANE CALIBRATION PACK
 
 ${printerSizeText(printer)}
+Supported printers: A1 mini and Bambu A1.
 
 LIGHT / THICKNESS LADDER
 Print the 120 x 80 mm panel with the same filament, LEDs and orientation you plan to use.
@@ -57,8 +58,16 @@ ${slots}
 
 Use the result to choose the clearance for a frame or rail test. This is a printer, fit and light check, not a frame specification or load rating. Measure the actual frame or rail before changing a published model.
 
+RESULTS
+Band that disappears first: ______
+Band that remains visible: ______
+First slot that accepts the tab: ______
+First loose slot: ______
+Filament / colour: ______
+LED / light: ______
+
 PRINTING
-Print in millimetres at 0.2 mm layers. Use your normal lithophane filament, plate and starting profile; confirm the profile after import. Keep the light ladder vertical and the clearance plate flat. Remove any elephant's foot before judging the narrow slots.
+Print in millimetres with the same layer height as your panel (0.12–0.16 mm on this page). Use your normal lithophane filament, plate and starting profile; confirm the profile after import. Keep the light ladder vertical and the clearance plate flat. Remove any elephant's foot before judging the narrow slots.
 
 FILES
 light-ladder.stl

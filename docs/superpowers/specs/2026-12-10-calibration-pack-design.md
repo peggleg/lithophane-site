@@ -7,7 +7,7 @@ Give a lithophane visitor a small, reproducible test print for two things the co
 ## Scope
 
 - `/lithophane/` only.
-- A single **Download calibration pack** STL ZIP, generated locally for the selected printer.
+- A single **Calibration pack** STL ZIP, generated locally for the selected printer.
 - Three printed parts plus a guide and print-settings sidecar.
 - No photo, model or account needed; the pack uses fixed calibration geometry.
 
@@ -38,7 +38,7 @@ The pack fits both the A1 mini and 256 mm printers.
   - asserts every part fits the selected printer;
   - returns ZIP chunks from `zipParts` with the three STLs, guide and `profileSidecar('lithophane', printer)`.
 - `src/calibration-worker.js` initializes Manifold and calls `buildCalibration`.
-- `lithophane/index.html` adds a quiet **Calibration pack** button near the corner test strip.
+- `lithophane/index.html` adds a quiet **Calibration pack** button in the export row beside the STL, 3MF and print-summary actions, so it is visible without a photo.
 - `src/main.js` starts the worker, downloads `lithophane-calibration-<printer>.zip`, and lets the existing Cancel control stop it.
 - No 3MF is claimed for the pack; the guide says the STLs are millimetres and to use the normal lithophane print profile.
 

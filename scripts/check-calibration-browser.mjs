@@ -9,6 +9,8 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('http://localhost:4175/lithophane/');
   assert.equal(await page.locator('#calibration').isVisible(), true);
+  assert.equal(await page.locator('#calibration').textContent(), 'Calibration pack');
+  assert.equal(await page.locator('#calibration').evaluate(el => Boolean(el.closest('.export'))), true);
   for (const [printer, label] of [['a1-mini', 'A1 mini'], ['256', 'Bambu A1']]) {
     await page.selectOption('#printer-size', printer);
     const pending = page.waitForEvent('download');
@@ -20,6 +22,30 @@ try {
     assert.match(new TextDecoder().decode(entries['CALIBRATION-GUIDE.txt']), new RegExp(label));
     await page.waitForFunction(() => document.querySelector('#calibration').disabled === false);
   }
+  await page.addInitScript(() => {
+    const Native = window.Worker;
+    window.Worker = class extends Native {
+      postMessage(message, ...args) {
+        if (message && message.printer && !message.action) {
+          setTimeout(() => { try { super.postMessage(message, ...args); } catch {} }, 1500);
+          return;
+        }
+        super.postMessage(message, ...args);
+      }
+    };
+  });
+  await page.goto('http://localhost:4175/lithophane/');
+  let downloaded = false;
+  page.on('download', () => { downloaded = true; });
+  await page.click('#calibration');
+  await page.waitForFunction(() => !document.querySelector('#cancel').hidden);
+  await page.click('#cancel');
+  await page.waitForFunction(() => document.querySelector('#export-status').textContent.includes('Calibration cancelled'));
+  await page.waitForTimeout(2000);
+  assert.equal(downloaded, false);
+  assert.equal(await page.locator('#calibration').isEnabled(), true);
+  assert.equal(await page.locator('#cancel').isHidden(), true);
+
   await page.setViewportSize({width: 390, height: 850});
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   assert.equal(await page.locator('#calibration').isVisible(), true);

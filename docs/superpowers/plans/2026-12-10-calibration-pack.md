@@ -4,7 +4,7 @@
 
 **Goal:** Add a locally generated calibration ZIP with a light/thickness ladder, a clearance plate/tab and a print guide.
 
-**Architecture:** `src/calibration.js` builds the panel with `makePanel` and the clearance parts with Manifold, then ZIPs three STLs, a guide and the lithophane print-settings sidecar. A worker runs it off the main thread; the lithophane page exposes one button near the corner test.
+**Architecture:** `src/calibration.js` builds the panel with `makePanel` and the clearance parts with Manifold, then ZIPs three STLs, a guide and the lithophane print-settings sidecar. A worker runs it off the main thread; the lithophane page exposes one button in the export row.
 
 **Tech Stack:** Vanilla ES modules, manifold-3d, existing `zipParts`, `stlBytes`, `makePanel`, `profileSidecar`, Playwright.
 
@@ -120,7 +120,7 @@ Expected: FAIL because `#calibration` does not exist.
 - [ ] **Step 3: Implement the worker and UI**
 
 - `calibration-worker.js`: initialize Manifold with `wasmUrl`, call `buildCalibration(module, data.printer)`, post `{chunks}` with transferables, or `{error}`.
-- Add `<button id="calibration" class="quiet">Download calibration pack</button>` after the corner test strip in `lithophane/index.html`.
+- Add `<button id="calibration" class="quiet">Calibration pack</button>` in the export row after the print-summary button in `lithophane/index.html`, so it is visible without a photo.
 - In `main.js`:
   - track a calibration worker separately;
   - `startCalibration()` cancels exports/calibration, disables `#calibration`, shows Cancel, starts the worker, downloads `lithophane-calibration-${printerPicker.get()}.zip`, restores the button and reports status;

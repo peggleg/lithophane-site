@@ -37,6 +37,20 @@ function closed(mesh) {
   assert.ok([...edges.values()].every(count => count === 2), 'closed mesh');
 }
 
+function solid(mesh) {
+  return new module.Manifold(new module.Mesh({numProp: 3, vertProperties: mesh.vertices, triVerts: mesh.faces}));
+}
+
+function checkSolid(mesh) {
+  const value = solid(mesh);
+  assert.equal(value.status(), 'NoError');
+  assert.ok(value.volume() > 0);
+  const pieces = value.decompose();
+  assert.equal(pieces.length, 1);
+  for (const piece of pieces) piece.delete();
+  value.delete();
+}
+
 test('calibration pack has the documented bands, slots, dimensions and guide', () => {
   assert.equal(CALIBRATION_BANDS.length, 8);
   assert.deepEqual(CALIBRATION_BANDS.map(band => band.thickness), ['3.00', '2.69', '2.37', '2.06', '1.74', '1.43', '1.11', '0.80']);
@@ -46,11 +60,32 @@ test('calibration pack has the documented bands, slots, dimensions and guide', (
   assert.deepEqual(bounds(parts[0].mesh), [120, 80, 3]);
   assert.deepEqual(bounds(parts[1].mesh), [100, 60, 6]);
   assert.deepEqual(bounds(parts[2].mesh), [30, 10, 3]);
-  for (const part of parts) closed(part.mesh);
+  for (const part of parts) { closed(part.mesh); checkSolid(part.mesh); }
+  const light = parts[0].mesh;
+  for (const [index, band] of CALIBRATION_BANDS.entries()) {
+    const center = index * 15 + 7.5;
+    let thickness = 0;
+    for (let i = 0; i < light.vertices.length; i += 3) if (Math.abs(light.vertices[i] - center) <= 1) thickness = Math.max(thickness, light.vertices[i + 2]);
+    assert.ok(Math.abs(thickness - Number(band.thickness)) < 0.01, `band ${index + 1} thickness`);
+  }
+  const plate = solid(parts[1].mesh), slice = plate.slice(3);
+  for (const [index, width] of CALIBRATION_SLOTS.entries()) {
+    const center = -35 + index * 14, value = Number(width);
+    const inside = module.CrossSection.square([value - 0.04, 1], true).translate([center, -29.5]);
+    const outside = module.CrossSection.square([value + 0.04, 1], true).translate([center, -29.5]);
+    const empty = slice.intersect(inside), edge = slice.intersect(outside);
+    assert.ok(empty.area() < 1e-4, `slot ${index + 1} is open`);
+    assert.ok(edge.area() > 0.005, `slot ${index + 1} edge exists`);
+    for (const object of [inside, outside, empty, edge]) object.delete();
+  }
+  slice.delete(); plate.delete();
   assert.match(guide, /3\.00 mm/);
   assert.match(guide, /0\.80 mm/);
   assert.match(guide, /3\.5 mm/);
   assert.match(guide, /A1 mini/);
+  assert.match(guide, /Supported printers: A1 mini and Bambu A1/);
+  assert.match(guide, /0\.12–0\.16 mm/);
+  assert.match(guide, /RESULTS/);
   assert.match(guide, /not a frame specification or load rating/);
 });
 
