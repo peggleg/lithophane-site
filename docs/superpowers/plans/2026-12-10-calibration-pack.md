@@ -1,6 +1,6 @@
 # Lithophane Calibration Pack Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Add a locally generated calibration ZIP with a light/thickness ladder, a clearance plate/tab and a print guide.
 
@@ -43,7 +43,7 @@
   - `calibrationParts(module, printer) -> {parts, guide}` with `parts: [{name, mesh}]`.
   - `buildCalibration(module, printer) -> Uint8Array[]` ZIP chunks.
 
-- [ ] **Step 1: Write the failing Node test**
+- [x] **Step 1: Write the failing Node test**
 
 Create `test/calibration-pack.test.js` using the existing Manifold test pattern. Assert:
 
@@ -62,12 +62,12 @@ assert.equal(guide.includes('3.00 mm'), true);
 
 Use a small closed-mesh check for each part and assert `buildCalibration(module, 'a1-mini')` unzips to exactly `light-ladder.stl`, `clearance-ladder.stl`, `clearance-tab.stl`, `CALIBRATION-GUIDE.txt`, `PRINT-SETTINGS.json`. Repeat the printer-fit assertion for `256`.
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `node --test test/calibration-pack.test.js`
 Expected: FAIL because `src/calibration.js` does not exist.
 
-- [ ] **Step 3: Implement `src/calibration.js`**
+- [x] **Step 3: Implement `src/calibration.js`**
 
 - `CALIBRATION_BANDS = [{tone:0, thickness:'3.00'}, {tone:36,...}, ...]` for 0/36/73/109/146/182/219/255 using `3 - tone/255*2.2`.
 - `CALIBRATION_SLOTS = ['3.0','3.1','3.2','3.3','3.4','3.5']`.
@@ -79,12 +79,12 @@ Expected: FAIL because `src/calibration.js` does not exist.
 - `calibrationGuide(printer)` includes the eight band rows, six slot rows, “not a frame specification or load rating”, and `printerSizeText(printer)`.
 - `buildCalibration` returns `zipParts` with the three STLs, guide and `profileSidecar('lithophane', printer)`.
 
-- [ ] **Step 4: Run the Node test**
+- [x] **Step 4: Run the Node test**
 
 Run: `node --test test/calibration-pack.test.js`
 Expected: PASS for both printers and exact ZIP entries.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/calibration.js test/calibration-pack.test.js
@@ -108,16 +108,16 @@ git commit -m "feat: generate lithophane calibration pack"
 - Consumes: `buildCalibration(module, printer)` from Task 1.
 - Produces: `#calibration` button; worker downloads `lithophane-calibration-<printer>.zip`.
 
-- [ ] **Step 1: Write the failing browser check**
+- [x] **Step 1: Write the failing browser check**
 
 `scripts/check-calibration-browser.mjs` loads `/lithophane/` with no photo, clicks `#calibration`, waits for the ZIP download, asserts the filename and the five entries, then selects `256`, repeats, and checks the button at 390 px. Use a small local ZIP entry reader like `test/clicker.test.js`.
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `node scripts/check-calibration-browser.mjs`
 Expected: FAIL because `#calibration` does not exist.
 
-- [ ] **Step 3: Implement the worker and UI**
+- [x] **Step 3: Implement the worker and UI**
 
 - `calibration-worker.js`: initialize Manifold with `wasmUrl`, call `buildCalibration(module, data.printer)`, post `{chunks}` with transferables, or `{error}`.
 - Add `<button id="calibration" class="quiet">Calibration pack</button>` in the export row after the print-summary button in `lithophane/index.html`, so it is visible without a photo.
@@ -128,12 +128,12 @@ Expected: FAIL because `#calibration` does not exist.
   - `cancelExport()` also stops calibration; pagehide stops it.
 - Add `check-calibration-browser.mjs` to `test:browser:smoke` and a changelog line.
 
-- [ ] **Step 4: Run the browser check**
+- [x] **Step 4: Run the browser check**
 
 Run: `node scripts/check-calibration-browser.mjs`
 Expected: PASS for both printers, exact ZIP entries, no page errors and 390 px layout.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/calibration-worker.js lithophane/index.html src/main.js scripts/check-calibration-browser.mjs package.json CHANGELOG.md
