@@ -44,11 +44,11 @@ Playwright's Chromium is the default browser. Set `CHROMIUM_PATH` to use a syste
 
 ## Verification and CI
 
-The current suite is **385 Node tests**, a **12-script browser smoke suite** and a **70-script full browser suite**.
+The current suite is **389 Node tests**, a **15-script browser smoke suite** and a **73-script full browser suite**.
 
 - `npm test` runs the Node suite.
 - `npm run check:resolution` validates full-resolution meshes, every directed edge, STL coordinates and 3MF records.
-- `npm run test:browser:smoke` covers navigation, homepage, WebGL fallback, stale exports, desk, products, text generators, studio layout, fans, cylinders, hooks and ornaments.
+- `npm run test:browser:smoke` covers navigation, homepage, WebGL fallback, stale exports, settings recipes and share links, calibration, print packs, desk, products, text generators, studio layout, fans, cylinders, hooks and ornaments.
 - `npm run test:browser:all` runs every browser check that uses the standard preview server.
 
 [GitHub Actions](.github/workflows/ci.yml) runs the Node suite, `check:assets`, both builds, `check:preview` and `check:resolution` on pull requests and pushes. A browser smoke job runs on every change, and the full browser suite runs nightly at 03:00 UTC. npm and Playwright browsers are cached. Checks that need a separate seasonal or alternate-origin server are not part of the nightly job until those servers have a CI recipe.

@@ -1,6 +1,6 @@
 # Product and implementation review
 
-> **Current status (8 December 2026):** This is the historical review of the pre-correction prototype. Several findings are now resolved: the committed suite is 385 Node tests plus the browser smoke and nightly jobs in `.github/workflows/ci.yml`; replacement-photo loading blocks downloads; effective detail and file sizes are reported; and the page registry is the single source for routes, SEO, navigation and homepage cards. Physical frame, LED and thermal validation, and the real-print gallery, remain outstanding. See [QUALITY_VALIDATION.md](QUALITY_VALIDATION.md) and [CHANGELOG.md](CHANGELOG.md) for current evidence.
+> **Current status (10 December 2026):** This is the historical review of the pre-correction prototype. Several findings are now resolved: the committed suite is 389 Node tests plus the browser smoke and nightly jobs in `.github/workflows/ci.yml`; replacement-photo loading blocks downloads; effective detail and file sizes are reported; and the page registry is the single source for routes, SEO, navigation and homepage cards. Physical frame, LED and thermal validation, and the real-print gallery, remain outstanding. See [QUALITY_VALIDATION.md](QUALITY_VALIDATION.md) and [CHANGELOG.md](CHANGELOG.md) for current evidence.
 
 The October 2026 resolution correction removed the sample cap, reported effective detail and file sizes, separated screen rendering, blocked downloads during replacement loading, and validated Bambu Studio imports. The findings below describe the earlier checkpoint; calibrated lighting, physical testing, cross-browser coverage (CI currently runs Chromium only) and the other feature proposals remain outstanding.
 
@@ -41,13 +41,13 @@ The static, browser-local architecture fits the privacy and low-cost goals. Opti
 
 | Feature | Benefit | Suggested timing |
 | --- | --- | --- |
-| Filament/light calibration ladder | Print several known thicknesses, compare against the intended LED and choose a tonal range before a full panel. Complements the existing corner coupon. | Before validated presets |
-| Mechanical tolerance ladder | Compare several candidate fit clearances in one small print; keep the requested 0.2 mm as the target until testing establishes the right allowance. | With frame prototypes |
+| Filament/light calibration ladder | Print several known thicknesses, compare against the intended LED and choose a tonal range before a full panel. Complements the existing corner coupon. | Delivered: the calibration pack includes a light/thickness ladder, clearance plate, tab and print guide. |
+| Mechanical tolerance ladder | Compare several candidate fit clearances in one small print; keep the requested 0.2 mm as the target until testing establishes the right allowance. | Delivered in the calibration pack as a clearance plate and tab; 0.2 mm remains the target until physical testing. |
 | Interchangeable panel system | One standard panel interface fits both lighting bases; seasonal panels can be swapped without reprinting the whole frame. | During frame design |
 | Printer build-area check | Warn when a selected panel plus brim will exceed the chosen printer's usable area; display the proposed orientation. | Delivered: A1 mini/256 per-part checks now block oversized exports. |
-| Settings-only recipe export/import | Reuse dimensions, tone controls and a frame version through a local JSON download; never include the photo or auto-save it. | Next software release |
+| Settings-only recipe export/import | Reuse dimensions, tone controls and a frame version through a local JSON download; never include the photo or auto-save it. | Delivered: local JSON recipe export/import and shareable settings-only links. |
 | Personalised border | Add a short name/date/message outside the visible photo and mounting area, with minimum feature-size checks. | After frame interface |
-| Versioned print pack | Bundle the panel, settings summary, frame version/link, assembly instructions and licence; make it clear whether frames are separate MakerWorld downloads. | After validated frames |
+| Versioned print pack | Bundle the panel, settings summary, frame version/link, assembly instructions and licence; make it clear whether frames are separate MakerWorld downloads. | Delivered: one ZIP contains the panel STL and 3MF, print guide, settings recipe, metadata and licence; frames remain separate MakerWorld downloads. |
 | Later panel shapes | Curved panels, ornaments and multi-panel lamps need geometry-specific print and light testing. | Later, not a preview blocker |
 
 These features can generally remain client-side/static. Private preview access and account-level bot protection are separate Cloudflare configuration concerns.
