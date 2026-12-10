@@ -1,6 +1,6 @@
 # Lithophane Print Pack v2 Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Add a versioned print pack containing the lithophane STL, 3MF, guide, recipe, metadata and licence.
 
@@ -44,7 +44,7 @@
   - `printPackLicence() -> string`
   - `printPackFiles({mesh, printer, guide, recipe, metadata, licence}) -> Uint8Array[]`
 
-- [ ] **Step 1: Write the failing Node test**
+- [x] **Step 1: Write the failing Node test**
 
 Create `test/print-pack.test.js`:
 
@@ -61,23 +61,23 @@ assert.match(new TextDecoder().decode(files['LICENCE.txt']), /separate MakerWorl
 
 Use the same local stored-ZIP reader as `test/clicker.test.js`.
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `node --test test/print-pack.test.js`
 Expected: FAIL because `src/print-pack.js` does not exist.
 
-- [ ] **Step 3: Implement `src/print-pack.js`**
+- [x] **Step 3: Implement `src/print-pack.js`**
 
 - `printPackMetadata` returns pack name, version 2, generator, createdAt, printer, frame, frameUrl, panel `{width,height,min,max,detail}`, and the exact file list.
 - `printPackLicence` states: panel generated locally from the visitor's photo; photo not included; frame models are separate MakerWorld downloads and their licences apply; repository licence applies to the code/artwork.
 - `printPackFiles` returns `zipParts` with `stlBytes(mesh)`, `threeMfParts(mesh, undefined, printer)`, `strToU8(guide)`, `strToU8(recipe)`, `strToU8(JSON.stringify(metadata,null,2))`, `strToU8(licence)`.
 
-- [ ] **Step 4: Run the Node test**
+- [x] **Step 4: Run the Node test**
 
 Run: `node --test test/print-pack.test.js`
 Expected: PASS with the exact six entries and metadata/licence checks.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/print-pack.js test/print-pack.test.js
@@ -101,28 +101,28 @@ git commit -m "feat: build lithophane print pack archive"
 - Consumes: `printPackFiles` from Task 1.
 - Produces: `#print-pack` button; `startExport('pack')`; ZIP download named `<photo>-<width>x<height>x<max>mm.zip`.
 
-- [ ] **Step 1: Write the failing browser check**
+- [x] **Step 1: Write the failing browser check**
 
 `scripts/check-print-pack-browser.mjs` loads `/lithophane/`, sets an 8 × 8 test PNG, sets width 60, height 40, detail 0.5, waits for `#stl`, clicks `#print-pack`, downloads the ZIP, and asserts the six entries, `PRINT-PACK.json` values, recipe/guide, and the 390 px layout. Repeat for `256`. Add a delayed-workercancel case if practical.
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `node scripts/check-print-pack-browser.mjs`
 Expected: FAIL because `#print-pack` does not exist.
 
-- [ ] **Step 3: Implement the worker and UI**
+- [x] **Step 3: Implement the worker and UI**
 
 - `export-worker.js`: accept `format:'pack'`; use the 3MF budget, sample/build one mesh, and return `printPackFiles(...)` as an `application/zip` blob. Accept `guide`, `recipe`, `metadata`, `licence` in the message.
 - `main.js`: add `#print-pack` to `controlsEnabled`; map `pack` to the 3MF budget and `zip` save format; build the guide from the existing summary text, the recipe from `collectRecipe`, metadata from `printPackMetadata`, and licence from `printPackLicence`; pass them to the worker; use the existing save/download/progress/cancel path.
 - `lithophane/index.html`: add `<button id="print-pack" class="quiet" disabled>Print pack</button>` in the export row.
 - Add the browser check to `test:browser:smoke` and a changelog line.
 
-- [ ] **Step 4: Run the browser check**
+- [x] **Step 4: Run the browser check**
 
 Run: `node scripts/check-print-pack-browser.mjs`
 Expected: PASS for both printers with exact entries, no page errors, and 390 px layout.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/export-worker.js src/main.js lithophane/index.html scripts/check-print-pack-browser.mjs package.json CHANGELOG.md
