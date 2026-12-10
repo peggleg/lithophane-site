@@ -207,7 +207,7 @@ async function startExport(format,test=false){
   exporting=true;controlsEnabled(false);$('progress').hidden=false;$('progress').value=0;$('cancel').hidden=false;$('export-status').textContent=pack?'Building your print pack locally…':'Building your file locally at the selected spacing…';
   if(!test)copy=await createImageBitmap(image);
   if(token!==exportId){copy?.close();return;}
-  const packData=pack?{guide:printSummary(panel),recipe:JSON.stringify({format:'design-studio-recipe',version:1,page:'lithophane',createdAt:new Date().toISOString(),settings:collectRecipe()}),metadata:printPackMetadata({panel,printer:panel.printer,frame:$('frame').value,frameUrl:FRAME_URL}),licence:printPackLicence()}:{};
+  const packData=pack?{guide:printSummary(panel),recipe:JSON.stringify({format:'design-studio-recipe',version:1,page:'lithophane',createdAt:new Date().toISOString(),settings:collectRecipe()}),metadata:printPackMetadata({panel,printer:panel.printer,frame:$('frame').value,frameUrl:$('frame').value==='custom'?'https://makerworld.com/en/@peggleg':FRAME_URL}),licence:printPackLicence()}:{};
   const job=new Worker(new URL('./export-worker.js',import.meta.url),{type:'module'});worker=job;
   job.onmessage=async({data})=>{
    if(token!==exportId)return;

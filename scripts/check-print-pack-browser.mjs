@@ -15,9 +15,11 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   await page.addInitScript(() => { window.showSaveFilePicker = undefined; });
   await page.goto('http://localhost:4175/lithophane/');
+  assert.equal(await page.locator('#print-pack').isDisabled(), true);
   await page.setInputFiles('#photo', photo);
   await page.waitForFunction(() => !document.querySelector('#stl').disabled);
   assert.equal(await page.locator('#print-pack').isVisible(), true);
+  assert.equal(await page.locator('#print-pack').evaluate(el => Boolean(el.closest('.export'))), true);
   await page.fill('#width', '60');
   await page.fill('#height', '40');
   await page.selectOption('#detail', '0.5');
@@ -40,15 +42,18 @@ try {
     assert.equal(metadata.printer, printer);
     assert.equal(metadata.panel.width, 60);
     assert.equal(metadata.panel.height, 40);
+    assert.equal(metadata.frame, 'custom');
+    assert.equal(metadata.frameUrl, 'https://makerworld.com/en/@peggleg');
     assert.equal(JSON.parse(new TextDecoder().decode(files['SETTINGS-RECIPE.json'])).format, 'design-studio-recipe');
     assert.match(new TextDecoder().decode(files['PRINT-GUIDE.txt']), /LITHOPHANE/);
     assert.match(new TextDecoder().decode(files['PRINT-GUIDE.txt']), new RegExp(label));
+    for (const [name, bytes] of Object.entries(files)) if (/\.(txt|json)$/.test(name)) assert.ok(!new TextDecoder().decode(bytes).includes('photo.png'), name);
   }
   await page.addInitScript(() => {
     const Native = window.Worker;
     window.Worker = class extends Native {
       postMessage(message, ...args) {
-        if (message && message.action === 'export' && message.format === 'pack') {
+        if (message && message.format === 'pack') {
           setTimeout(() => { try { super.postMessage(message, ...args); } catch {} }, 1500);
           return;
         }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {makePanel} from '../src/geometry.js';
+import {makePanel, stlBytes, threeMfParts} from '../src/geometry.js';
 import {printPackMetadata, printPackLicence, printPackFiles} from '../src/print-pack.js';
 
 function unzip(chunks) {
@@ -29,9 +29,13 @@ test('print pack metadata and licence describe the pack without a frame model', 
   assert.equal(metadata.generator, 'lithophane');
   assert.equal(metadata.printer, 'a1-mini');
   assert.equal(metadata.frame, 'postcard');
+  assert.equal(metadata.frameUrl, 'https://makerworld.com/en/@peggleg');
+  assert.deepEqual(metadata.panel, {width: 20, height: 20, min: 1, max: 1, detail: 0.2});
+  assert.match(metadata.createdAt, /^2026-12-10T00:00:00\.000Z$/);
   assert.deepEqual(metadata.files, ['lithophane-panel.stl', 'lithophane-panel.3mf', 'PRINT-GUIDE.txt', 'SETTINGS-RECIPE.json', 'LICENCE.txt']);
   assert.match(printPackLicence(), /separate MakerWorld/);
-  assert.match(printPackLicence(), /photo is not included/);
+  assert.match(printPackLicence(), /source image is not included/);
+  assert.match(printPackLicence(), /github\.com\/peggleg\/lithophane-site/);
 });
 
 test('print pack ZIP contains the panel files, guide, recipe, metadata and licence', () => {
@@ -55,4 +59,7 @@ test('print pack ZIP contains the panel files, guide, recipe, metadata and licen
   assert.equal(new TextDecoder().decode(files['PRINT-GUIDE.txt']), 'GUIDE');
   assert.equal(new TextDecoder().decode(files['SETTINGS-RECIPE.json']), '{"format":"design-studio-recipe"}');
   assert.equal(JSON.parse(new TextDecoder().decode(files['PRINT-PACK.json'])).packVersion, 2);
+  assert.deepEqual(Buffer.from(files['lithophane-panel.stl']), Buffer.from(stlBytes(mesh)));
+  assert.deepEqual(Buffer.from(files['lithophane-panel.3mf']), Buffer.concat(threeMfParts(mesh, undefined, 'a1-mini').map(chunk => Buffer.from(chunk))));
+  assert.doesNotMatch(JSON.stringify(metadata), /photo\.png|photo-|<img/i);
 });

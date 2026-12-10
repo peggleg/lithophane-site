@@ -55,7 +55,7 @@ Give a lithophane visitor one versioned download containing the panel files and 
   - call `printPackFiles` to create the ZIP.
 - `src/print-pack.js` owns metadata/licence text and ZIP assembly, so it can be unit tested without a browser.
 - `main.js` builds the guide and recipe, passes them to the worker, uses the existing `chooseSaveTarget` with `zip`, and uses the existing progress/cancel path.
-- The pack is named `<photo>-<width>x<height>x<max>mm.zip`.
+- The default pack name is `<photo>-print-pack-<width>x<height>x<max>mm.zip`; a typed save name replaces the base.
 
 ### Guard rails
 

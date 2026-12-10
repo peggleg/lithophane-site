@@ -26,16 +26,17 @@ export function printPackMetadata({panel, printer, frame, frameUrl, createdAt = 
 export function printPackLicence() {
   return `LITHOPHANE PRINT PACK
 
-The panel in this pack was generated locally from the visitor's photo. The photo is not included.
+The panel in this pack was generated locally from the source image. The source image is not included.
 Frame models are separate MakerWorld downloads at https://makerworld.com/en/@peggleg; their licences apply.
-The repository code and artwork licence applies to the generator. See LICENSE and THIRD-PARTY-NOTICES.
+The repository code and artwork licence applies to the generator:
+https://github.com/peggleg/lithophane-site (LICENSE and THIRD-PARTY-NOTICES).
 `;
 }
 
-export function printPackFiles({mesh, printer, guide, recipe, metadata, licence}) {
+export function printPackFiles({mesh, printer, guide, recipe, metadata, licence, progress = () => {}}) {
   return zipParts({
     'lithophane-panel.stl': stlBytes(mesh),
-    'lithophane-panel.3mf': threeMfParts(mesh, undefined, printer),
+    'lithophane-panel.3mf': threeMfParts(mesh, progress, printer),
     'PRINT-GUIDE.txt': strToU8(guide),
     'SETTINGS-RECIPE.json': strToU8(recipe),
     'PRINT-PACK.json': strToU8(JSON.stringify(metadata, null, 2)),

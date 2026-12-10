@@ -7,6 +7,7 @@ test('descriptive filenames include current custom dimensions and maximum thickn
  assert.equal(exportFilename('My cat.JPG',{width:123.5,height:87,max:2.8},'3mf'),'My-cat-123.5x87x2.8mm.3mf');
  assert.equal(exportFilename('../bad:name?.png',panel,'stl'),'..badname-148x105x3mm.stl');
  assert.equal(exportFilename('',panel,'stl'),'My-lithophane-148x105x3mm.stl');
+ assert.equal(exportFilename('my pack.zip',panel,'zip'),'my-pack-148x105x3mm.zip');
 });
 test('custom photo offers the native picker before generation with dimensioned suggestion',async()=>{
  const handle={};let options;
