@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {photoLayout,drawPhoto,imageTones,dragCrop} from '../src/image-processing.js';
+import {photoLayout,drawPhoto,imageTones,dragCrop,orientedSize} from '../src/image-processing.js';
 import {makePanel} from '../src/geometry.js';
 
 test('fill mode cannot expose blank edges, even with an old zoom-out value',()=>{
@@ -74,4 +74,80 @@ test('moving a crop across a horizontal gradient changes exported relief',()=>{
   heights.push(mesh.vertices[2]);
  }
  assert.ok(heights[0]>heights[1]+1,'moving right selects brighter pixels and thinner plastic');
+});
+
+// Records the numeric draw arguments; the image itself is not part of the geometry.
+function recorder(){
+ const calls=[],transforms=[];
+ return {calls,transforms,
+  fillRect(){},save(){},restore(){},
+  translate(...args){transforms.push(['translate',...args]);},
+  rotate(...args){transforms.push(['rotate',...args]);},
+  scale(...args){transforms.push(['scale',...args]);},
+  drawImage(...args){calls.push(args.slice(1));},
+ };
+}
+
+test('rotation swaps oriented dimensions and fills without blank edges',()=>{
+ assert.deepEqual(orientedSize(1200,1000,0),{width:1200,height:1000});
+ assert.deepEqual(orientedSize(1200,1000,90),{width:1000,height:1200});
+ assert.deepEqual(orientedSize(1200,1000,180),{width:1200,height:1000});
+ assert.deepEqual(orientedSize(1200,1000,270),{width:1000,height:1200});
+ for(const rotation of [0,90,180,270])for(const zoom of [100,200])for(const panx of [0,50,100])for(const pany of [0,50,100]){
+  const r=photoLayout(1200,1000,1.2,{rotation,zoom,panx,pany}),o=orientedSize(1200,1000,rotation);
+  assert.ok(r.sx>=0&&r.sy>=0&&r.sx+r.sw<=o.width+1e-8&&r.sy+r.sh<=o.height+1e-8);
+  assert.ok(Math.abs(r.sw/r.sh-1.2)<1e-8);
+ }
+});
+
+test('contain mode keeps the whole rotated photo and its margins',()=>{
+ const r=photoLayout(1000,1000,1.2,{rotation:90,crop:'contain'});
+ assert.ok(Math.abs(r.dw-5/6)<1e-8);assert.equal(r.dh,1);
+ assert.ok(Math.abs(r.dx-1/12)<1e-8);assert.equal(r.dy,0);
+});
+
+test('rotation maps the oriented crop back to the source image',()=>{
+ const image={width:1000,height:1200};
+ const ctx=recorder();
+ drawPhoto(ctx,image,600,500,1.2,{rotation:90});
+ assert.deepEqual(ctx.calls[0].slice(0,4),[0,0,1000,1200]);
+ assert.deepEqual(ctx.calls[0].slice(4),[-250,-300,500,600]);
+ assert.deepEqual(ctx.transforms.find(t=>t[0]==='rotate'),['rotate',Math.PI/2]);
+});
+
+test('mirroring happens in screen space for both axes',()=>{
+ const ctx=recorder();
+ drawPhoto(ctx,{width:1200,height:1000},600,500,1.2,{mirrorX:true,mirrorY:true});
+ assert.deepEqual(ctx.transforms.filter(t=>t[0]==='scale'),[['scale',-1,-1]]);
+});
+
+test('preview and export use the same rotated source crop',()=>{
+ const a=recorder(),b=recorder(),image={width:1000,height:1200},adjustments={rotation:90,zoom:200,panx:25,pany:75};
+ drawPhoto(a,image,720,600,1.2,adjustments);
+ drawPhoto(b,image,601,501,1.2,adjustments);
+ assert.deepEqual(a.calls[0].slice(0,4),b.calls[0].slice(0,4));
+});
+
+test('drag uses the oriented image axes after rotation',()=>{
+ const layout=photoLayout(1200,1000,1.2,{rotation:90,zoom:200});
+ const moved=dragCrop({panx:50,pany:50,width:600,height:500,imageWidth:1000,imageHeight:1200,sw:layout.sw,sh:layout.sh},100,0);
+ assert.ok(moved.panx<50);
+ assert.equal(moved.pany,50);
+});
+
+test('180 and 270 map their crop back to the source image too',()=>{
+ for(const [rotation,rect,dest] of [[180,[468,120,576,480],[-300,-250,600,500]],[270,[200,120,400,480],[-250,-300,500,600]]]){
+  const ctx=recorder();
+  drawPhoto(ctx,{width:1200,height:960},600,500,1.2,{rotation,zoom:200,panx:25,pany:75});
+  assert.deepEqual(ctx.calls[0].slice(0,4),rect);
+  assert.deepEqual(ctx.calls[0].slice(4),dest);
+ }
+});
+
+test('contain margins survive rotation and a single mirror stays screen-relative',()=>{
+ const ctx=recorder();
+ drawPhoto(ctx,{width:1000,height:1000},600,500,1.2,{rotation:90,crop:'contain',mirrorX:true});
+ assert.deepEqual(ctx.calls[0].slice(4),[-250,-250,500,500]);
+ assert.deepEqual(ctx.transforms,[['translate',300,250],['scale',-1,1],['rotate',Math.PI/2]]);
+ assert.deepEqual(orientedSize(1200,1000,-90),orientedSize(1200,1000,270));
 });

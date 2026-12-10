@@ -1,4 +1,13 @@
-export function photoLayout(imageWidth, imageHeight, ratio, { crop = 'cover', panx = 50, pany = 50, zoom = 100 } = {}) {
+// Rotation arrives in 90° steps; any angle, including a negative one, folds into 0/90/180/270.
+const normalise = rotation => (Math.round(rotation / 90) & 3) * 90;
+
+export function orientedSize(width, height, rotation = 0) {
+  return normalise(rotation) % 180 ? { width: height, height: width } : { width, height };
+}
+
+export function photoLayout(imageWidth, imageHeight, ratio, { rotation = 0, crop = 'cover', panx = 50, pany = 50, zoom = 100 } = {}) {
+  // The crop is chosen in the rotated view, so it is laid out on the oriented image.
+  ({ width: imageWidth, height: imageHeight } = orientedSize(imageWidth, imageHeight, rotation));
   const imageRatio = imageWidth / imageHeight;
   let sx = 0, sy = 0, sw = imageWidth, sh = imageHeight, dx = 0, dy = 0, dw = 1, dh = 1;
   if (crop === 'cover') {
@@ -18,12 +27,36 @@ export function photoLayout(imageWidth, imageHeight, ratio, { crop = 'cover', pa
   return { sx, sy, sw, sh, dx, dy, dw, dh };
 }
 
+// Maps a rectangle in the rotated view back to the unrotated image (W, H).
+function sourceRect(sx, sy, sw, sh, W, H, rotation) {
+  if (rotation === 90) return { x: sy, y: H - sx - sw, w: sh, h: sw };
+  if (rotation === 180) return { x: W - sx - sw, y: H - sy - sh, w: sw, h: sh };
+  if (rotation === 270) return { x: W - sy - sh, y: sx, w: sh, h: sw };
+  return { x: sx, y: sy, w: sw, h: sh };
+}
+
 export function drawPhoto(context, image, width, height, ratio, adjustments) {
   const layout = photoLayout(image.width, image.height, ratio, adjustments);
   context.fillStyle = 'white'; context.fillRect(0, 0, width, height);
   context.imageSmoothingEnabled = true; context.imageSmoothingQuality = 'high';
   const { sx, sy, sw, sh, dx, dy, dw, dh } = layout;
-  context.drawImage(image, sx, sy, sw, sh, dx * width, dy * height, dw * width, dh * height);
+  const { rotation = 0, mirrorX = false, mirrorY = false } = adjustments || {};
+  const turn = normalise(rotation);
+  if (!turn && !mirrorX && !mirrorY) {
+    // Neutral output keeps the original single draw, so it stays byte-identical.
+    context.drawImage(image, sx, sy, sw, sh, dx * width, dy * height, dw * width, dh * height);
+  } else {
+    const source = sourceRect(sx, sy, sw, sh, image.width, image.height, turn);
+    // Layout margins are always centred, so the swapped destination only needs re-centring.
+    const dest = orientedSize(dw * width, dh * height, turn);
+    context.save();
+    context.translate(width / 2, height / 2);
+    // Scaling before rotating mirrors the photo on screen, not in its own rotated frame.
+    context.scale(mirrorX ? -1 : 1, mirrorY ? -1 : 1);
+    context.rotate(turn * Math.PI / 180);
+    context.drawImage(image, source.x, source.y, source.w, source.h, -dest.width / 2, -dest.height / 2, dest.width, dest.height);
+    context.restore();
+  }
   return layout;
 }
 
