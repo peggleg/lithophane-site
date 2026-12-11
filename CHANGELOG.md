@@ -4,6 +4,7 @@ Notable changes and detailed feature history for Design Studio. Current setup an
 
 ## 2026-12-10
 
+- Added rotation, horizontal/vertical mirror and panel aspect-ratio lock controls to the single lithophane panel, included in settings recipes and the print guide.
 - Added a lithophane calibration pack: a light/thickness ladder, clearance plate and tab, with a print guide.
 - Added a versioned lithophane print pack with STL, 3MF, guide, settings recipe, licence and metadata.
 
