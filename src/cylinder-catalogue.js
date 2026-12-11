@@ -12,6 +12,6 @@ const collections=[
 ];
 export const cylinderCollections=[...collections.map(([id,name])=>({id,name})),{id:'gonk',name:'Gonk'},{id:'animals',name:'Animals'},{id:'cartoons',name:'Cartoons'},{id:'gaming',name:'Gaming'},{id:'kids-tv',name:'Kids TV Shows'},{id:'christmas-movies',name:'Christmas Movies'},{id:'movies',name:'Movies'},{id:'sport',name:'Sport'},{id:'snoopy',name:'Snoopy'},{id:"fantasy",name:"Fantasy Worlds"},{id:"vehicles",name:"Vehicles"},{id:"space",name:"Space Exploration"},{id:"underwater",name:"Underwater Life"},{id:"superheroes",name:"Superheroes"},{id:"tv-comedy",name:"TV Comedy"},{id:"highland-cows",name:"Highland Cows"},{id:"capybaras",name:"Capybaras"},{id:"winged-garden",name:"Butterflies, Dragonflies & Friends"},{id:"gingerbread",name:"Gingerbread"}];
 export const cylinderCatalogue=[
- ...collections.flatMap(([collection,season,...names])=>names.map((name,row)=>({id:collection+'-'+(row+1),collection,season,name,row,rows:2,orientation:'landscape',asset:collection+'.webp'}))),
+ ...collections.flatMap(([collection,season,...names])=>names.map((name,row)=>({id:collection+'-'+(row+1),collection,season,name,row,rows:2,orientation:'landscape',asset:collection+'.webp',dateAdded:'2026-11-03'}))),
  ...additions,
 ];

@@ -2,6 +2,11 @@
 
 Notable changes and detailed feature history for Design Studio. Current setup and verification live in [README.md](README.md).
 
+## 2026-12-11
+
+- Added “Added” dates to cylinder gallery cards. The 16 original holiday panoramas are dated 2026-11-03; later entries use their catalogue date.
+- Added 18 cylinder panoramas across the holiday, Gonk, Animals and themed sections.
+
 ## 2026-12-10
 
 - Added rotation, horizontal/vertical mirror and panel aspect-ratio lock controls to the single lithophane panel, included in settings recipes and the print guide.
