@@ -19,7 +19,7 @@
     "assets:optimize": "node scripts/optimize-assets.mjs",
     "assets:restore": "node scripts/restore-assets.mjs",
     "test:browser": "node scripts/check-studio-browser.mjs",
-    "test:browser:smoke": "node scripts/run-browser-checks.mjs scripts/check-navigation-browser.mjs scripts/check-homepage-browser.mjs scripts/check-webgl-fallback-browser.mjs scripts/check-stale-export-browser.mjs scripts/check-settings-recipe-browser.mjs scripts/check-calibration-browser.mjs scripts/check-print-pack-browser.mjs scripts/check-desk-browser.mjs scripts/check-product-browser.mjs scripts/check-studio-browser.mjs scripts/check-studio-layout-browser.mjs scripts/check-fan-crop-browser.mjs scripts/check-cylinder-only-browser.mjs scripts/check-hooks-browser.mjs scripts/check-ornaments-browser.mjs",
+    "test:browser:smoke": "node scripts/run-browser-checks.mjs scripts/check-navigation-browser.mjs scripts/check-homepage-browser.mjs scripts/check-webgl-fallback-browser.mjs scripts/check-stale-export-browser.mjs scripts/check-settings-recipe-browser.mjs scripts/check-crop-controls-browser.mjs scripts/check-calibration-browser.mjs scripts/check-print-pack-browser.mjs scripts/check-desk-browser.mjs scripts/check-product-browser.mjs scripts/check-studio-browser.mjs scripts/check-studio-layout-browser.mjs scripts/check-fan-crop-browser.mjs scripts/check-cylinder-only-browser.mjs scripts/check-hooks-browser.mjs scripts/check-ornaments-browser.mjs",
     "test:browser:all": "node scripts/run-browser-checks.mjs --all",
     "test:clickers": "node scripts/check-clicker-browser.mjs",
     "test:fan": "node scripts/check-fan-crop-browser.mjs",
