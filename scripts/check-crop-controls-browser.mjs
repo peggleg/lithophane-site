@@ -103,12 +103,140 @@ try {
   assert.equal(await page.locator('#mirror-y').isChecked(), false);
   assert.equal(await page.inputValue('#zoom'), '100');
 
+  const cropState = async () => [
+    await page.inputValue('#rotation'),
+    await page.locator('#mirror-x').isChecked(),
+    await page.locator('#mirror-y').isChecked(),
+    await page.locator('#lock-aspect').isChecked(),
+    await page.inputValue('#zoom'),
+    await page.inputValue('#panx'),
+    await page.inputValue('#pany'),
+  ];
+  const neutral = ['0', false, false, false, '100', '50', '50'];
+  const loadRecipe = async (settings, status = /^Settings loaded\./) => {
+    await page.setInputFiles('#recipe-file', {
+      name: 'crop-recipe.json', mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify({...recipe, settings})),
+    });
+    await page.waitForFunction(() => document.querySelector('#recipe-file').value === '');
+    assert.match(await page.locator('#recipe-status').textContent(), status);
+  };
+  const uploadPhoto = async (file = photo) => {
+    await page.setInputFiles('#photo', file);
+    await page.waitForFunction(() => !document.querySelector('#stl').disabled);
+  };
+  const failures = [];
+  const check = async (name, run) => {
+    await page.click('#reset');
+    try { await run(); }
+    catch (error) { failures.push(new Error(name, {cause: error})); }
+  };
+
+  await check('invalid rotations are rejected without changing the current recipe', async () => {
+    await loadRecipe(recipe.settings);
+    for (const rotation of ['45', 'abc']) {
+      await loadRecipe({...recipe.settings, rotation, width: '80'}, /Could not load recipe: .*rotation/i);
+      assert.equal(await page.inputValue('#width'), '60');
+      assert.equal(await page.locator('#rotation-value').textContent(), '90°');
+    }
+  });
+
+  await check('old recipes restore neutral transforms and byte-identical STL', async () => {
+    await uploadPhoto();
+    await loadRecipe({...recipe.settings, 'mirror-y': true});
+    assert.deepEqual(await cropState(), ['90', true, true, false, '100', '50', '50']);
+    const {rotation, 'mirror-x': mirrorX, 'mirror-y': mirrorY, ...oldSettings} = recipe.settings;
+    await loadRecipe(oldSettings);
+    assert.deepEqual(await cropState(), neutral);
+    assert.deepEqual(await downloadStl('old-recipe'), beforeStl);
+  });
+
+  await check('explicit frame and orientation changes clear transforms and aspect lock', async () => {
+    await uploadPhoto();
+    await page.click('#rotate-right');
+    await page.check('#mirror-x');
+    await page.check('#mirror-y');
+    await page.check('#lock-aspect');
+    await page.selectOption('#frame', 'custom');
+    assert.deepEqual(await cropState(), neutral);
+    await page.click('#rotate-right');
+    await page.check('#mirror-x');
+    await page.check('#lock-aspect');
+    await page.locator('[data-orientation="landscape"]').click();
+    assert.deepEqual(await cropState(), neutral);
+    await page.click('#rotate-right');
+    await page.check('#mirror-y');
+    await page.check('#lock-aspect');
+    await page.click('#choose-lantern');
+    assert.deepEqual(await cropState(), neutral);
+    await page.selectOption('#frame', 'custom');
+  });
+
+  await check('first upload restores recipe crop once and clears the aspect lock', async () => {
+    await loadRecipe({...recipe.settings, 'mirror-y': true, zoom: '175', panx: '25', pany: '75'});
+    await page.check('#lock-aspect');
+    await uploadPhoto();
+    assert.deepEqual(await cropState(), ['90', true, true, false, '175', '25', '75']);
+    await page.check('#lock-aspect');
+    await uploadPhoto({
+      name: 'replacement.png', mimeType: 'image/png', buffer: await fs.readFile(photo),
+    });
+    assert.deepEqual(await cropState(), neutral);
+  });
+
+  await check('seasonal artwork consumes the pending recipe crop', async () => {
+    await loadRecipe(recipe.settings);
+    await page.check('#lock-aspect');
+    await page.locator('#seasonal-collections [data-seasonal]').first().click();
+    await page.waitForFunction(() => !document.querySelector('#stl').disabled);
+    assert.deepEqual(await cropState(), neutral);
+    await page.click('#rotate-right');
+    await page.check('#mirror-y');
+    await page.check('#lock-aspect');
+    await uploadPhoto();
+    assert.deepEqual(await cropState(), neutral);
+  });
+
+  await check('aspect lock rejects blank and nonpositive dimensions', async () => {
+    for (const width of ['', '0']) {
+      await page.fill('#width', width);
+      // Checking can immediately revert the checkbox, so use click rather than check.
+      await page.click('#lock-aspect');
+      assert.equal(await page.locator('#lock-aspect').isChecked(), false);
+    }
+  });
+
+  await check('blank and invalid edits preserve the other locked dimension', async () => {
+    await page.fill('#width', '60');
+    await page.fill('#height', '40');
+    await page.check('#lock-aspect');
+    await page.fill('#width', '');
+    assert.equal(await page.inputValue('#height'), '40');
+    await page.fill('#width', '60');
+    await page.fill('#height', '0');
+    assert.equal(await page.inputValue('#width'), '60');
+    await page.fill('#height', '30');
+    assert.equal(await page.inputValue('#width'), '45');
+  });
+
+  await check('rotated exact fit does not warn about cropping', async () => {
+    await uploadPhoto();
+    await page.fill('#width', '80');
+    await page.fill('#height', '120');
+    await page.click('#rotate-right');
+    assert.doesNotMatch(await page.locator('#feedback').textContent(), /The photo is cropped/);
+    await page.click('#zoom-in');
+    assert.match(await page.locator('#feedback').textContent(), /The photo is cropped/);
+  });
+
+  if (failures.length) throw new AggregateError(failures, 'Crop controls regressions');
+  await uploadPhoto();
   await page.setViewportSize({width: 390, height: 850});
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   for (const id of ['rotate-left', 'rotate-right', 'rotation-value', 'mirror-x', 'mirror-y', 'lock-aspect'])
     assert.equal(await page.locator(`#${id}`).isVisible(), true, id);
   assert.deepEqual(errors, []);
-  console.log('Crop controls: rotation, mirror, aspect lock, recipe, reset and 390 px layout passed.');
+  console.log('Crop controls: rotation, mirrors, aspect lock, recipe validation and compatibility, frame/photo/sample transitions, crop warning, reset and 390 px layout passed.');
 } finally {
   await browser.close();
   await fs.rm(dir, {recursive: true, force: true});

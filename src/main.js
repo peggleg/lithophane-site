@@ -93,6 +93,7 @@ function settings(){
  return {...p,...planSampling(p.width,p.height,n('detail'))};
 }
 function validateRecipe(settings){
+ if(settings.rotation!==undefined&&!['0','90','180','270'].includes(settings.rotation))throw Error('The rotation setting must be 0°, 90°, 180° or 270°.');
  const candidate={...collectRecipe(),...settings};
  checkPanel({printer:candidate['printer-size'],width:Number(candidate.width),height:Number(candidate.height),min:Number(candidate.min),max:Number(candidate.max)},Number(candidate.overlap));
 }
@@ -118,16 +119,18 @@ function render(){
  if(availableWidth<=0||availableHeight<=0)return;
  const size=previewSize(availableWidth,availableHeight,p.width/p.height,window.devicePixelRatio||1);
  canvas.width=size.width;canvas.height=size.height;canvas.style.width=`${size.cssWidth}px`;canvas.style.height=`${size.cssHeight}px`;
- const layout=drawPhoto(ctx,image,size.width,size.height,p.width/p.height,adjustments());
+ const photo=adjustments();
+ const layout=drawPhoto(ctx,image,size.width,size.height,p.width/p.height,photo);
  const pixels=ctx.getImageData(0,0,size.width,size.height);
- const stats=paintBacklight(pixels,adjustments(),p.min,p.max);ctx.putImageData(pixels,0,0);
+ const stats=paintBacklight(pixels,photo,p.min,p.max);ctx.putImageData(pixels,0,0);
  canvas.style.display='block';$('empty').hidden=true;
  const grams=panelGrams(p.width,p.height,stats.meanThickness),volume=grams/1.24*1000;
  $('material-estimate').textContent=`~${grams.toFixed(1)} g · ${(volume/1000).toFixed(1)} cm³`;
  const messages=[];
  if(layout.sw<p.cols*layout.dw||layout.sh<p.rows*layout.dh)messages.push(`Source detail is limited: ${Math.round(layout.sw)} × ${Math.round(layout.sh)} photo pixels in use. Finer mesh spacing cannot create missing image detail.`);
  if(stats.darkFraction>0.35)messages.push('Many dark areas may obscure detail; try increasing brightness.');
- if($('crop').value==='cover'&&(layout.sw<image.width*.98||layout.sh<image.height*.98))messages.push('The photo is cropped. Check faces and important details near the edges.');
+ const oriented=orientedSize(image.width,image.height,photo.rotation);
+ if(photo.crop==='cover'&&(layout.sw<oriented.width*.98||layout.sh<oriented.height*.98))messages.push('The photo is cropped. Check faces and important details near the edges.');
  messages.push(filamentAssumptions);
  $('feedback').textContent=messages.join(' ');positionOverlay();
 }
@@ -142,13 +145,29 @@ function scheduleRender(){cancelAnimationFrame(renderFrame);renderFrame=requestA
 new ResizeObserver(scheduleRender).observe(canvas.parentElement);
 window.addEventListener('resize',scheduleRender);
 function clearAspectLock(){$('lock-aspect').checked=false;aspectRatio=null;}
-function syncAspectLock(){if(!$('lock-aspect').checked){aspectRatio=null;return;}const ratio=n('width')/n('height');aspectRatio=Number.isFinite(ratio)&&ratio>0?ratio:null;}
-function deriveAspect(id){if(!$('lock-aspect').checked||aspectRatio===null)return;const round=value=>Math.round(value*10)/10;if(id==='width'){const value=n('width')/aspectRatio;if(Number.isFinite(value))$('height').value=round(value);}else if(id==='height'){const value=n('height')*aspectRatio;if(Number.isFinite(value))$('width').value=round(value);}}
-$('lock-aspect').addEventListener('change',syncAspectLock);
-for(const id of fields)$(id).addEventListener('input',()=>{endDrag();cancelExport(false);if(['width','height','max'].includes(id))$('frame').value='custom';if(id==='lock-aspect')syncAspectLock();deriveAspect(id);render();});
+function syncAspectLock(){
+ const width=$('width').valueAsNumber,height=$('height').valueAsNumber,ratio=width/height;
+ if(!$('lock-aspect').checked||!(width>0&&height>0&&ratio>0&&Number.isFinite(ratio))){clearAspectLock();return;}
+ aspectRatio=ratio;
+}
+function deriveAspect(id){
+ if(aspectRatio===null)return;
+ const dimension=$(id).valueAsNumber;
+ if(!Number.isFinite(dimension)||dimension<=0)return;
+ const other=id==='width'?dimension/aspectRatio:dimension*aspectRatio;
+ const rounded=Math.round(other*10)/10;
+ if(Number.isFinite(rounded))$(id==='width'?'height':'width').value=rounded;
+}
+for(const id of fields)$(id).addEventListener('input',()=>{endDrag();cancelExport(false);if(['width','height','max'].includes(id))$('frame').value='custom';if(id==='lock-aspect')syncAspectLock();if(id==='width'||id==='height')deriveAspect(id);render();});
 function applyPostcard(orientation){clearAspectLock();for(const [key,value]of Object.entries(postcardSize(orientation)))$(key).value=value;$('frame').value='postcard';layoutMode();}
 for(const button of document.querySelectorAll('[data-orientation]'))button.onclick=()=>{endDrag();cancelExport(false);applyPostcard(button.dataset.orientation);resetCrop();render();};
-$('frame').onchange=()=>{endDrag();cancelExport(false);clearAspectLock();if($('frame').value==='postcard'){applyPostcard(n('width')>n('height')?'landscape':'portrait');resetCrop();}layoutMode();render();};
+function changeFrame(){
+ endDrag();cancelExport(false);
+ if($('frame').value==='postcard'){applyPostcard(n('width')>n('height')?'landscape':'portrait');resetCrop();}
+ else{resetTransform();clearAspectLock();}
+ layoutMode();render();
+}
+$('frame').onchange=changeFrame;
  for(const [id,change]of [['zoom-out',-5],['zoom-in',5]])$(id).onclick=()=>{
   $('zoom').value=Math.max(100,Math.min(400,n('zoom')+change));cancelExport(false);render();
  };
@@ -170,7 +189,9 @@ $('photo').addEventListener('input',async()=>{
   const decoded=await createImageBitmap(file,{imageOrientation:'from-image'});
   if(token!==loadId){decoded.close();return;}
   if(decoded.width*decoded.height>24000000){decoded.close();throw Error('Choose a photo no larger than 24 megapixels.');}
-  image?.close();image=decoded;source={name:file.name,custom:true};loading=false;if(pendingCrop)pendingCrop=false;else resetCrop();render();
+  image?.close();image=decoded;source={name:file.name,custom:true};loading=false;
+  if(pendingCrop){pendingCrop=false;clearAspectLock();}else resetCrop();
+  render();
  }catch{failedLoad(token,'This photo could not be opened. Choose a JPEG, PNG or WebP up to 24 megapixels.');}
 });
 function download(bytes,name,type){const url=URL.createObjectURL(bytes instanceof Blob?bytes:new Blob([bytes],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -247,7 +268,8 @@ async function startExport(format,test=false){
  }catch(e){copy?.close();if(token!==exportId)return;cancelExport(false);$('export-status').textContent=e.name==='AbortError'?'Save cancelled.':`Export failed: ${e.message}`;}
 }
 $('stl').onclick=()=>startExport('stl');$('three-mf').onclick=()=>startExport('3mf');$('test-fit').onclick=()=>startExport('stl',true);$('print-pack').onclick=()=>startExport('pack');$('calibration').onclick=startCalibration;$('cancel').onclick=()=>cancelExport();
-function resetCrop(){ $('zoom').value=100;$('panx').value=50;$('pany').value=50;$('rotation').value=0;$('mirror-x').checked=false;$('mirror-y').checked=false;clearAspectLock(); }
+function resetTransform(){$('rotation').value=0;$('mirror-x').checked=false;$('mirror-y').checked=false;}
+function resetCrop(){ $('zoom').value=100;$('panx').value=50;$('pany').value=50;resetTransform();clearAspectLock(); }
 $('reset-crop').onclick=()=>{cancelExport(false);resetCrop();render();};
 function printSummary(p){
  return `LITHOPHANE — PRINT SUMMARY\n\n${printerSizeText(p)}\nPanel: ${p.width} × ${p.height} mm\nThickness: ${p.min}–${p.max} mm\nMesh: ${$('mesh-summary').textContent}\nMaterial estimate: ${$('material-estimate').textContent}\n${filamentAssumptions}\nCorner fit test: ${panelGrams(20,20,p.max).toFixed(1)} g PLA at the default settings.\n${$('fit-summary').textContent}\n\nPhoto adjustments: ${$('crop').value}, zoom ${n('zoom')}%, crop position ${n('panx')}% / ${n('pany')}%, rotation ${n('rotation')}°, mirror ${$('mirror-x').checked&&$('mirror-y').checked?'both':$('mirror-x').checked?'horizontal':$('mirror-y').checked?'vertical':'none'}, brightness ${n('brightness')}, contrast ${n('contrast')}, invert ${$('invert').checked}\n\nSTARTING PRINT SETTINGS\nWhite PLA; 0.12–0.16 mm layers; 8% gyroid sparse infill; 2 wall loops; 4 top and bottom layers; vertical orientation with a brim. Slice at 100% scale in millimetres. Mesh spacing is independent of nozzle width and layer height. Inspect toolpaths; use the slicer for time and filament estimates. Thin photo areas may be filled by the shells. Gyroid can affect backlit image quality; test transmission and the corner fit before printing the panel.\n\nLIGHTING\nLED tealights only, no flame. Postcard frame for Bambu LED kit: 105 × 148 × 3 mm, portrait or landscape; cable exit in base. 0.2 mm is mechanical fit allowance, not thermal clearance. Ventilate, avoid pinched wires, follow manufacturer guidance and test temperatures.\n\nPostcard frame and licence: ${FRAME_URL}\nPhotos and models were generated locally and were not uploaded or stored by this app.\n`;
@@ -262,7 +284,7 @@ $('reset').onclick=()=>{pendingCrop=false;printerPicker.reset();$('width').max=$
  canvas.width=1;canvas.height=1;canvas.style.display='none';$('empty').hidden=false;$('fit-overlay').hidden=true;$('material-estimate').textContent='Add a photo';$('export-status').textContent='Session cleared. Existing downloads stay on your device.';$('feedback').textContent='Everything happens in this browser. No account needed.';render();
 };
 window.addEventListener('pagehide',()=>{stopCalibration();$('reset').click();lanternUI?.dispose();cancelAnimationFrame(renderFrame);});
-$('choose-lantern').onclick=()=>{cancelExport(false);$('frame').value='lantern';layoutMode();$('studio').scrollIntoView({behavior:'smooth'});};
+$('choose-lantern').onclick=()=>{$('frame').value='lantern';changeFrame();$('studio').scrollIntoView({behavior:'smooth'});};
 mountSettingsRecipe({page:'lithophane',fields:recipeFields,collect:collectRecipe,apply:applyRecipe,validate:validateRecipe});
 render();
 mountSampleGallery($('seasonal-collections'),{drawArtwork:drawSeasonal,onUse:async(button)=>{
@@ -271,7 +293,7 @@ mountSampleGallery($('seasonal-collections'),{drawArtwork:drawSeasonal,onUse:asy
   const art=await drawSeasonal(document.createElement('canvas'),button.dataset.seasonal);
   const decoded=await createImageBitmap(art);art.width=1;art.height=1;
   if(token!==loadId){decoded.close();return;}
-  image?.close();image=decoded;source={name:seasonalDesigns.find(d=>d.id===button.dataset.seasonal).name,custom:false};loading=false;$('photo').value='';
+  image?.close();image=decoded;source={name:seasonalDesigns.find(d=>d.id===button.dataset.seasonal).name,custom:false};loading=false;pendingCrop=false;$('photo').value='';
   const design=seasonalDesigns.find(d=>d.id===button.dataset.seasonal);
   applyPostcard(design.orientation);$('brightness').value=0;$('contrast').value=0;$('invert').checked=false;resetCrop();
   render();$('export-status').textContent=`${design.name} loaded at ${sampleSize(design).width} × ${sampleSize(design).height} mm, maximum thickness 3 mm.`;

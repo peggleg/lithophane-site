@@ -101,9 +101,10 @@ test('rotation swaps oriented dimensions and fills without blank edges',()=>{
 });
 
 test('contain mode keeps the whole rotated photo and its margins',()=>{
- const r=photoLayout(1000,1000,1.2,{rotation:90,crop:'contain'});
- assert.ok(Math.abs(r.dw-5/6)<1e-8);assert.equal(r.dh,1);
- assert.ok(Math.abs(r.dx-1/12)<1e-8);assert.equal(r.dy,0);
+ const r=photoLayout(1200,800,1.2,{rotation:90,crop:'contain'});
+ assert.deepEqual([r.sx,r.sy,r.sw,r.sh],[0,0,800,1200]);
+ assert.ok(Math.abs(r.dw-5/9)<1e-8);assert.equal(r.dh,1);
+ assert.ok(Math.abs(r.dx-2/9)<1e-8);assert.equal(r.dy,0);
 });
 
 test('rotation maps the oriented crop back to the source image',()=>{
@@ -133,6 +134,15 @@ test('drag uses the oriented image axes after rotation',()=>{
  const moved=dragCrop({panx:50,pany:50,width:600,height:500,imageWidth:1000,imageHeight:1200,sw:layout.sw,sh:layout.sh},100,0);
  assert.ok(moved.panx<50);
  assert.equal(moved.pany,50);
+});
+
+test('dragging right and down follows the displayed photo on mirrored axes',()=>{
+ const start={panx:50,pany:50,width:600,height:500,imageWidth:1200,imageHeight:1000,sw:600,sh:500};
+ const moved=dragCrop(start,150,125);
+ for(const [mirrorX,mirrorY,sx,sy] of [[true,false,450,125],[false,true,150,375],[true,true,450,375]]){
+  const rect=photoLayout(1200,1000,1.2,{zoom:200,...moved,mirrorX,mirrorY});
+  assert.deepEqual([rect.sx,rect.sy],[sx,sy]);
+ }
 });
 
 test('180 and 270 map their crop back to the source image too',()=>{

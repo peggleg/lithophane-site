@@ -5,7 +5,7 @@ export function orientedSize(width, height, rotation = 0) {
   return normalise(rotation) % 180 ? { width: height, height: width } : { width, height };
 }
 
-export function photoLayout(imageWidth, imageHeight, ratio, { rotation = 0, crop = 'cover', panx = 50, pany = 50, zoom = 100 } = {}) {
+export function photoLayout(imageWidth, imageHeight, ratio, { rotation = 0, crop = 'cover', panx = 50, pany = 50, zoom = 100, mirrorX = false, mirrorY = false } = {}) {
   // The crop is chosen in the rotated view, so it is laid out on the oriented image.
   ({ width: imageWidth, height: imageHeight } = orientedSize(imageWidth, imageHeight, rotation));
   const imageRatio = imageWidth / imageHeight;
@@ -17,8 +17,9 @@ export function photoLayout(imageWidth, imageHeight, ratio, { rotation = 0, crop
     // alternative when preserving the complete composition matters more.
     const scale = Math.max(1, Math.min(4, zoom / 100));
     sw /= scale; sh /= scale;
-    sx = (imageWidth - sw) * Math.max(0, Math.min(100, panx)) / 100;
-    sy = (imageHeight - sh) * Math.max(0, Math.min(100, pany)) / 100;
+    // Map screen-relative pan back to the source before the draw mirrors it.
+    sx = (imageWidth - sw) * Math.max(0, Math.min(100, mirrorX ? 100 - panx : panx)) / 100;
+    sy = (imageHeight - sh) * Math.max(0, Math.min(100, mirrorY ? 100 - pany : pany)) / 100;
   } else {
     dw = imageRatio > ratio ? 1 : imageRatio / ratio;
     dh = imageRatio > ratio ? ratio / imageRatio : 1;
