@@ -6,6 +6,7 @@ import {mountPrinterPicker} from './printer-picker.js';
 import {filamentParts,gramsText} from './filament.js';
 import {profileSummary} from './print-profile.js';
 import {cylinderOnly} from './cylinder-export.js';
+import {addedDateText} from './cylinder-date.js';
 
 const $=id=>document.getElementById(id),thumbs=import.meta.glob('./assets/cylinder-stands/*.webp',{eager:true,query:'?url',import:'default'});
 let state={...cylinderDefaults},design=cylinderDesigns[0],model=null,worker=null,timer,revision=0,busy=false,art=null;
@@ -54,7 +55,7 @@ async function selectCollection(id){
  for(const d of choices)$('design').append(new Option(d.name,d.id));
  $('design').value=design.id;
  for(const [index,d] of newest.entries()){
-  const b=document.createElement('button');b.type='button';b.className='cylinder-choice quiet';b.dataset.design=d.id;b.setAttribute('aria-pressed',String(d===design));const c=document.createElement('canvas');c.width=450;c.height=150;c.setAttribute('aria-hidden','true');b.append(c,document.createTextNode(d.name));(index<5?$('design-gallery'):$('cylinder-older-gallery')).append(b);
+  const b=document.createElement('button');b.type='button';b.className='cylinder-choice quiet';b.dataset.design=d.id;b.setAttribute('aria-pressed',String(d===design));const c=document.createElement('canvas');c.width=450;c.height=150;c.setAttribute('aria-hidden','true');b.append(c,document.createTextNode(d.name));const added=addedDateText(d);if(added){const when=document.createElement('small');when.className='added-date';when.textContent=added;b.append(when);}(index<5?$('design-gallery'):$('cylinder-older-gallery')).append(b);
   cylinderArtwork(d,450,150).then(a=>{c.getContext('2d').drawImage(a.canvas,0,0);}).catch(()=>{b.title='Panorama could not load; select to retry.';});
   b.onclick=()=>{design=d;$('design').value=d.id;showStand(false);generate();};
  }

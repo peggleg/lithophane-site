@@ -5,6 +5,7 @@ import {seasonalDesigns, artworkCell, sampleSize} from '../src/postcards.js';
 import {cylinderCatalogue, cylinderCollections} from '../src/cylinder-catalogue.js';
 import {sampleCollections} from '../src/sample-gallery.js';
 import manifest from '../src/fixtures/catalogue-ids.json' with {type: 'json'};
+import {addedDate} from '../src/cylinder-date.js';
 
 const seasonalSource = fs.readFileSync('src/seasonal.js', 'utf8');
 const imports = new Map([...seasonalSource.matchAll(/^import\s+(\w+)\s+from\s+'\.\/assets\/([^']+)';/gm)].map(match => [match[1], `src/assets/${match[2]}`]));
@@ -55,6 +56,7 @@ test('cylinder catalogue is valid and stable', () => {
     assert.ok(Number.isInteger(design.rows) && design.rows > 0 && design.row < design.rows, `cylinder rows: ${design.id}`);
     assert.ok(cylinderCollections.some(collection => collection.id === design.collection), `cylinder collection: ${design.id}`);
     assert.ok(fs.existsSync(`src/assets/cylinders/${design.asset}`), `missing cylinder artwork: ${design.id}`);
+    assert.ok(addedDate(design), `missing added date: ${design.id}`);
   }
   for (const id of manifest.cylinders) assert.ok(ids.has(id), `cylinder design removed: ${id}`);
 });
