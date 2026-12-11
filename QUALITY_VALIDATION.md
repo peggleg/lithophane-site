@@ -2,7 +2,7 @@
 
 ## Current status (10 December 2026)
 
-The counts below are checkpoint records from the October–December 2026 validation work, not the current suite. The current repository has **397 Node tests**, a **16-script browser smoke suite** and a **74-script nightly browser suite** in GitHub Actions. See [README.md](README.md) and [CHANGELOG.md](CHANGELOG.md) for current commands. The geometry, export and import evidence below remains valid for the fixtures and checkpoints it describes.
+The counts below are checkpoint records from the October–December 2026 validation work, not the current suite. The current repository has **398 Node tests**, a **16-script browser smoke suite** and a **74-script nightly browser suite** in GitHub Actions. See [README.md](README.md) and [CHANGELOG.md](CHANGELOG.md) for current commands. The geometry, export and import evidence below remains valid for the fixtures and checkpoints it describes.
 
 ## Automated checks
 

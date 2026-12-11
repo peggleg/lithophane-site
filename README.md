@@ -44,7 +44,7 @@ Playwright's Chromium is the default browser. Set `CHROMIUM_PATH` to use a syste
 
 ## Verification and CI
 
-The current suite is **397 Node tests**, a **16-script browser smoke suite** and a **74-script full browser suite**.
+The current suite is **398 Node tests**, a **16-script browser smoke suite** and a **74-script full browser suite**.
 
 - `npm test` runs the Node suite.
 - `npm run check:resolution` validates full-resolution meshes, every directed edge, STL coordinates and 3MF records.
