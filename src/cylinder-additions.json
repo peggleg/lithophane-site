@@ -5776,5 +5776,186 @@
     "row": 0,
     "rows": 1,
     "orientation": "landscape"
+  },
+  {
+    "id": "christmas-alpine-village-2026-12-11",
+    "collection": "christmas",
+    "season": "Christmas",
+    "name": "Alpine Christmas Village",
+    "asset": "christmas-alpine-village-2026-12-11.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "halloween-haunted-village-green-2026-12-11",
+    "collection": "halloween",
+    "season": "Halloween",
+    "name": "Haunted Village Green",
+    "asset": "halloween-haunted-village-green-2026-12-11.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "gonk-harvest-market-2026-12-11",
+    "collection": "gonk",
+    "season": "Gonk",
+    "name": "The Harvest Market Gonks",
+    "asset": "gonk-harvest-market-2026-12-11.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "animals-snow-leopard-ridge-2026-12-11",
+    "collection": "animals",
+    "season": "Animals",
+    "name": "Snow Leopard Ridge",
+    "asset": "animals-snow-leopard-ridge-2026-12-11.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "cartoons-balloon-over-buttonwood-2026-12-11",
+    "collection": "cartoons",
+    "season": "Cartoons",
+    "name": "The Balloon Over Buttonwood",
+    "asset": "cartoons-balloon-over-buttonwood-2026-12-11.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "gaming-forest-board-game-2026-12-11",
+    "collection": "gaming",
+    "season": "Gaming",
+    "name": "The Forest Board Game",
+    "asset": "gaming-forest-board-game-2026-12-11.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "kids-tv-suitcase-studio-2026-12-11",
+    "collection": "kids-tv",
+    "season": "Kids TV Shows",
+    "name": "The Suitcase Studio",
+    "asset": "kids-tv-suitcase-studio-2026-12-11.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "christmas-movies-aurora-cinema-caravan-2026-12-11",
+    "collection": "christmas-movies",
+    "season": "Christmas Movies",
+    "name": "The Aurora Cinema Caravan",
+    "asset": "christmas-movies-aurora-cinema-caravan-2026-12-11.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "snoopy-lantern-hound-2026-12-11",
+    "collection": "snoopy",
+    "season": "Snoopy",
+    "name": "The Lantern Hound",
+    "asset": "snoopy-lantern-hound-2026-12-11.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape",
+    "seamMode": "narrow"
+  },
+  {
+    "id": "fantasy-floating-lantern-isles-2026-12-11",
+    "collection": "fantasy",
+    "season": "Fantasy Worlds",
+    "name": "The Floating Lantern Isles",
+    "asset": "fantasy-floating-lantern-isles-2026-12-11.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "space-rover-ringed-giant-2026-12-11",
+    "collection": "space",
+    "season": "Space Exploration",
+    "name": "Rover at the Ringed Giant",
+    "asset": "space-rover-ringed-giant-2026-12-11.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "underwater-coral-light-2026-12-11",
+    "collection": "underwater",
+    "season": "Underwater Life",
+    "name": "The Coral Light",
+    "asset": "underwater-coral-light-2026-12-11.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "superheroes-stained-glass-guardian-2026-12-11",
+    "collection": "superheroes",
+    "season": "Superheroes",
+    "name": "The Stained-Glass Guardian",
+    "asset": "superheroes-stained-glass-guardian-2026-12-11.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "tv-comedy-lighthouse-room-2026-12-11",
+    "collection": "tv-comedy",
+    "season": "TV Comedy",
+    "name": "The Lighthouse Room",
+    "asset": "tv-comedy-lighthouse-room-2026-12-11.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "highland-cows-loch-cow-calf-2026-12-11",
+    "collection": "highland-cows",
+    "season": "Highland Cows",
+    "name": "Highland Cow and Calf by the Loch",
+    "asset": "highland-cows-loch-cow-calf-2026-12-11.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "capybaras-river-bridge-2026-12-11",
+    "collection": "capybaras",
+    "season": "Capybaras",
+    "name": "Capybaras at the River Bridge",
+    "asset": "capybaras-river-bridge-2026-12-11.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "winged-garden-butterfly-birdbath-2026-12-11",
+    "collection": "winged-garden",
+    "season": "Butterflies, Dragonflies & Friends",
+    "name": "The Butterfly Birdbath",
+    "asset": "winged-garden-butterfly-birdbath-2026-12-11.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "gingerbread-peppermint-bridge-2026-12-11",
+    "collection": "gingerbread",
+    "season": "Gingerbread",
+    "name": "The Peppermint Bridge",
+    "asset": "gingerbread-peppermint-bridge-2026-12-11.webp",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
   }
 ]
