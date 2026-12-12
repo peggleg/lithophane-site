@@ -9,6 +9,7 @@ Apply this policy to current generators and every future addition:
 - Cupboard hinge halves and their printed M5-sized bolts/nuts use the reinforced 30% gyroid, 4 walls and 5/5 skins as per-object overrides. Cases/doors retain ordinary 8%/2/3 settings. Preserve `part.printKind` through 3MF object settings, ZIP part sidecars and filament estimates.
 - Keyrings and nameplates: 2 top layers and 2 bottom layers.
 - Lithophanes and fans: preserve their existing 4 top and 4 bottom layers.
+- Cylinder walls: 100% gyroid infill, 2 wall loops and 4/4 skins, to hide layer lines and keep the lithophane transmission. Tag cylinder parts with `printKind: 'cylinder'`; cylinder stands keep 8% gyroid and 3/3 skins.
 - Coasters: 5 top layers and 5 bottom layers (user-approved moisture-coverage exception). Coaster holders keep 3/3.
 - The quick-move pegboard adapter retains 30% gyroid, 4 walls and 5/5 skins, with normal automatic supports enabled for its rear hooks and rail in its supplied side orientation. Other products retain their own support defaults. Its guide and exported project must agree.
 - Direct peg-in pegboard accessory variants also use normal automatic supports for integral rear hooks; retain 30% gyroid, 4 walls and 5/5 skins. Pass the full settings object to the 3MF profile and ZIP sidecar so support settings follow the selected direct/shared connection.
