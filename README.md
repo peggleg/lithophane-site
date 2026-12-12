@@ -74,6 +74,7 @@ Every generator defaults to the **Bambu A1 mini**: a 180 mm build volume with a 
 Print defaults live in `src/print-profile.js` and are shared by exports, filament estimates and the UI:
 
 - Standard lightweight parts use 8% gyroid sparse infill and 2 wall loops.
+- Cylinder walls use 100% gyroid infill, 2 wall loops and 4/4 skins to hide layer lines; cylinder stands keep 8% gyroid and 3/3 skins.
 - Skins are 3 top/3 bottom by default; keyrings and nameplates use 2/2, lithophanes and fans use 4/4, coasters use 5/5 and coaster holders use 3/3.
 - Load-bearing parts (character wall hooks, desk clamps, mounted accessories, pegboard panels/supports and cupboard hinge halves) use 30% gyroid, 4 wall loops and 5/5 skins.
 - 3MF exports are Bambu Studio project files with the selected printer and starting profile. STL ZIPs include `PRINT-SETTINGS.json` as a reference. Support settings and colour changes follow the generator's selected mode.
