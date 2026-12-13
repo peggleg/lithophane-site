@@ -2,6 +2,10 @@
 
 Notable changes and detailed feature history for Design Studio. Current setup and verification live in [README.md](README.md).
 
+## 2026-12-12
+
+- Cylinder 3MF exports now use 100% gyroid infill, 2 wall loops and 4/4 skins for the cylinder wall, restoring light transmission and hiding layer lines. Cylinder stands keep 8% gyroid and 3/3 skins.
+
 ## 2026-12-11
 
 - Added “Added” dates to cylinder gallery cards. The 16 original holiday panoramas are dated 2026-11-03; later entries use their catalogue date.

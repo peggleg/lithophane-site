@@ -124,6 +124,6 @@ export function buildCylinderModel(module,input,tones,cols,rows,{test=false,stan
  if(tripodTest)return generateTripodFitTest(module,input);
  const p=cylinderSettings(input),model=generateCylinderStand(module,p,test);if(test||standOnly)return model;
  const mesh=makeCylinder(p,tones,cols,rows),bounds={min:[-45,-45,0],max:[45,45,p.height]};
- model.parts.unshift({name:'lithophane-cylinder',role:'cylinder',printKind:'lithophane',mesh,bounds,printSize:[90,90,p.height],assembly:[0,0,model.seatZ],rotation:[0,0,0],x:45,y:45,colour:'#fff4dd'});
+ model.parts.unshift({name:'lithophane-cylinder',role:'cylinder',printKind:'cylinder',mesh,bounds,printSize:[90,90,p.height],assembly:[0,0,model.seatZ],rotation:[0,0,0],x:45,y:45,colour:'#fff4dd'});
  model.height=model.seatZ+p.height;return model;
 }
