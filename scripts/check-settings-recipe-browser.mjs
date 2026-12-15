@@ -44,6 +44,7 @@ try {
   await setValue('pany', '60');
   await page.fill('#brightness', '12');
   await page.fill('#contrast', '8');
+  await page.fill('#gamma', '14');
   await page.locator('#overlap').evaluate(el => { el.value = '2'; });
   await page.locator('#clearance').evaluate(el => { el.value = 'side'; });
   const pending = page.waitForEvent('download');
@@ -69,6 +70,7 @@ try {
   assert.equal(recipe.settings.pany, '60');
   assert.equal(recipe.settings.brightness, '12');
   assert.equal(recipe.settings.contrast, '8');
+  assert.equal(recipe.settings.gamma, '14');
   assert.equal(recipe.settings.invert, true);
   assert.equal(recipe.settings.overlap, '2');
   assert.equal(recipe.settings.clearance, 'side');
@@ -113,6 +115,7 @@ try {
   assert.equal(await page.inputValue('#pany'), '60');
   assert.equal(await page.inputValue('#brightness'), '12');
   assert.equal(await page.inputValue('#contrast'), '8');
+  assert.equal(await page.inputValue('#gamma'), '14');
   assert.equal(await page.locator('#invert').isChecked(), true);
   assert.equal(await page.inputValue('#overlap'), '2');
   assert.equal(await page.inputValue('#clearance'), 'side');
@@ -145,6 +148,7 @@ try {
   assert.equal(await page.inputValue('#pany'), '60');
   assert.equal(await page.inputValue('#brightness'), '12');
   assert.equal(await page.inputValue('#contrast'), '8');
+  assert.equal(await page.inputValue('#gamma'), '14');
   assert.equal(await page.locator('#invert').isChecked(), true);
   assert.equal(await page.inputValue('#overlap'), '2');
   assert.equal(await page.inputValue('#clearance'), 'side');
