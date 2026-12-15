@@ -6,4 +6,4 @@
 
 #tripod-fit-options{margin:12px 0 18px;padding:14px;border:1px solid var(--line,#dfd8ca);border-radius:10px}#tripod-fit-options .caption{margin-bottom:0}
 
-.cylinder-studio [hidden]{display:none!important}.cylinder-gallery--older{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}.cylinder-gallery--older .cylinder-choice{font-size:.8rem}#cylinder-more{margin-top:10px}#cylinder-older h3{margin:14px 0 0}
+.photo-slots{display:grid;gap:8px;margin:10px 0}.photo-slot{display:grid;gap:4px}.cylinder-studio [hidden]{display:none!important}.cylinder-gallery--older{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}.cylinder-gallery--older .cylinder-choice{font-size:.8rem}#cylinder-more{margin-top:10px}#cylinder-older h3{margin:14px 0 0}
