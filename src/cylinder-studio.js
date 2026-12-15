@@ -10,9 +10,9 @@ import {addedDateText} from './cylinder-date.js';
 
 const $=id=>document.getElementById(id),thumbs=import.meta.glob('./assets/cylinder-stands/*.webp',{eager:true,query:'?url',import:'default'});
 let state={...cylinderDefaults},design=cylinderDesigns[0],model=null,worker=null,timer,revision=0,busy=false,art=null;
-let photoMode=false,photoWrap='crop';
-const photoSlots=[null,null,null,null],photoNames=['','','',''];
-const activePhotos=()=>photoSlots.filter(Boolean);
+let photoMode=false,photoWrap='crop',photoEpoch=0;
+const photoSlots=[null,null,null,null],photoNames=['','','',''],photoLoadRevisions=[0,0,0,0];
+const activePhotos=()=>photoSlots.filter(slot=>slot&&slot.width>0&&slot.height>0);
 const photoDesign=()=>({id:'photo',collection:'photo',season:'My photo',name:photoNames.filter(Boolean).join(' + ')||'My photo',row:0,rows:1,orientation:'landscape'});
 function syncPhotoControls(){for(let i=1;i<=4;i++){$('photo-name-'+i).textContent=photoNames[i-1];$('photo-remove-'+i).hidden=!photoSlots[i-1];}}
 function setSourceMode(mode){photoMode=mode==='photo';$('source-mode').value=mode;$('catalogue-controls').hidden=photoMode;$('photo-controls').hidden=!photoMode;$('photo-wrap').value=photoWrap;}
@@ -90,21 +90,30 @@ $('photo-wrap').onchange=()=>{photoWrap=$('photo-wrap').value;generate();};
 for(let i=1;i<=4;i++){
  $('photo-'+i).oninput=async event=>{
   const file=event.target.files[0];event.target.value='';if(!file)return;
-  const token=++revision;stop();busy=true;controls();$('feedback').textContent='Opening photo locally…';$('photo-status').textContent='';
+  const slot=i-1,token=++photoLoadRevisions[slot],epoch=photoEpoch;
+  $('photo-status').textContent='Opening photo locally…';$('feedback').textContent='Opening photo locally…';
+  let bitmap;
   try{
    if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>20*1024*1024)throw Error('Choose a JPEG, PNG or WebP photo under 20 MB.');
-   const bitmap=await createImageBitmap(file,{imageOrientation:'from-image'});
-   if(token!==revision){bitmap.close();return;}
+   bitmap=await createImageBitmap(file,{imageOrientation:'from-image'});
+   if(token!==photoLoadRevisions[slot]||epoch!==photoEpoch){bitmap.close();return;}
    if(bitmap.width*bitmap.height>24000000){bitmap.close();throw Error('Choose a photo no larger than 24 megapixels.');}
-   photoSlots[i-1]?.close();photoSlots[i-1]=bitmap;photoNames[i-1]=file.name;syncPhotoControls();busy=false;generate();
-  }catch(err){if(token===revision){busy=false;controls();$('feedback').textContent=err.message;$('photo-status').textContent=err.message;}}
+  }catch(err){
+   bitmap?.close();
+   if(token===photoLoadRevisions[slot]&&epoch===photoEpoch){
+    $('photo-status').textContent=err.message;
+    $('feedback').textContent=model?`Could not use that photo. ${err.message}`:err.message;
+   }
+   return;
+  }
+  photoSlots[slot]?.close();photoSlots[slot]=bitmap;photoNames[slot]=file.name;syncPhotoControls();$('photo-status').textContent='';generate();
  };
- $('photo-remove-'+i).onclick=()=>{photoSlots[i-1]?.close();photoSlots[i-1]=null;photoNames[i-1]='';syncPhotoControls();generate();};
+ $('photo-remove-'+i).onclick=()=>{photoLoadRevisions[i-1]++;photoSlots[i-1]?.close();photoSlots[i-1]=null;photoNames[i-1]='';syncPhotoControls();generate();};
 }
 $('stand-only').onchange=()=>{$('lit').disabled=$('stand-only').checked;preview?.setStandOnly($('stand-only').checked);};
 $('lit').onchange=()=>preview?.setLit($('lit').checked);$('parts-view').onchange=()=>preview?.setParts($('parts-view').checked);$('reset-view').onclick=()=>preview?.reset();
-$('cancel').onclick=()=>{++revision;stop();model=null;art=null;controls();$('feedback').textContent='Cancelled. Change a setting to rebuild.';};
-$('reset').onclick=()=>{for(let i=0;i<4;i++){photoSlots[i]?.close();photoSlots[i]=null;photoNames[i]='';}photoWrap='crop';setSourceMode('catalogue');syncPhotoControls();state={...cylinderDefaults};picker.reset();for(const id of ['height','min','max','fitDiameter','tripodPegWidth','brightness','gamma','rotation','stand','lightSource','detail'])$(id).value=state[id];showLightFit();$('invert').checked=state.invert;$('parts-view').checked=false;$('lit').checked=true;preview?.setParts(false);preview?.setLit(true);selectCollection('christmas');};
+$('cancel').onclick=()=>{photoEpoch++;++revision;stop();model=null;art=null;controls();$('feedback').textContent='Cancelled. Change a setting to rebuild.';};
+$('reset').onclick=()=>{photoEpoch++;for(let i=0;i<4;i++){photoLoadRevisions[i]++;photoSlots[i]?.close();photoSlots[i]=null;photoNames[i]='';}photoWrap='crop';setSourceMode('catalogue');syncPhotoControls();state={...cylinderDefaults};picker.reset();for(const id of ['height','min','max','fitDiameter','tripodPegWidth','brightness','gamma','rotation','stand','lightSource','detail'])$(id).value=state[id];showLightFit();$('invert').checked=state.invert;$('parts-view').checked=false;$('lit').checked=true;preview?.setParts(false);preview?.setLit(true);selectCollection('christmas');};
 function exportFile(format,{standOnly=false,cylinderOnly:onlyCylinder=false,test=false,tripodTest=false,legsOnly=false}={}){
  if(!model||busy)return;const token=revision,original=model;stop();busy=true;controls();$('export-status').textContent='Preparing your download…';
  const w=workerFor(token);const send=m=>w.postMessage({action:'export',format,model:m});
@@ -125,4 +134,10 @@ $('stand-three-mf').onclick=()=>exportFile('3mf',{standOnly:true});$('fit-three-
 $('tripod-joint-test').onclick=()=>exportFile('3mf',{tripodTest:true});$('tripod-legs').onclick=()=>exportFile('3mf',{legsOnly:true});
 $('panorama-download').onclick=()=>{if(!art||busy)return;art.canvas.toBlob(blob=>{if(blob)save([blob],'peggleg-'+(photoMode?'my-photo':design.id)+'-seamless-landscape.png','image/png');},'image/png');};
 window.addEventListener('pagehide',()=>{++revision;stop();for(const slot of photoSlots)slot?.close();preview?.dispose();});
+window.addEventListener('pageshow',event=>{
+ if(!event.persisted)return;
+ let cleared=false;
+ for(let i=0;i<4;i++)if(photoSlots[i]&&!(photoSlots[i].width>0)){photoSlots[i]=null;photoNames[i]='';cleared=true;}
+ if(cleared){syncPhotoControls();if(photoMode)generate();}
+});
 selectCollection('christmas');

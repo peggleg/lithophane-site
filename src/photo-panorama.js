@@ -12,6 +12,16 @@ export function coverRect(imageWidth, imageHeight, targetWidth, targetHeight) {
 // photo into its segment. Mirror mode draws each photo normally in the
 // first half of its segment and flipped in the second half, so the
 // segment joins and (for one photo) the outer wrap join are exact.
+// Canonical panorama aspect. Both the preview and the mesh grid must
+// crop the same source region, so segments are laid out at this ratio
+// and then resampled to whatever size is requested.
+export function photoSegmentAspect(count, wrap = 'crop') {
+  if (!Number.isInteger(count) || count < 1 || count > 4) throw Error('Add one to four photos.');
+  if (!['crop', 'mirror'].includes(wrap)) throw Error('Choose a photo wrap mode.');
+  const segment = 3 / count;
+  return wrap === 'mirror' ? segment / 2 : segment;
+}
+
 export function photoPanoramaCanvas(images, width, height, wrap = 'crop') {
   if (!Array.isArray(images) || !images.length || images.length > 4) throw Error('Add one to four photos.');
   if (!Number.isInteger(width) || !Number.isInteger(height) || width < 8 || height < 2) throw Error('Invalid photo panorama size.');
@@ -25,11 +35,11 @@ export function photoPanoramaCanvas(images, width, height, wrap = 'crop') {
   images.forEach((image, i) => {
     const x = i * segment;
     if (wrap === 'crop') {
-      const r = coverRect(image.width, image.height, segment, height);
+      const r = coverRect(image.width, image.height, photoSegmentAspect(images.length, wrap), 1);
       ctx.drawImage(image, r.sx, r.sy, r.sw, r.sh, x, 0, segment, height);
     } else {
       const half = segment / 2;
-      const r = coverRect(image.width, image.height, half, height);
+      const r = coverRect(image.width, image.height, photoSegmentAspect(images.length, wrap), 1);
       ctx.drawImage(image, r.sx, r.sy, r.sw, r.sh, x, 0, half, height);
       ctx.save();
       ctx.translate(x + segment, 0);

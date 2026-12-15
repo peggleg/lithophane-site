@@ -72,6 +72,11 @@ try {
 
   await page.click('#photo-remove-2');
   await ready();
+  await page.fill('#height', '150');
+  await ready();
+  assert.match(await page.locator('#seam-status').textContent(), /boundary difference 0\/255/);
+  const tallStl = await downloadStl();
+  assert.ok(tallStl.length > 1000);
   const singleMirror = await page.locator('#panorama').evaluate(c => c.toDataURL());
   assert.notEqual(singleMirror, mirror);
   await page.click('#photo-remove-1');
