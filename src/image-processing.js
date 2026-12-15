@@ -61,9 +61,15 @@ export function drawPhoto(context, image, width, height, ratio, adjustments) {
   return layout;
 }
 
-export function adjustedTone(r, g, b, { brightness = 0, contrast = 0, invert = false } = {}) {
+export function adjustedTone(r, g, b, { brightness = 0, contrast = 0, gamma = 0, invert = false } = {}) {
   const gain = (100 + contrast) / (100 - contrast);
   let tone = Math.max(0, Math.min(255, (r * 0.2126 + g * 0.7152 + b * 0.0722 - 127.5) * gain + 127.5 + brightness * 2.55));
+  const midtones = Number.isFinite(gamma) ? Math.max(-100, Math.min(100, gamma)) : 0;
+  if (midtones) {
+    if (tone <= 1e-9) tone = 0;
+    else if (tone >= 254.999999) tone = 255;
+    else tone = 255 * Math.pow(tone / 255, Math.pow(2, -midtones / 50));
+  }
   return invert ? 255 - tone : tone;
 }
 
@@ -77,16 +83,18 @@ export function imageTones(rgba, adjustments) {
 }
 
 export function paintBacklight(pixels, adjustments, min, max) {
-  let dark = 0, sum = 0;
+  let dark = 0, low = 0, high = 0, sum = 0;
   const rgba = pixels.data;
   for (let i = 0; i < rgba.length; i += 4) {
     const tone = adjustedTone(rgba[i], rgba[i + 1], rgba[i + 2], adjustments);
     sum += min + (1 - tone / 255) * (max - min); if (tone < 40) dark++;
+    if (tone <= 1e-9) low++; else if (tone >= 254.999999) high++;
     // Illustrative transmission, not a calibrated filament/light prediction.
     const light = 0.18 + 0.82 * (tone / 255) ** 0.7;
     rgba[i] = 255 * light; rgba[i + 1] = 225 * light; rgba[i + 2] = 174 * light; rgba[i + 3] = 255;
   }
-  return { darkFraction: dark / (rgba.length / 4), meanThickness: sum / (rgba.length / 4) };
+  const count = rgba.length / 4;
+  return { darkFraction: dark / count, meanThickness: sum / count, clipLowFraction: low / count, clipHighFraction: high / count };
 }
 
 // Pointer movement follows the image, rather than the crop window. Clamp at the

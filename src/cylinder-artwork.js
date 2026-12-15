@@ -1,4 +1,4 @@
-import {invertCylinderTones} from './cylinder-tone-adjustment.js';
+import {gammaCylinderTones,invertCylinderTones,cylinderClipFractions} from './cylinder-tone-adjustment.js';
 import {dividerTones} from './cylinder-divider-texture.js';
 import {periodicTones,seamMetrics} from './cylinder-texture.js';
 import {narrowPeriodicTones} from './cylinder-narrow-texture.js';
@@ -8,7 +8,7 @@ const assets=import.meta.glob('./assets/cylinders/*.webp',{eager:true,query:'?ur
 export {cylinderCollections};
 export const cylinderDesigns=cylinderCatalogue.map(design=>({...design,url:assets[`./assets/cylinders/${design.asset}`]}));
 const cache=new Map();
-export async function cylinderArtwork(design,width=1024,height=341,brightness=0,invert=false){
+export async function cylinderArtwork(design,width=1024,height=341,brightness=0,invert=false,gamma=0){
  if(typeof design==='string')design=cylinderDesigns.find(d=>d.id===design);
  if(!design?.url)throw Error('Could not find this cylinder panorama.');
  let promise=cache.get(design.url);
@@ -19,7 +19,7 @@ export async function cylinderArtwork(design,width=1024,height=341,brightness=0,
  const rgba=ctx.getImageData(0,0,width,height),source=new Uint8Array(width*height);
  for(let i=0;i<source.length;i++)source[i]=Math.round(rgba.data[i*4]*.2126+rgba.data[i*4+1]*.7152+rgba.data[i*4+2]*.0722);
  const processed=design.seamMode==='divider'?dividerTones(source,width,height,brightness):design.seamMode==='narrow'?narrowPeriodicTones(source,width,height,brightness):periodicTones(source,width,height,brightness);
- const tones=invertCylinderTones(processed,invert);
+ const tones=invertCylinderTones(gammaCylinderTones(processed,gamma),invert);
  for(let i=0;i<tones.length;i++){rgba.data[i*4]=rgba.data[i*4+1]=rgba.data[i*4+2]=tones[i];rgba.data[i*4+3]=255;}
- ctx.putImageData(rgba,0,0);return {canvas,tones,width,height,seam:seamMetrics(tones,width,height)};
+ ctx.putImageData(rgba,0,0);return {canvas,tones,width,height,seam:seamMetrics(tones,width,height),clip:cylinderClipFractions(tones)};
 }

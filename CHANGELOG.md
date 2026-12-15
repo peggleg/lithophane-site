@@ -2,6 +2,10 @@
 
 Notable changes and detailed feature history for Design Studio. Current setup and verification live in [README.md](README.md).
 
+## 2026-12-15
+
+- Added a midtone (gamma) control and highlight/shadow clipping feedback to the flat lithophane and cylinder studios. Lithophane recipes keep the midtone setting; cylinder guides record it.
+
 ## 2026-12-12
 
 - Cylinder 3MF exports now use 100% gyroid infill, 2 wall loops and 4/4 skins for the cylinder wall, restoring light transmission and hiding layer lines. Cylinder stands keep 8% gyroid and 3/3 skins.
