@@ -4,6 +4,7 @@ Notable changes and detailed feature history for Design Studio. Current setup an
 
 ## 2026-12-15
 
+- Added photo cylinders: one to four local photos around a cylinder, with panorama-crop and mirror-tile wrap modes, using the existing seam, tone and download pipeline.
 - Added a midtone (gamma) control and highlight/shadow clipping feedback to the flat lithophane and cylinder studios. Lithophane recipes keep the midtone setting; cylinder guides record it.
 
 ## 2026-12-12
