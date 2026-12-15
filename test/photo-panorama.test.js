@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {coverRect, photoSegmentAspect} from '../src/photo-panorama.js';
+import {coverRect, photoSegmentAspect, photoPanoramaCanvas} from '../src/photo-panorama.js';
 
 test('photo cover crop centres the source and matches the target aspect', () => {
   assert.deepEqual(coverRect(1200, 800, 300, 100), {sx: 0, sy: 200, sw: 1200, sh: 400});
@@ -24,4 +24,51 @@ test('photo cover crop rejects invalid dimensions', () => {
   assert.throws(() => coverRect(0, 100, 100, 100));
   assert.throws(() => coverRect(100, 100, 0, 100));
   assert.throws(() => coverRect(100, NaN, 100, 100));
+});
+
+function recordingCanvas(calls, transforms) {
+  const ctx = {
+    drawImage(...args) { calls.push(args); },
+    save() { transforms.push(['save']); },
+    restore() { transforms.push(['restore']); },
+    translate(...args) { transforms.push(['translate', ...args]); },
+    scale(...args) { transforms.push(['scale', ...args]); },
+  };
+  return {width: 0, height: 0, getContext: () => ctx};
+}
+
+test('photo panorama builder crops the same source region at preview and mesh sizes', () => {
+  const sizes = [[800, 1200], [1500, 500], [900, 900], [2000, 700]];
+  const originalDocument = globalThis.document;
+  try {
+    for (const wrap of ['crop', 'mirror']) {
+      for (let count = 1; count <= 4; count++) {
+        const images = sizes.slice(0, count).map(([width, height]) => ({width, height}));
+        const renders = [[1536, 512], [512, 274]].map(([width, height]) => {
+          const calls = [], transforms = [];
+          globalThis.document = {createElement: () => recordingCanvas(calls, transforms)};
+          photoPanoramaCanvas(images, width, height, wrap);
+          return {calls, transforms};
+        });
+        const [preview, grid] = renders;
+        assert.equal(preview.calls.length, wrap === 'mirror' ? count * 2 : count);
+        assert.deepEqual(
+          preview.calls.map(args => args.slice(1, 5)),
+          grid.calls.map(args => args.slice(1, 5)),
+          `${wrap} x${count}: source rectangles must match across sizes`,
+        );
+        assert.notEqual(preview.calls[0].slice(6), grid.calls[0].slice(6));
+        if (wrap === 'mirror') {
+          assert.equal(preview.transforms.filter(([name]) => name === 'scale').length, count);
+          assert.ok(preview.transforms.some(([name, x, y]) => name === 'scale' && x === -1 && y === 1));
+          for (let i = 1; i < preview.calls.length; i += 2) assert.deepEqual(preview.calls[i].slice(1, 5), preview.calls[i - 1].slice(1, 5));
+        } else {
+          assert.equal(preview.transforms.some(([name]) => name === 'scale'), false);
+        }
+      }
+    }
+  } finally {
+    if (originalDocument === undefined) delete globalThis.document;
+    else globalThis.document = originalDocument;
+  }
 });

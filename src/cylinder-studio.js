@@ -138,6 +138,6 @@ window.addEventListener('pageshow',event=>{
  if(!event.persisted)return;
  let cleared=false;
  for(let i=0;i<4;i++)if(photoSlots[i]&&!(photoSlots[i].width>0)){photoSlots[i]=null;photoNames[i]='';cleared=true;}
- if(cleared){syncPhotoControls();if(photoMode)generate();}
+ if(cleared){syncPhotoControls();const panorama=$('panorama'),seam=$('seam-preview');panorama.width=1;panorama.height=1;seam.width=1;seam.height=1;$('seam-status').textContent='';generate();}
 });
 selectCollection('christmas');
