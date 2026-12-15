@@ -45,7 +45,7 @@ export function mountSettingsRecipe({page, fields, collect, apply, validate}) {
         } else if (element.type === 'checkbox') {
           if (typeof value !== 'boolean') throw Error(`The ${id} setting must be true or false.`);
         } else if (element.type === 'number' || element.type === 'range') {
-          if (typeof value !== 'string' || !/^(?:0|[1-9]\d*)(?:\.\d+)?$/.test(value)) throw Error(`The ${id} setting must be a number.`);
+          if (typeof value !== 'string' || !/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(value)) throw Error(`The ${id} setting must be a number.`);
         } else if (typeof value !== 'string') {
           throw Error(`The ${id} setting is invalid.`);
         }
