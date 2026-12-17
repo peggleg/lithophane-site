@@ -51,7 +51,7 @@ function generate(){
   const [full,grid]=await Promise.all([cylinderArtwork(activeDesign,1536,512,settings.brightness,settings.invert,settings.gamma,photoMode?photos:null,photoWrap),cylinderArtwork(activeDesign,cols,rows,settings.brightness,settings.invert,settings.gamma,photoMode?photos:null,photoWrap)]);
   if(token!==revision)return;art=full;drawArt(full,activeDesign.name);
   const w=workerFor(token);w.onmessage=({data})=>{if(token!==revision)return;if(data.error){stop();$('feedback').textContent=data.error;return;}model=data.model;model.previewAzimuth=activeDesign.previewAzimuth;stop();preview?.setModel(model);
-   $('dimensions').textContent=`Cylinder: 90 mm diameter × ${settings.height} mm · ${cylinderStands.find(s=>s.id===settings.stand).name} · ${model.seatZ} mm elevation`;
+   $('dimensions').textContent=`Cylinder: 90 mm diameter × ${settings.height} mm${settings.lid?' · solid top lid':''} · ${cylinderStands.find(s=>s.id===settings.stand).name} · ${model.seatZ} mm elevation`;
    $('assembly-note').textContent=model.note;
    $('feedback').textContent=`Design ready. Rotate the model to inspect the full landscape.${clipNote(full.clip)}`;
    $('filament-estimate').textContent=`Estimated PLA: ${gramsText(filamentParts(model.parts,'cylinder').reduce((n,p)=>n+p.grams,0))}. ${profileSummary('cylinder')} Stands: ${profileSummary('cylinder-stand')}`;
@@ -82,6 +82,7 @@ $('collection').oninput=()=>selectCollection($('collection').value);
 $('design').oninput=()=>{design=cylinderDesigns.find(d=>d.id===$('design').value);if($('cylinder-older-gallery').querySelector(`[data-design="${design.id}"]`))toggleOlder(true);showStand(false);generate();};
 $('stand').oninput=()=>{state.stand=$('stand').value;showStand(true);generate();};
 $('invert').onchange=()=>{state.invert=$('invert').checked;generate();};
+$('lid').onchange=()=>{state.lid=$('lid').checked;generate();};
 $('lightSource').oninput=()=>{state.lightSource=$('lightSource').value;state.fitDiameter=cylinderLightFits[state.lightSource].recessDiameter;showLightFit();generate();};
 $('detail').onchange=()=>{state.detail=$('detail').value;generate();};
 for(const id of ['height','min','max','fitDiameter','tripodPegWidth','brightness','gamma','rotation'])$(id).oninput=()=>{state[id]=Number($(id).value);generate();};
@@ -113,14 +114,14 @@ for(let i=1;i<=4;i++){
 $('stand-only').onchange=()=>{$('lit').disabled=$('stand-only').checked;preview?.setStandOnly($('stand-only').checked);};
 $('lit').onchange=()=>preview?.setLit($('lit').checked);$('parts-view').onchange=()=>preview?.setParts($('parts-view').checked);$('reset-view').onclick=()=>preview?.reset();
 $('cancel').onclick=()=>{photoEpoch++;++revision;stop();model=null;art=null;controls();$('feedback').textContent='Cancelled. Change a setting to rebuild.';};
-$('reset').onclick=()=>{photoEpoch++;for(let i=0;i<4;i++){photoLoadRevisions[i]++;photoSlots[i]?.close();photoSlots[i]=null;photoNames[i]='';}photoWrap='crop';setSourceMode('catalogue');syncPhotoControls();state={...cylinderDefaults};picker.reset();for(const id of ['height','min','max','fitDiameter','tripodPegWidth','brightness','gamma','rotation','stand','lightSource','detail'])$(id).value=state[id];showLightFit();$('invert').checked=state.invert;$('parts-view').checked=false;$('lit').checked=true;preview?.setParts(false);preview?.setLit(true);selectCollection('christmas');};
+$('reset').onclick=()=>{photoEpoch++;for(let i=0;i<4;i++){photoLoadRevisions[i]++;photoSlots[i]?.close();photoSlots[i]=null;photoNames[i]='';}photoWrap='crop';setSourceMode('catalogue');syncPhotoControls();state={...cylinderDefaults};picker.reset();for(const id of ['height','min','max','fitDiameter','tripodPegWidth','brightness','gamma','rotation','stand','lightSource','detail'])$(id).value=state[id];showLightFit();$('invert').checked=state.invert;$('lid').checked=state.lid;$('parts-view').checked=false;$('lit').checked=true;preview?.setParts(false);preview?.setLit(true);selectCollection('christmas');};
 function exportFile(format,{standOnly=false,cylinderOnly:onlyCylinder=false,test=false,tripodTest=false,legsOnly=false}={}){
  if(!model||busy)return;const token=revision,original=model;stop();busy=true;controls();$('export-status').textContent='Preparing your download…';
  const w=workerFor(token);const send=m=>w.postMessage({action:'export',format,model:m});
  w.onmessage=({data})=>{if(token!==revision)return;if(data.error){stop();$('export-status').textContent=data.error;return;}if(data.model){send(data.model);return;}
   const peg=state.tripodPegWidth.toFixed(2).replace('.','p');
   const suffix=tripodTest?'tripod-joint-test-'+peg+'mm':legsOnly?'tripod-replacement-legs-'+peg+'mm':test||format==='fit'?(state.lightSource==='bambu001'?'bambu-led-001-fit-':'tealight-fit-')+state.fitDiameter.toFixed(1)+'mm':onlyCylinder?(photoMode?'my-photo':design.id)+'-cylinder-only':standOnly?state.stand+(state.lightSource==='bambu001'?'-bambu-led-001':'')+(state.stand==='tall-tripod'?'-pegs-'+peg+'mm':''):(photoMode?'my-photo':design.id)+'-'+state.stand+(state.lightSource==='bambu001'?'-bambu-led-001':''),ext=format==='3mf'?'3mf':format==='guide'?'txt':format==='fit'||format==='single-stl'?'stl':'zip';
-  save(data.chunks,'peggleg-'+suffix+'.'+ext);stop();$('export-status').textContent='File generated. Check your browser downloads.';
+  save(data.chunks,'peggleg-'+suffix+(state.lid&&!standOnly&&!test&&!tripodTest&&!legsOnly?'-lidded':'')+'.'+ext);stop();$('export-status').textContent='File generated. Check your browser downloads.';
  };
  if(tripodTest)w.postMessage({action:'generate',settings:original.settings,options:{tripodTest:true}});
  else if(legsOnly)send({...original,parts:original.parts.filter(p=>p.role==='stand-leg')});

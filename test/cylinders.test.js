@@ -6,6 +6,7 @@ import {periodicTones,seamMetrics} from '../src/cylinder-texture.js';
 import {solid3mf,cylinderZip,cylinderOnly,cylinderGuide} from '../src/cylinder-export.js';
 import {stlBytes} from '../src/geometry.js';
 import {printProfile,projectProfile} from '../src/print-profile.js';
+import {filamentParts} from '../src/filament.js';
 const m=await init();m.setup();
 const restore=mesh=>new m.Manifold(new m.Mesh({numProp:3,vertProperties:mesh.vertices,triVerts:mesh.faces}));
 function files(chunks){const b=Buffer.concat(chunks.map(c=>Buffer.from(c))),result={};for(let i=0;i+4<b.length&&b.readUInt32LE(i)===0x04034b50;){const size=b.readUInt32LE(i+18),n=b.readUInt16LE(i+26),extra=b.readUInt16LE(i+28),start=i+30+n+extra;result[b.subarray(i+30,i+30+n).toString()]=b.subarray(start,start+size);i=start+size;}return result;}
@@ -51,6 +52,30 @@ test('cylinder is one watertight outward mesh with open ends and a fixed seating
   for(const z of [.1,height/2,height-.1]){const section=s.slice(z);assert.equal(section.toPolygons().length,2,'open annular cross section');section.delete();}
   const bottom=s.slice(.1),area=bottom.area();assert.ok(Math.abs(area-Math.PI*(45**2-42**2))<2);bottom.delete();s.delete();
  }
+});
+test('built-in solid lid is one watertight print-down mesh that assembles lid-on-top',()=>{
+ const cols=96,rows=32,height=94,tones=periodicTones(Uint8Array.from({length:cols*rows},(_,i)=>i%256),cols,rows);
+ assert.equal(cylinderSettings({}).lid,false);assert.equal(cylinderSettings({lid:true}).lid,true);
+ assert.throws(()=>cylinderSettings({lid:'true'}));assert.throws(()=>cylinderSettings({lid:1}));
+ const openMesh=makeCylinder({height},tones,cols,rows),lidMesh=makeCylinder({lid:true,height},tones,cols,rows);
+ const openSolid=restore(openMesh),lidSolid=restore(lidMesh);
+ assert.equal(lidSolid.status(),'NoError');assert.ok(lidSolid.volume()>openSolid.volume(),'lid adds enclosed volume');
+ const pieces=lidSolid.decompose();assert.equal(pieces.length,1,'lid mesh is one connected solid');pieces.forEach(p=>p.delete());
+ // Print orientation: solid lid at z=0..3, hollow annulus above it, seating band at the far end.
+ const lidSlice=lidSolid.slice(1.5);assert.equal(lidSlice.toPolygons().length,1,'solid lid cross-section');assert.ok(lidSlice.area()>Math.PI*42**2&&lidSlice.area()<Math.PI*45**2+40,'lid spans the full bore inside the top taper');lidSlice.delete();
+ const midSlice=lidSolid.slice(height/2);assert.equal(midSlice.toPolygons().length,2,'hollow cylinder above the lid');midSlice.delete();
+ const bandSlice=lidSolid.slice(height-1);assert.equal(bandSlice.toPolygons().length,2,'open seating band at the far end');bandSlice.delete();
+ openSolid.delete();lidSolid.delete();
+ assert.ok(filamentParts([{name:'lithophane-cylinder',printKind:'cylinder',mesh:lidMesh}],'cylinder')[0].grams>filamentParts([{name:'lithophane-cylinder',printKind:'cylinder',mesh:openMesh}],'cylinder')[0].grams,'filament estimate includes the lid');
+ for(const printer of ['a1-mini','256']){
+  const model=buildCylinderModel(m,{printer,lid:true,height},tones,cols,rows),part=model.parts.find(p=>p.role==='cylinder');
+  assert.deepEqual(part.rotation,[Math.PI,0,0]);assert.equal(part.assembly[2],model.seatZ+height);assert.deepEqual(part.printSize,[90,90,height]);
+  const assembled=restore(part.mesh).rotate([180,0,0]).translate([0,0,model.seatZ+height]);
+  const lidSection=assembled.slice(model.seatZ+height-1.5);assert.equal(lidSection.toPolygons().length,1,'lid caps the top when assembled');lidSection.delete();
+  const seatSection=assembled.slice(model.seatZ+1);assert.equal(seatSection.toPolygons().length,2,'open bottom seats on the stand');seatSection.delete();assembled.delete();
+  assert.equal(cylinderOnly(model).parts[0],part);assert.match(cylinderGuide(model),/lid-down/i);assert.match(cylinderGuide(model),/Built-in lid: on/);
+ }
+ assert.match(cylinderGuide(buildCylinderModel(m,{height},tones,cols,rows)),/Built-in lid: off/);
 });
 test('periodic image processing has an identical boundary for every row without flattening the landscape',()=>{
  const w=300,h=100,source=Uint8Array.from({length:w*h},(_,i)=>(i*17+Math.floor(i/w)*3)%256);
