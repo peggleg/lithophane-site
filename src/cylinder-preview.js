@@ -85,10 +85,10 @@ export function cylinderPreview(canvas,{thumbnail=false}={}){
    if(part.role==='cylinder'){
     geometry=source;geometry.computeVertexNormals();
     if(lit){
-     const v=part.mesh.vertices,colours=new Float32Array(v.length),outerCount=v.length/6,p=model.settings;
+     const v=part.mesh.vertices,colours=new Float32Array(v.length),outerCount=part.mesh.outerCount??v.length/6,p=model.settings;
      for(let i=0;i<v.length/3;i++){
-      const radius=Math.hypot(v[i*3],v[i*3+1]),z=v[i*3+2],inside=i>=outerCount,tone=Math.max(0,Math.min(1,(p.max-(radius-42))/(p.max-p.min||1)));
-      const b=inside?.12+.45*(1-z/p.height)+.05*(1+Math.sin(Math.atan2(v[i*3+1],v[i*3]))):z<3||z>p.height-1?.7:.23+.77*tone**.65;
+      const radius=Math.hypot(v[i*3],v[i*3+1]),printZ=v[i*3+2],z=p.lid?p.height-printZ:printZ,inside=i>=outerCount,tone=Math.max(0,Math.min(1,(p.max-(radius-42))/(p.max-p.min||1)));
+      const b=inside?(p.lid&&printZ<.01?.7:.12+.45*(1-z/p.height)+.05*(1+Math.sin(Math.atan2(v[i*3+1],v[i*3])))):z<3||z>p.height-1?.7:.23+.77*tone**.65;
       colours.set([b,b*.79,b*.49],i*3);
      }
      geometry.setAttribute('color',new THREE.BufferAttribute(colours,3));material=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,toneMapped:false});

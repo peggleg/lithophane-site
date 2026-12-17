@@ -2,7 +2,7 @@
 
 The `/cylinders/` studio starts with two purpose-made panoramic designs each for Christmas, Easter, Halloween, Valentine’s Day, New Year, Mother’s Day, Father’s Day and Thanksgiving. Dated additions in `src/cylinder-additions.json` accumulate without replacing the original catalogue. Three more Christmas panoramas were added on 3 November 2026. Existing flat lithophane artwork and catalogue entries are unchanged. The scheduled gallery task also covers the cylinder collection; its timing is managed separately from the site.
 
-The 90 mm cylinder is open at both ends. Its internal diameter is 84 mm; the image varies the outer wall from 0.8 to 3 mm by default. Height is 70–150 mm, with a 94 mm default. Explicit axial rings preserve the 3 mm bottom seating band and the tapered top rim at every mesh spacing. Angular indices wrap directly without a disconnected mesh boundary. All geometry uses millimetres.
+The 90 mm cylinder is open at both ends. Its internal diameter is 84 mm; the image varies the outer wall from 0.8 to 3 mm by default. Height is 70–150 mm, with a 94 mm default. Explicit axial rings preserve the 3 mm bottom seating band and the tapered top rim at every mesh spacing. Angular indices wrap directly without a disconnected mesh boundary. All geometry uses millimetres. An optional built-in 3 mm solid lid closes the top; that variant exports flipped to print lid-down and is turned over so the open seating band still fits every stand.
 
 Panoramas are landscape throughout. Each holiday source atlas contains two 3:1 scenes. `cylinder-texture.js` overlaps and crossfades the end strips without mirroring or stretching texture columns. The raster endpoints sample the same point in the overlap. The panorama download, seam inspection and mesh use this periodic processing. `cylinder-artwork-sources.json` records the new artwork's provenance and scene descriptions. Visitor data is not uploaded or stored.
 
@@ -20,7 +20,7 @@ Downloads include a full STL ZIP, stand-only STL ZIP and Bambu 3MF, individual f
 
 ## Validation
 
-- `node --test test/cylinders.test.js` checks connected and manifold meshes, both printer sizes, the shared LED clearance, the fit cup dimensions, open annular cylinder sections, fixed seating band, periodic texture, rejected inputs and per-part export settings.
+- `node --test test/cylinders.test.js` checks connected and manifold meshes, both printer sizes, the shared LED clearance, the fit cup dimensions, open annular cylinder sections, fixed seating band, the built-in lid's solid print-down cross-section and lid-on-top assembly, periodic texture, rejected inputs and per-part export settings.
 - `npm run test:cylinders` checks every catalogue panorama, all eight stands, ten downloads on both printers, lit/unlit and print-parts views, clearance changes, rotation, mobile themes, cancellation and reset. It saves wrapped previews and join close-ups under `artifacts/cylinders/`.
 - `BAMBU_STUDIO_PATH=... npm run test:cylinders-native` imports both printers' cylinder and stand projects into the official slicer, then slices both cylinder kits, all eight A1 mini stands and the fit cup. Native outputs contain plate G-code.
 - The existing shared profile import check, catalogue preservation tests, site navigation checks, preview checks and production/preview builds also run.

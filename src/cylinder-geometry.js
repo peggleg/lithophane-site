@@ -5,25 +5,38 @@ import {productKernel} from './product-kernel.js';
 export function makeCylinder(input,tones,cols,rows){
  const p=cylinderSettings(input);
  if(!Number.isInteger(cols)||!Number.isInteger(rows)||cols<16||rows<2||cols>1200||rows>600||tones.length!==cols*rows||tones.some(t=>!Number.isFinite(t)||t<0||t>255))throw Error('Invalid cylinder image grid.');
- const levels=[...new Set([0,3,5.4,p.height-2.4,p.height,...Array.from({length:rows},(_,y)=>p.height*y/(rows-1))])].sort((a,b)=>a-b),meshRows=levels.length;
- const count=cols*meshRows,v=new Float32Array(count*6),faces=[];
+ const lidZ=p.height-S.lidThickness;
+ const levels=[...new Set([0,3,5.4,p.height-2.4,p.height,...(p.lid?[lidZ]:[]),...Array.from({length:rows},(_,y)=>p.height*y/(rows-1))])].sort((a,b)=>a-b),meshRows=levels.length;
+ // With a lid the bore ends at the lid underside; the outer wall keeps every texture row.
+ const innerRows=p.lid?levels.filter(z=>z<=lidZ+1e-9).length:meshRows,outerCount=cols*meshRows,innerCount=cols*innerRows;
+ const v=new Float32Array((outerCount+innerCount+(p.lid?2:0))*3),faces=[];
  for(let y=0;y<meshRows;y++)for(let x=0;x<cols;x++){
   const z=levels[y],a=2*Math.PI*x/cols;
   // Rotate the complete texture around the cylinder; never crop its edges.
   const tx=(x+Math.round(p.rotation/360*cols))%cols,t=tones[Math.round((1-z/p.height)*(rows-1))*cols+tx],thickness=p.min+(1-t/255)*(p.max-p.min);
   const ramp=Math.min(1,Math.max(0,(z-3)/2.4),Math.max(0,(p.height-z)/2.4));
   const radius=S.outerDiameter/2*(1-ramp)+(S.innerDiameter/2+thickness)*ramp;
-  const i=y*cols+x;v.set([radius*Math.cos(a),radius*Math.sin(a),z],i*3);v.set([42*Math.cos(a),42*Math.sin(a),z],(count+i)*3);
+  const i=y*cols+x;v.set([radius*Math.cos(a),radius*Math.sin(a),z],i*3);
+  if(y<innerRows)v.set([42*Math.cos(a),42*Math.sin(a),z],(outerCount+i)*3);
  }
  for(let y=0;y<meshRows-1;y++)for(let x=0;x<cols;x++){
   const a=y*cols+x,b=y*cols+(x+1)%cols,c=a+cols,d=b+cols;
-  faces.push(a,b,d,a,d,c,a+count,d+count,b+count,a+count,c+count,d+count);
+  faces.push(a,b,d,a,d,c);
+  if(y<innerRows-1)faces.push(a+outerCount,d+outerCount,b+outerCount,a+outerCount,c+outerCount,d+outerCount);
  }
  for(let x=0;x<cols;x++){
-  const a=x,b=(x+1)%cols,c=(meshRows-1)*cols+x,d=(meshRows-1)*cols+(x+1)%cols;
-  faces.push(a,a+count,b+count,a,b+count,b,c,d,d+count,c,d+count,c+count);
+  const a=x,b=(x+1)%cols;
+  faces.push(a,a+outerCount,b+outerCount,a,b+outerCount,b);
+  if(!p.lid){const c=(meshRows-1)*cols+x,d=(meshRows-1)*cols+(x+1)%cols;faces.push(c,d,d+outerCount,c,d+outerCount,c+outerCount);}
  }
- const mesh={vertices:v,faces:new Uint32Array(faces)};assertPrintSize([90,90,p.height],p);return mesh;
+ if(p.lid){
+  const topCentre=outerCount+innerCount,underCentre=topCentre+1,topRing=(meshRows-1)*cols,underRing=(innerRows-1)*cols+outerCount;
+  v.set([0,0,p.height],topCentre*3);v.set([0,0,lidZ],underCentre*3);
+  for(let x=0;x<cols;x++){const a=topRing+x,b=topRing+(x+1)%cols,c=underRing+x,d=underRing+(x+1)%cols;faces.push(topCentre,a,b,underCentre,d,c);}
+  // Export lid-down (a cup): flip the finished solid so the lid rests on the bed.
+  for(let i=0;i<v.length;i+=3){v[i+1]=-v[i+1];v[i+2]=p.height-v[i+2];}
+ }
+ const mesh={vertices:v,faces:new Uint32Array(faces),outerCount};assertPrintSize([90,90,p.height],p);return mesh;
 }
 
 export function generateCylinderStand(module,input,test=false){
@@ -124,6 +137,6 @@ export function buildCylinderModel(module,input,tones,cols,rows,{test=false,stan
  if(tripodTest)return generateTripodFitTest(module,input);
  const p=cylinderSettings(input),model=generateCylinderStand(module,p,test);if(test||standOnly)return model;
  const mesh=makeCylinder(p,tones,cols,rows),bounds={min:[-45,-45,0],max:[45,45,p.height]};
- model.parts.unshift({name:'lithophane-cylinder',role:'cylinder',printKind:'cylinder',mesh,bounds,printSize:[90,90,p.height],assembly:[0,0,model.seatZ],rotation:[0,0,0],x:45,y:45,colour:'#fff4dd'});
+ model.parts.unshift({name:'lithophane-cylinder',role:'cylinder',printKind:'cylinder',mesh,bounds,printSize:[90,90,p.height],assembly:[0,0,p.lid?model.seatZ+p.height:model.seatZ],rotation:p.lid?[Math.PI,0,0]:[0,0,0],x:45,y:45,colour:'#fff4dd'});
  model.height=model.seatZ+p.height;return model;
 }

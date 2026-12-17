@@ -2,6 +2,10 @@
 
 Notable changes and detailed feature history for Design Studio. Current setup and verification live in [README.md](README.md).
 
+## 2026-12-17
+
+- Added an optional built-in solid top lid for lithophane cylinders. The lidded variant exports lid-down for printing, then flips over so the open end seats on the stand; the open cylinder remains the default.
+
 ## 2026-12-15
 
 - Added photo cylinders: one to four local photos around a cylinder, with panorama-crop and mirror-tile wrap modes, using the existing seam, tone and download pipeline.
