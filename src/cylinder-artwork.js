@@ -9,11 +9,11 @@ const assets=import.meta.glob('./assets/cylinders/*.webp',{eager:true,query:'?ur
 export {cylinderCollections};
 export const cylinderDesigns=cylinderCatalogue.map(design=>({...design,url:assets[`./assets/cylinders/${design.asset}`]}));
 const cache=new Map();
-export async function cylinderArtwork(design,width=1024,height=341,brightness=0,invert=false,gamma=0,photos=null,wrap='crop'){
+export async function cylinderArtwork(design,width=1024,height=341,brightness=0,invert=false,gamma=0,photos=null,wrap='crop',adjustments=null){
  if(typeof design==='string')design=cylinderDesigns.find(d=>d.id===design);
  let canvas;
  if(photos?.length){
-  canvas=photoPanoramaCanvas(photos,width,height,wrap);
+  canvas=photoPanoramaCanvas(photos,width,height,wrap,adjustments);
  }else{
   if(!design?.url)throw Error('Could not find this cylinder panorama.');
   let promise=cache.get(design.url);

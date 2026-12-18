@@ -7,6 +7,7 @@ import {filamentParts,gramsText} from './filament.js';
 import {profileSummary} from './print-profile.js';
 import {cylinderOnly} from './cylinder-export.js';
 import {addedDateText} from './cylinder-date.js';
+import {photoSegmentAspect} from './photo-panorama.js';
 
 const $=id=>document.getElementById(id),thumbs=import.meta.glob('./assets/cylinder-stands/*.webp',{eager:true,query:'?url',import:'default'});
 let state={...cylinderDefaults},design=cylinderDesigns[0],model=null,worker=null,timer,revision=0,busy=false,art=null;
@@ -14,7 +15,32 @@ let photoMode=false,photoWrap='crop',photoEpoch=0;
 const photoSlots=[null,null,null,null],photoNames=['','','',''],photoLoadRevisions=[0,0,0,0];
 const activePhotos=()=>photoSlots.filter(slot=>slot&&slot.width>0&&slot.height>0);
 const photoDesign=()=>({id:'photo',collection:'photo',season:'My photo',name:photoNames.filter(Boolean).join(' + ')||'My photo',row:0,rows:1,orientation:'landscape'});
-function syncPhotoControls(){for(let i=1;i<=4;i++){$('photo-name-'+i).textContent=photoNames[i-1];$('photo-remove-'+i).hidden=!photoSlots[i-1];}}
+function syncPhotoControls(){for(let i=1;i<=4;i++){$('photo-name-'+i).textContent=photoNames[i-1];$('photo-remove-'+i).hidden=!photoSlots[i-1];}syncPhotoAdjustments();}
+const photoAdjustments=Array.from({length:4},()=>({mode:'fill',scale:100,panx:50,pany:50}));
+function fitPercent(i){const slot=photoSlots[i-1];if(!slot)return 100;const ratio=photoSegmentAspect(Math.max(1,activePhotos().length),photoWrap),ir=slot.width/slot.height;return Math.round(100/Math.max(Math.max(1,ir/ratio),Math.max(1,ratio/ir)));}
+function syncPhotoAdjustments(){
+ for(let i=1;i<=4;i++){
+  const adj=photoAdjustments[i-1],has=!!photoSlots[i-1];
+  $('photo-adjust-'+i).hidden=!has;
+  $('photo-mode-'+i).value=adj.mode;
+  const shown=adj.mode==='fit'?fitPercent(i):adj.scale;
+  $('photo-size-'+i).value=shown;$('photo-size-value-'+i).textContent=shown+'%';
+  $('photo-panx-'+i).value=adj.panx;$('photo-panx-value-'+i).textContent=adj.panx+'%';
+  $('photo-pany-'+i).value=adj.pany;$('photo-pany-value-'+i).textContent=adj.pany+'%';
+  $('photo-size-'+i).disabled=!has||adj.mode==='stretch'||adj.mode==='fit';
+  $('photo-panx-'+i).disabled=$('photo-pany-'+i).disabled=!has||adj.mode==='stretch';
+ }
+}
+for(let i=1;i<=4;i++){
+ const box=document.createElement('div');box.className='photo-adjust';box.id='photo-adjust-'+i;box.hidden=true;
+ box.innerHTML=`<label>Image fit<select id="photo-mode-${i}"><option value="fill">Fill segment (crop)</option><option value="fit">Fit whole photo</option><option value="stretch">Stretch to segment</option><option value="custom">Custom size</option></select></label><label>Image size <output id="photo-size-value-${i}"></output><input id="photo-size-${i}" type="range" min="20" max="400" step="5"></label><label>Horizontal position <output id="photo-panx-value-${i}"></output><input id="photo-panx-${i}" type="range" min="0" max="100"></label><label>Vertical position <output id="photo-pany-value-${i}"></output><input id="photo-pany-${i}" type="range" min="0" max="100"></label>`;
+ $('photo-remove-'+i).parentElement.append(box);
+ $('photo-mode-'+i).onchange=()=>{const adj=photoAdjustments[i-1],prev=adj.mode;adj.mode=$('photo-mode-'+i).value;if(adj.mode==='fill'&&adj.scale<100)adj.scale=100;if(adj.mode==='custom'&&prev==='fit')adj.scale=fitPercent(i);syncPhotoAdjustments();generate();};
+ for(const key of ['size','panx','pany']){
+  const el=$('photo-'+key+'-'+i);
+  el.oninput=()=>{const adj=photoAdjustments[i-1];if(key==='size'){adj.scale=Number(el.value);if(adj.mode==='fill'&&adj.scale<100)adj.mode='custom';}else adj[key]=Number(el.value);syncPhotoAdjustments();generate();};
+ }
+}
 function setSourceMode(mode){photoMode=mode==='photo';$('source-mode').value=mode;$('catalogue-controls').hidden=photoMode;$('photo-controls').hidden=!photoMode;$('photo-wrap').value=photoWrap;}
 let preview=null;try{preview=cylinderPreview($('model-canvas'));}catch{$('model-preview').textContent='3D preview needs WebGL. You can still generate and download your design.';}
 const picker=mountPrinterPicker(printer=>{state.printer=printer;generate();});
@@ -42,13 +68,13 @@ function generate(){
  const token=++revision;stop();model=null;art=null;controls();preview?.setModel(null);$('dimensions').textContent='';$('filament-estimate').textContent='';$('export-status').textContent='';$('rotation-value').textContent=state.rotation+'°';$('gamma-value').textContent=state.gamma;
  for(const b of $('stand-gallery').children)b.setAttribute('aria-pressed',String(b.dataset.stand===state.stand));
  for(const b of document.querySelectorAll('[data-design]'))b.setAttribute('aria-pressed',String(b.dataset.design===design.id));
- let settings;const activeDesign=photoMode?photoDesign():design,photos=activePhotos();
- try{settings={...cylinderSettings(state),designId:activeDesign.id,designName:activeDesign.name,photoWrap,photoCount:photos.length};}catch(e){$('feedback').textContent=e.message;return;}
+ let settings;const activeDesign=photoMode?photoDesign():design,photos=activePhotos(),photoAdjustmentsForSlots=photoSlots.map((slot,idx)=>slot?photoAdjustments[idx]:null).filter(Boolean);
+ try{settings={...cylinderSettings(state),designId:activeDesign.id,designName:activeDesign.name,photoWrap,photoCount:photos.length,photoAdjustments:photoAdjustmentsForSlots.map(adj=>({...adj}))};}catch(e){$('feedback').textContent=e.message;return;}
  if(photoMode&&!photos.length){$('feedback').textContent='Add at least one photo to build your cylinder.';$('photo-status').textContent='Add at least one photo above.';return;}
  $('feedback').textContent='Preparing your panorama and print parts…';busy=true;controls();
  timer=setTimeout(async()=>{try{
   const {cols,rows}=cylinderImageGrid(settings);
-  const [full,grid]=await Promise.all([cylinderArtwork(activeDesign,1536,512,settings.brightness,settings.invert,settings.gamma,photoMode?photos:null,photoWrap),cylinderArtwork(activeDesign,cols,rows,settings.brightness,settings.invert,settings.gamma,photoMode?photos:null,photoWrap)]);
+  const [full,grid]=await Promise.all([cylinderArtwork(activeDesign,1536,512,settings.brightness,settings.invert,settings.gamma,photoMode?photos:null,photoWrap,photoAdjustmentsForSlots),cylinderArtwork(activeDesign,cols,rows,settings.brightness,settings.invert,settings.gamma,photoMode?photos:null,photoWrap,photoAdjustmentsForSlots)]);
   if(token!==revision)return;art=full;drawArt(full,activeDesign.name);
   const w=workerFor(token);w.onmessage=({data})=>{if(token!==revision)return;if(data.error){stop();$('feedback').textContent=data.error;return;}model=data.model;model.previewAzimuth=activeDesign.previewAzimuth;stop();preview?.setModel(model);
    $('dimensions').textContent=`Cylinder: 90 mm diameter × ${settings.height} mm${settings.lid?' · solid top lid':''} · ${cylinderStands.find(s=>s.id===settings.stand).name} · ${model.seatZ} mm elevation`;
@@ -107,14 +133,14 @@ for(let i=1;i<=4;i++){
    }
    return;
   }
-  photoSlots[slot]?.close();photoSlots[slot]=bitmap;photoNames[slot]=file.name;syncPhotoControls();$('photo-status').textContent='';generate();
+  photoSlots[slot]?.close();photoSlots[slot]=bitmap;photoNames[slot]=file.name;Object.assign(photoAdjustments[slot],{mode:'fill',scale:100,panx:50,pany:50});syncPhotoControls();$('photo-status').textContent='';generate();
  };
- $('photo-remove-'+i).onclick=()=>{photoLoadRevisions[i-1]++;photoSlots[i-1]?.close();photoSlots[i-1]=null;photoNames[i-1]='';syncPhotoControls();generate();};
+ $('photo-remove-'+i).onclick=()=>{photoLoadRevisions[i-1]++;photoSlots[i-1]?.close();photoSlots[i-1]=null;photoNames[i-1]='';Object.assign(photoAdjustments[i-1],{mode:'fill',scale:100,panx:50,pany:50});syncPhotoControls();generate();};
 }
 $('stand-only').onchange=()=>{$('lit').disabled=$('stand-only').checked;preview?.setStandOnly($('stand-only').checked);};
 $('lit').onchange=()=>preview?.setLit($('lit').checked);$('parts-view').onchange=()=>preview?.setParts($('parts-view').checked);$('reset-view').onclick=()=>preview?.reset();
 $('cancel').onclick=()=>{photoEpoch++;++revision;stop();model=null;art=null;controls();$('feedback').textContent='Cancelled. Change a setting to rebuild.';};
-$('reset').onclick=()=>{photoEpoch++;for(let i=0;i<4;i++){photoLoadRevisions[i]++;photoSlots[i]?.close();photoSlots[i]=null;photoNames[i]='';}photoWrap='crop';setSourceMode('catalogue');syncPhotoControls();state={...cylinderDefaults};picker.reset();for(const id of ['height','min','max','fitDiameter','tripodPegWidth','brightness','gamma','rotation','stand','lightSource','detail'])$(id).value=state[id];showLightFit();$('invert').checked=state.invert;$('lid').checked=state.lid;$('parts-view').checked=false;$('lit').checked=true;preview?.setParts(false);preview?.setLit(true);selectCollection('christmas');};
+$('reset').onclick=()=>{photoEpoch++;for(let i=0;i<4;i++){photoLoadRevisions[i]++;photoSlots[i]?.close();photoSlots[i]=null;photoNames[i]='';}photoWrap='crop';setSourceMode('catalogue');for(const adj of photoAdjustments)Object.assign(adj,{mode:'fill',scale:100,panx:50,pany:50});syncPhotoControls();state={...cylinderDefaults};picker.reset();for(const id of ['height','min','max','fitDiameter','tripodPegWidth','brightness','gamma','rotation','stand','lightSource','detail'])$(id).value=state[id];showLightFit();$('invert').checked=state.invert;$('lid').checked=state.lid;$('parts-view').checked=false;$('lit').checked=true;preview?.setParts(false);preview?.setLit(true);selectCollection('christmas');};
 function exportFile(format,{standOnly=false,cylinderOnly:onlyCylinder=false,test=false,tripodTest=false,legsOnly=false}={}){
  if(!model||busy)return;const token=revision,original=model;stop();busy=true;controls();$('export-status').textContent='Preparing your download…';
  const w=workerFor(token);const send=m=>w.postMessage({action:'export',format,model:m});

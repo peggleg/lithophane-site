@@ -13,6 +13,40 @@ test('fill mode cannot expose blank edges, even with an old zoom-out value',()=>
  }
 });
 
+test('image fit modes resize freely while legacy cover stays the fill default',()=>{
+ assert.deepEqual(photoLayout(1200,1000,1.2,{mode:'fill',scale:100,panx:25,pany:75}),photoLayout(1200,1000,1.2,{zoom:100,panx:25,pany:75}));
+ const small=photoLayout(1200,1000,1.2,{mode:'custom',scale:50,panx:0,pany:100});
+ assert.deepEqual([small.sx,small.sy,small.sw,small.sh],[0,0,1200,1000]);
+ assert.deepEqual([small.dw,small.dh,small.dx,small.dy],[.5,.5,0,.5]);
+ const fit=photoLayout(2000,1000,1,{mode:'fit',scale:400,panx:0,pany:100});
+ assert.deepEqual([fit.dw,fit.dh,fit.dx,fit.dy],[1,.5,0,.5]);
+ assert.deepEqual([fit.sx,fit.sy,fit.sw,fit.sh],[0,0,2000,1000]);
+ const mixed=photoLayout(2000,1000,1,{mode:'custom',scale:75,panx:50,pany:50});
+ assert.deepEqual([mixed.dw,mixed.dh,mixed.dx,mixed.dy],[1.5,.75,-.25,.125]);
+ assert.deepEqual(photoLayout(2000,1000,1,{mode:'stretch',scale:20,panx:0,pany:100}),{sx:0,sy:0,sw:2000,sh:1000,dx:0,dy:0,dw:1,dh:1});
+ assert.throws(()=>photoLayout(100,100,1,{mode:'bogus'}));
+});
+
+test('dragging follows a shrunken photo in custom mode',()=>{
+ const start={panx:50,pany:50,width:600,height:500,dw:.5,dh:.5};
+ assert.deepEqual(dragCrop(start,150,-125),{panx:100,pany:0});
+ assert.deepEqual(dragCrop(start,-10000,10000),{panx:0,pany:100});
+});
+
+test('custom resize draws the whole photo into its shrunken dest rect',()=>{
+ const ctx=recorder();
+ drawPhoto(ctx,{width:1200,height:1000},600,500,1.2,{mode:'custom',scale:50,panx:0,pany:100});
+ assert.deepEqual(ctx.calls[0].slice(0,4),[0,0,1200,1000]);
+ assert.deepEqual(ctx.calls[0].slice(4),[0,250,300,250]);
+});
+
+test('rotated custom resize keeps its offset',()=>{
+ const ctx=recorder();
+ drawPhoto(ctx,{width:1200,height:1000},600,500,1.2,{rotation:90,mode:'custom',scale:50,panx:100,pany:0});
+ assert.deepEqual(ctx.calls[0].slice(0,4),[0,0,1200,1000]);
+ assert.deepEqual(ctx.calls[0].slice(4),[-250,-300,360,300]);
+});
+
 test('drag follows the photo and clamps at each edge',()=>{
  const start={panx:50,pany:50,width:600,height:500,imageWidth:1200,imageHeight:1000,sw:600,sh:500};
  assert.deepEqual(dragCrop(start,150,-125),{panx:25,pany:75});
