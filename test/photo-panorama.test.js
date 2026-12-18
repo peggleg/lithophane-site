@@ -26,6 +26,36 @@ test('photo cover crop rejects invalid dimensions', () => {
   assert.throws(() => coverRect(100, NaN, 100, 100));
 });
 
+test('photo adjustments resize, stretch and zoom each segment without changing defaults', () => {
+  const originalDocument = globalThis.document;
+  const render = (images, wrap, adjustments) => {
+    const calls = [], transforms = [];
+    globalThis.document = {createElement: () => recordingCanvas(calls, transforms)};
+    photoPanoramaCanvas(images, 900, 300, wrap, adjustments);
+    return {calls, transforms};
+  };
+  try {
+    const image = [{width: 1200, height: 800}];
+    const stretched = render(image, 'crop', [{mode: 'stretch'}]);
+    assert.deepEqual(stretched.calls[0].slice(1, 5), [0, 0, 1200, 800]);
+    assert.deepEqual(stretched.calls[0].slice(5), [0, 0, 900, 300]);
+    const zoomed = render(image, 'crop', [{mode: 'fill', scale: 200, panx: 0, pany: 0}]);
+    assert.deepEqual(zoomed.calls[0].slice(1, 5), [0, 0, 600, 200]);
+    assert.deepEqual(zoomed.calls[0].slice(5), [0, 0, 900, 300]);
+    const shrunk = render(image, 'crop', [{mode: 'custom', scale: 25, panx: 50, pany: 50}]);
+    assert.ok(shrunk.calls.some(args => {
+      const [, , sw, sh, dx, dy, dw, dh] = args.slice(1);
+      return sw === 1 && sh === 1 && dx === 0 && dy === 0 && dw === 337.5 && dh === 75;
+    }), 'shrunken segment edge-fills its corners instead of leaving blanks');
+    const mirrored = render(image, 'mirror', [{mode: 'custom', scale: 50}]);
+    assert.ok(mirrored.transforms.some(([name, x]) => name === 'scale' && x === -1), 'mirror resize stays symmetric');
+    assert.throws(() => render(image, 'crop', [{mode: 'bogus'}]));
+  } finally {
+    if (originalDocument === undefined) delete globalThis.document;
+    else globalThis.document = originalDocument;
+  }
+});
+
 function recordingCanvas(calls, transforms) {
   const ctx = {
     drawImage(...args) { calls.push(args); },

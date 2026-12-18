@@ -62,6 +62,28 @@ try {
   const stlMirror = await downloadStl();
   assert.ok(!stlMirror.equals(stlCrop));
 
+  assert.equal(await page.locator('#photo-adjust-1').isVisible(), true);
+  await page.selectOption('#photo-mode-1', 'stretch');
+  await ready();
+  assert.equal(await page.locator('#photo-size-1').isDisabled(), true);
+  const stretched = await page.locator('#panorama').evaluate(c => c.toDataURL());
+  assert.notEqual(stretched, mirror);
+  await page.selectOption('#photo-mode-1', 'custom');
+  await page.evaluate(() => { const s = document.querySelector('#photo-size-1'); s.value = '40'; s.dispatchEvent(new Event('input', {bubbles: true})); });
+  await ready();
+  assert.equal(await page.locator('#photo-mode-1').inputValue(), 'custom');
+  assert.equal(await page.locator('#photo-size-value-1').textContent(), '40%');
+  const corner = await page.evaluate(() => { const c = document.querySelector('#panorama'), x = c.getContext('2d').getImageData(1, 1, 1, 1).data; return [x[0], x[1], x[2]]; });
+  assert.ok(corner[0] < 200, `shrunken segment edge-fills instead of leaving a white band (got ${corner[0]})`);
+  const shrunk = await page.locator('#panorama').evaluate(c => c.toDataURL());
+  assert.notEqual(shrunk, stretched);
+  const stlShrunk = await downloadStl();
+  assert.ok(!stlShrunk.equals(stlMirror));
+  const guidePending = page.waitForEvent('download');
+  await page.click('#print-guide');
+  const guideText = await fs.readFile(await (await guidePending).path(), 'utf8');
+  assert.match(guideText, /photo 1 custom 40% \(pan 50%\/50%\)/);
+
   const pendingDownload = page.waitForEvent('download');
   await page.click('#panorama-download');
   const panoramaDownload = await pendingDownload;

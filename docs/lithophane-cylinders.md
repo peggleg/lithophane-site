@@ -30,6 +30,8 @@ Digital fit and toolpaths do not establish physical fit or light quality. Print 
 
 Stand-only and fit-cup Bambu projects use the shared lightweight 3/3 skin profile as the project default, retain the selected printer and contain only the requested parts. Full kits keep the cylinder 4/4 profile and stand object overrides.
 
+Uploaded photos carry per-photo fit settings — Fill segment, Fit whole photo, Stretch to segment, or Custom size (20–400% of fill) with horizontal/vertical position — applied inside each panorama segment (`photo-panorama.js`). Shrunken photos edge-extend their edge pixels instead of leaving blank bands, mirror wrap stays symmetric, and the defaults reproduce the previous centre crop. The flat lithophane studio shares the same fit model: its size slider now runs 20–400% with Fill/Fit/Stretch/Custom modes and drag positioning in every regime.
+
 ## Additive cylinder artwork
 
 Discover collections and entries in `src/cylinder-catalogue.js`, with dated additions appended to `src/cylinder-additions.json`. `src/cylinder-artwork.js` resolves assets and reconciles the wrap boundary. Each entry supplies its own asset, row and row count (1 for an individual panorama, 2 for the original two-row atlases). Never append extra names to an existing atlas or change its row count/crops. Use a new asset and entry instead. Preservation fixtures protect every original ID, image byte and the existing periodic texture implementation. The browser test derives its expected IDs from the catalogue and saves full panoramas, wrapped views and join close-ups for inspection.

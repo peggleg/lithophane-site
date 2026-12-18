@@ -2,6 +2,10 @@
 
 Notable changes and detailed feature history for Design Studio. Current setup and verification live in [README.md](README.md).
 
+## 2026-12-18
+
+- Added true image resizing to the flat lithophane and cylinder photo studios: Fill, Fit whole photo, Stretch and Custom size (20–400%) modes with position controls, replacing the enlarge-only zoom. Defaults reproduce the previous cover behaviour and old recipes still load.
+
 ## 2026-12-17
 
 - Added an optional built-in solid top lid for lithophane cylinders. The lidded variant exports lid-down for printing, then flips over so the open end seats on the stand; the open cylinder remains the default.
