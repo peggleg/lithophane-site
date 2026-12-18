@@ -229,6 +229,31 @@ try {
     assert.match(await page.locator('#feedback').textContent(), /The photo is cropped/);
   });
 
+  await check('custom size shrinks below fill and stretch/fit modes lock the size slider', async () => {
+    await uploadPhoto();
+    await page.fill('#width', '60');
+    await page.fill('#height', '40');
+    const filled = await page.evaluate(() => document.querySelector('#preview').toDataURL());
+    await page.selectOption('#crop', 'custom');
+    await page.evaluate(() => { const z = document.querySelector('#zoom'); z.value = '50'; z.dispatchEvent(new Event('input', {bubbles: true})); });
+    await page.waitForFunction(() => document.querySelector('#zoom-value').textContent === '50%');
+    assert.equal(await page.inputValue('#crop'), 'custom');
+    assert.equal(await page.locator('#zoom-out').isDisabled(), false);
+    const corner = await page.evaluate(() => { const c = document.querySelector('#preview'), x = c.getContext('2d').getImageData(2, 2, 1, 1).data; return [x[0], x[1], x[2]]; });
+    assert.deepEqual(corner, [255, 225, 174], 'shrunken photo leaves a white margin');
+    const shrunk = await page.evaluate(() => document.querySelector('#preview').toDataURL());
+    assert.notEqual(shrunk, filled);
+    await page.selectOption('#crop', 'stretch');
+    assert.equal(await page.locator('#zoom').isDisabled(), true);
+    assert.equal(await page.locator('#panx').isDisabled(), true);
+    assert.notEqual(await page.evaluate(() => document.querySelector('#preview').toDataURL()), shrunk);
+    await page.selectOption('#crop', 'contain');
+    assert.equal(await page.locator('#zoom').isDisabled(), true);
+    await page.click('#reset-crop');
+    assert.equal(await page.inputValue('#crop'), 'cover');
+    assert.equal(await page.inputValue('#zoom'), '100');
+  });
+
   if (failures.length) throw new AggregateError(failures, 'Crop controls regressions');
   await uploadPhoto();
   await page.setViewportSize({width: 390, height: 850});

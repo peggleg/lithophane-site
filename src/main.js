@@ -41,23 +41,26 @@ const n=id=>Number($(id).value);
 let lanternUI=null,lanternMount=null,lanternReset=0;
 function layoutMode(){const on=$('frame').value==='lantern';for(const id of ['upload-label','single-panel-controls','single-photo-controls','single-workspace'])$(id).hidden=on;$('lantern-studio').hidden=!on;$('studio').classList.toggle('lantern-mode',on);if(on&&!lanternMount){const resetAtStart=lanternReset;lanternMount=import('./lantern-studio.js').then(m=>m.mountLantern($('lantern-studio'),{printer:()=>printerPicker.get(),currentPhoto:async()=>{const current=image,name=source.name,config={...adjustments()};delete config.rotation;delete config.mirrorX;delete config.mirrorY;delete config.gamma;return current&&!loading?{image:await createImageBitmap(current),name,adjustments:config}:null;}})).then(ui=>{lanternUI=ui;if(resetAtStart!==lanternReset)ui.reset();if($('frame').value!=='lantern')ui.pause();return ui;}).catch(e=>{$('lantern-studio').textContent='Could not open the lantern studio: '+e.message;lanternMount=null;});}if(!on)lanternUI?.pause();}
 
-const adjustments=()=>({crop:$('crop').value,zoom:n('zoom'),panx:n('panx'),pany:n('pany'),brightness:n('brightness'),contrast:n('contrast'),gamma:n('gamma'),invert:$('invert').checked,rotation:n('rotation'),mirrorX:$('mirror-x').checked,mirrorY:$('mirror-y').checked});
+const fitMode=()=>{const value=$('crop').value;return value==='cover'?'fill':value==='contain'?'fit':value;};
+const adjustments=()=>{const mode=fitMode();return {crop:mode==='fit'?'contain':'cover',mode,scale:n('zoom'),zoom:n('zoom'),panx:n('panx'),pany:n('pany'),brightness:n('brightness'),contrast:n('contrast'),gamma:n('gamma'),invert:$('invert').checked,rotation:n('rotation'),mirrorX:$('mirror-x').checked,mirrorY:$('mirror-y').checked}};
 function cropControls(p){
- const ready=!!image&&!loading,cover=$('crop').value==='cover';
+ const ready=!!image&&!loading,mode=fitMode(),stretch=mode==='stretch',fit=mode==='fit';
  const layoutAt=position=>ready&&p?photoLayout(image.width,image.height,p.width/p.height,{...adjustments(),panx:position,pany:position}):null;
  const first=layoutAt(0),last=layoutAt(100);
  const horizontal=!!first&&(Math.abs(first.sx-last.sx)>1e-8||Math.abs(first.dx-last.dx)>1e-8);
  const vertical=!!first&&(Math.abs(first.sy-last.sy)>1e-8||Math.abs(first.dy-last.dy)>1e-8);
- $('zoom').disabled=!ready||!cover;$('panx').disabled=!ready||!cover||!horizontal;$('pany').disabled=!ready||!cover||!vertical;
- $('zoom-out').disabled=!ready||!cover||n('zoom')<=100;$('zoom-in').disabled=!ready||!cover||n('zoom')>=400;
+ let shownSize=n('zoom');
+ if(ready&&p&&fit){const oriented=orientedSize(image.width,image.height,n('rotation')),ir=oriented.width/oriented.height,ratio=p.width/p.height;shownSize=Math.round(100/Math.max(Math.max(1,ir/ratio),Math.max(1,ratio/ir)));$('zoom').value=shownSize;}
+ $('zoom').disabled=!ready||stretch||fit;$('panx').disabled=!ready||!horizontal;$('pany').disabled=!ready||!vertical;
+ $('zoom-out').disabled=!ready||stretch||fit||n('zoom')<=(mode==='fill'?100:20);$('zoom-in').disabled=!ready||stretch||fit||n('zoom')>=400;
  $('rotate-left').disabled=$('rotate-right').disabled=!ready;
  $('mirror-x').disabled=$('mirror-y').disabled=!ready;
  $('reset-crop').disabled=!ready;
  $('rotation-value').textContent=`${n('rotation')}°`;
- $('zoom-value').value=`${n('zoom')}%`;
+ $('zoom-value').value=`${shownSize}%`;
  $('panx-value').value=`${n('panx')}%`;$('pany-value').value=`${n('pany')}%`;
- canvas.dataset.draggable=ready&&cover&&(horizontal||vertical)?'true':'false';
- $('crop-help').textContent=!ready?'Choose a photo to adjust its crop.':!cover?'The whole photo is shown. Choose Fill panel (crop) to drag and reposition.':horizontal||vertical?'Drag the photo in the preview to reposition it. Movement stops at its edges, keeping the panel filled.':'The photo fits the panel exactly. Enlarge it slightly to create room to drag, or change the panel proportions.';
+ canvas.dataset.draggable=ready&&(horizontal||vertical)?'true':'false';
+ $('crop-help').textContent=!ready?'Choose a photo to adjust its crop.':stretch?'The photo is stretched to fill the panel. Choose Fill panel or Custom size to reposition it.':fit?(horizontal||vertical)?'The whole photo is shown. Drag to move it within the margins.':'The whole photo fits the panel exactly.':horizontal||vertical?'Drag the photo in the preview to reposition it.':'The photo fits the panel exactly. Enlarge or shrink it slightly to create room to drag, or change the panel proportions.';
 
 }
 let drag=null;
@@ -68,7 +71,7 @@ function endDrag(){
 canvas.addEventListener('pointerdown',event=>{
  if(event.button!==0||canvas.dataset.draggable!=='true'||!grid)return;
  const r=canvas.getBoundingClientRect(),layout=photoLayout(image.width,image.height,grid.width/grid.height,adjustments()),oriented=orientedSize(image.width,image.height,n('rotation'));
- drag={id:event.pointerId,x:event.clientX,y:event.clientY,panx:n('panx'),pany:n('pany'),sw:layout.sw,sh:layout.sh,imageWidth:oriented.width,imageHeight:oriented.height,width:r.width,height:r.height};
+ drag={id:event.pointerId,x:event.clientX,y:event.clientY,panx:n('panx'),pany:n('pany'),sw:layout.sw,sh:layout.sh,dw:layout.dw,dh:layout.dh,imageWidth:oriented.width,imageHeight:oriented.height,width:r.width,height:r.height};
  canvas.setPointerCapture(event.pointerId);canvas.classList.add('dragging');canvas.focus({preventScroll:true});event.preventDefault();cancelExport(false);
 });
 canvas.addEventListener('pointermove',event=>{
@@ -96,6 +99,7 @@ function settings(){
 function validateRecipe(settings){
  if(settings.rotation!==undefined&&!['0','90','180','270'].includes(settings.rotation))throw Error('The rotation setting must be 0°, 90°, 180° or 270°.');
  if(settings.gamma!==undefined&&(Number(settings.gamma)<-100||Number(settings.gamma)>100))throw Error('The midtone setting must be between -100 and 100.');
+ if(settings.zoom!==undefined&&(Number(settings.zoom)<20||Number(settings.zoom)>400))throw Error('The image size setting must be between 20% and 400%.');
  const candidate={...collectRecipe(),...settings};
  checkPanel({printer:candidate['printer-size'],width:Number(candidate.width),height:Number(candidate.height),min:Number(candidate.min),max:Number(candidate.max)},Number(candidate.overlap));
 }
@@ -161,7 +165,7 @@ function deriveAspect(id){
  const rounded=Math.round(other*10)/10;
  if(Number.isFinite(rounded))$(id==='width'?'height':'width').value=rounded;
 }
-for(const id of fields)$(id).addEventListener('input',()=>{endDrag();cancelExport(false);if(['width','height','max'].includes(id))$('frame').value='custom';if(id==='lock-aspect')syncAspectLock();if(id==='width'||id==='height')deriveAspect(id);render();});
+for(const id of fields)$(id).addEventListener('input',()=>{endDrag();cancelExport(false);if(['width','height','max'].includes(id))$('frame').value='custom';if(id==='lock-aspect')syncAspectLock();if(id==='width'||id==='height')deriveAspect(id);if(id==='zoom'&&$('crop').value==='cover'&&n('zoom')<100)$('crop').value='custom';if(id==='crop'&&$('crop').value==='cover'&&n('zoom')<100)$('zoom').value=100;render();});
 function applyPostcard(orientation){clearAspectLock();for(const [key,value]of Object.entries(postcardSize(orientation)))$(key).value=value;$('frame').value='postcard';layoutMode();}
 for(const button of document.querySelectorAll('[data-orientation]'))button.onclick=()=>{endDrag();cancelExport(false);applyPostcard(button.dataset.orientation);resetCrop();render();};
 function changeFrame(){
@@ -172,7 +176,7 @@ function changeFrame(){
 }
 $('frame').onchange=changeFrame;
  for(const [id,change]of [['zoom-out',-5],['zoom-in',5]])$(id).onclick=()=>{
-  $('zoom').value=Math.max(100,Math.min(400,n('zoom')+change));cancelExport(false);render();
+  $('zoom').value=Math.max($('crop').value==='cover'?100:20,Math.min(400,n('zoom')+change));if($('crop').value==='cover'&&n('zoom')<100)$('crop').value='custom';cancelExport(false);render();
  };
 function rotateBy(delta){$('rotation').value=(n('rotation')+delta+360)%360;cancelExport(false);render();}
 $('rotate-left').onclick=()=>rotateBy(-90);
@@ -272,10 +276,10 @@ async function startExport(format,test=false){
 }
 $('stl').onclick=()=>startExport('stl');$('three-mf').onclick=()=>startExport('3mf');$('test-fit').onclick=()=>startExport('stl',true);$('print-pack').onclick=()=>startExport('pack');$('calibration').onclick=startCalibration;$('cancel').onclick=()=>cancelExport();
 function resetTransform(){$('rotation').value=0;$('mirror-x').checked=false;$('mirror-y').checked=false;}
-function resetCrop(){ $('zoom').value=100;$('panx').value=50;$('pany').value=50;resetTransform();clearAspectLock(); }
+function resetCrop(){ $('crop').value='cover';$('zoom').value=100;$('panx').value=50;$('pany').value=50;resetTransform();clearAspectLock(); }
 $('reset-crop').onclick=()=>{cancelExport(false);resetCrop();render();};
 function printSummary(p){
- return `LITHOPHANE — PRINT SUMMARY\n\n${printerSizeText(p)}\nPanel: ${p.width} × ${p.height} mm\nThickness: ${p.min}–${p.max} mm\nMesh: ${$('mesh-summary').textContent}\nMaterial estimate: ${$('material-estimate').textContent}\n${filamentAssumptions}\nCorner fit test: ${panelGrams(20,20,p.max).toFixed(1)} g PLA at the default settings.\n${$('fit-summary').textContent}\n\nPhoto adjustments: ${$('crop').value}, zoom ${n('zoom')}%, crop position ${n('panx')}% / ${n('pany')}%, rotation ${n('rotation')}°, mirror ${$('mirror-x').checked&&$('mirror-y').checked?'both':$('mirror-x').checked?'horizontal':$('mirror-y').checked?'vertical':'none'}, brightness ${n('brightness')}, contrast ${n('contrast')}, midtones ${n('gamma')}, invert ${$('invert').checked}\n\nSTARTING PRINT SETTINGS\nWhite PLA; 0.12–0.16 mm layers; 8% gyroid sparse infill; 2 wall loops; 4 top and bottom layers; vertical orientation with a brim. Slice at 100% scale in millimetres. Mesh spacing is independent of nozzle width and layer height. Inspect toolpaths; use the slicer for time and filament estimates. Thin photo areas may be filled by the shells. Gyroid can affect backlit image quality; test transmission and the corner fit before printing the panel.\n\nLIGHTING\nLED tealights only, no flame. Postcard frame for Bambu LED kit: 105 × 148 × 3 mm, portrait or landscape; cable exit in base. 0.2 mm is mechanical fit allowance, not thermal clearance. Ventilate, avoid pinched wires, follow manufacturer guidance and test temperatures.\n\nPostcard frame and licence: ${FRAME_URL}\nPhotos and models were generated locally and were not uploaded or stored by this app.\n`;
+ return `LITHOPHANE — PRINT SUMMARY\n\n${printerSizeText(p)}\nPanel: ${p.width} × ${p.height} mm\nThickness: ${p.min}–${p.max} mm\nMesh: ${$('mesh-summary').textContent}\nMaterial estimate: ${$('material-estimate').textContent}\n${filamentAssumptions}\nCorner fit test: ${panelGrams(20,20,p.max).toFixed(1)} g PLA at the default settings.\n${$('fit-summary').textContent}\n\nPhoto adjustments: ${$('crop').value} fit, image size ${n('zoom')}%, position ${n('panx')}% / ${n('pany')}%, rotation ${n('rotation')}°, mirror ${$('mirror-x').checked&&$('mirror-y').checked?'both':$('mirror-x').checked?'horizontal':$('mirror-y').checked?'vertical':'none'}, brightness ${n('brightness')}, contrast ${n('contrast')}, midtones ${n('gamma')}, invert ${$('invert').checked}\n\nSTARTING PRINT SETTINGS\nWhite PLA; 0.12–0.16 mm layers; 8% gyroid sparse infill; 2 wall loops; 4 top and bottom layers; vertical orientation with a brim. Slice at 100% scale in millimetres. Mesh spacing is independent of nozzle width and layer height. Inspect toolpaths; use the slicer for time and filament estimates. Thin photo areas may be filled by the shells. Gyroid can affect backlit image quality; test transmission and the corner fit before printing the panel.\n\nLIGHTING\nLED tealights only, no flame. Postcard frame for Bambu LED kit: 105 × 148 × 3 mm, portrait or landscape; cable exit in base. 0.2 mm is mechanical fit allowance, not thermal clearance. Ventilate, avoid pinched wires, follow manufacturer guidance and test temperatures.\n\nPostcard frame and licence: ${FRAME_URL}\nPhotos and models were generated locally and were not uploaded or stored by this app.\n`;
 }
 $('summary').onclick=()=>{if(!grid)return;download(printSummary(grid),exportFilename(`${source.name.replace(/\.(jpe?g|png|webp)$/i,'')}-print-summary`,grid,'txt'),'text/plain');};
 $('reset').onclick=()=>{pendingCrop=false;printerPicker.reset();$('width').max=$('height').max=170;lanternUI?.setPrinter('a1-mini');
