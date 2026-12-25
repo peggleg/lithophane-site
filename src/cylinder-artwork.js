@@ -1,6 +1,6 @@
 import {gammaCylinderTones,invertCylinderTones,cylinderClipFractions} from './cylinder-tone-adjustment.js';
 import {dividerTones} from './cylinder-divider-texture.js';
-import {balancedPeriodicTones,periodicTones,seamMetrics} from './cylinder-texture.js';
+import {balancedPeriodicTones,periodicTones,seamMetrics,seamMotifTones} from './cylinder-texture.js';
 import {narrowPeriodicTones} from './cylinder-narrow-texture.js';
 import {cylinderCollections,cylinderCatalogue} from './cylinder-catalogue.js';
 import {photoPanoramaCanvas} from './photo-panorama.js';
@@ -26,7 +26,7 @@ export async function cylinderArtwork(design,width=1024,height=341,brightness=0,
  const rgba=ctx.getImageData(0,0,width,height),source=new Uint8Array(width*height);
  for(let i=0;i<source.length;i++)source[i]=Math.round(rgba.data[i*4]*.2126+rgba.data[i*4+1]*.7152+rgba.data[i*4+2]*.0722);
  const processed=design.seamMode==='divider'?dividerTones(source,width,height,brightness):design.seamMode==='narrow'?narrowPeriodicTones(source,width,height,brightness):design.seamMode==='balanced'?balancedPeriodicTones(source,width,height,brightness):periodicTones(source,width,height,brightness);
- const tones=invertCylinderTones(gammaCylinderTones(processed,gamma),invert);
+ const tones=seamMotifTones(invertCylinderTones(gammaCylinderTones(processed,gamma),invert),width,height);
  for(let i=0;i<tones.length;i++){rgba.data[i*4]=rgba.data[i*4+1]=rgba.data[i*4+2]=tones[i];rgba.data[i*4+3]=255;}
  ctx.putImageData(rgba,0,0);return {canvas,tones,width,height,seam:seamMetrics(tones,width,height),clip:cylinderClipFractions(tones)};
 }

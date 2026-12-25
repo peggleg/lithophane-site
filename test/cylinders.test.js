@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 import init from 'manifold-3d/manifold';
 import {cylinderStands,cylinderSettings} from '../src/cylinder-settings.js';
 import {makeCylinder,generateCylinderStand,buildCylinderModel} from '../src/cylinder-geometry.js';
-import {periodicTones,seamMetrics} from '../src/cylinder-texture.js';
+import {periodicTones,seamMetrics,seamMotifTones} from '../src/cylinder-texture.js';
 import {solid3mf,cylinderZip,cylinderOnly,cylinderGuide} from '../src/cylinder-export.js';
 import {stlBytes} from '../src/geometry.js';
 import {printProfile,projectProfile} from '../src/print-profile.js';
@@ -80,6 +80,12 @@ test('built-in solid lid is one watertight print-down mesh that assembles lid-on
 test('periodic image processing has an identical boundary for every row without flattening the landscape',()=>{
  const w=300,h=100,source=Uint8Array.from({length:w*h},(_,i)=>(i*17+Math.floor(i/w)*3)%256);
  for(const b of [-40,0,40]){const tones=periodicTones(source,w,h,b);assert.deepEqual(seamMetrics(tones,w,h),{maximum:0,mean:0});if(!b)assert.ok(new Set(tones.slice(60,240)).size>40);}
+});
+test('every cylinder gets the same narrow raised seam motif without changing the panorama body',()=>{
+ const w=128,h=24,source=Uint8Array.from({length:w*h},(_,i)=>(i*31+Math.floor(i/w)*7)%256),result=seamMotifTones(source,w,h);
+ assert.notStrictEqual(result,source);assert.deepEqual(seamMetrics(result,w,h),{maximum:0,mean:0});
+ for(let y=0;y<h;y++){const at=y*w,base=Math.round((source[at]+source[at+w-1])/2);assert.equal(result[at],Math.max(0,Math.min(255,base+12)));assert.equal(result[at+w-1],result[at]);assert.equal(result[at+1],Math.max(0,Math.min(255,base-8)));assert.equal(result[at+w-2],result[at+1]);assert.deepEqual(result.slice(at+2,at+w-2),source.slice(at+2,at+w-2));}
+ assert.throws(()=>seamMotifTones(new Uint8Array(4),2,2));
 });
 test('complete Bambu projects retain per-part skins and both printer selections',()=>{
  for(const printer of ['a1-mini','256']){const model=buildCylinderModel(m,{printer,stand:'tall-tripod'},new Uint8Array(64*24).fill(128),64,24),archive=files(solid3mf(model)),profile=JSON.parse(archive['Metadata/project_settings.config']);assert.equal(profile.top_shell_layers,'4');assert.equal(profile.bottom_shell_layers,'4');assert.equal(profile.top_shell_thickness,'0');assert.equal(profile.sparse_infill_density,'100%');assert.equal(profile.sparse_infill_pattern,'gyroid');assert.equal(profile.printer_settings_id,projectProfile('cylinder',{printer}).printer_settings_id);assert.match(archive['Metadata/model_settings.config'].toString(),/top_shell_layers" value="3/);assert.match(archive['Metadata/model_settings.config'].toString(),/lithophane-cylinder[\s\S]*sparse_infill_density" value="100%"/);assert.match(archive['3D/3dmodel.model'].toString(),/BambuStudio:3mfVersion/);assert.equal(model.parts.length,5);const zip=files(cylinderZip(model));assert.equal(Object.keys(zip).filter(k=>k.endsWith('.stl')).length,5);assert.equal(JSON.parse(zip['tripod-deck-settings.json']).top_shell_layers,'3');assert.equal(JSON.parse(zip['lithophane-cylinder-settings.json']).sparse_infill_density,'100%');assert.equal(JSON.parse(zip['lithophane-cylinder-settings.json']).sparse_infill_pattern,'gyroid');}

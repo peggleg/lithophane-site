@@ -17,6 +17,22 @@ export function periodicTones(source,width,height,brightness=0,overlapFraction=.
  return out;
 }
 export function balancedPeriodicTones(source,width,height,brightness=0){return periodicTones(source,width,height,brightness,.05);}
+// Give the physical wrap boundary a consistent, very narrow decorative spine.
+// The first and last raster columns are the same line on the closed mesh; two
+// darker shoulders make the line read as an intentional engraved seam detail.
+// This is applied to every cylinder panorama (catalogue and uploaded photos),
+// so no individual artwork needs a hand-painted seam.
+export function seamMotifTones(source,width,height){
+ if(!Number.isInteger(width)||!Number.isInteger(height)||width<8||height<2||source.length!==width*height)throw Error('Invalid cylinder panorama.');
+ const out=source.slice();
+ for(let y=0;y<height;y++){
+  const start=y*width,base=Math.round((source[start]+source[start+width-1])/2);
+  const ridge=Math.max(0,Math.min(255,base+12)),shoulder=Math.max(0,Math.min(255,base-8));
+  out[start]=out[start+width-1]=ridge;
+  out[start+1]=out[start+width-2]=shoulder;
+ }
+ return out;
+}
 export function seamMetrics(tones,width,height){
  let maximum=0,total=0;for(let y=0;y<height;y++){const d=Math.abs(tones[y*width]-tones[y*width+width-1]);maximum=Math.max(maximum,d);total+=d;}
  return {maximum,mean:total/height};
