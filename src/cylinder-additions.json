@@ -5975,5 +5975,137 @@
     "row": 0,
     "rows": 1,
     "orientation": "landscape"
+  },
+  {
+    "id": "newyear-2027-cairo-midnight-2026-12-25",
+    "collection": "newyear-2027",
+    "season": "New Year 2027",
+    "name": "Countdown in Cairo",
+    "asset": "newyear-2027-cairo-midnight-2026-12-25.webp",
+    "dateAdded": "2026-12-25",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "newyear-2027-cape-town-countdown-2026-12-25",
+    "collection": "newyear-2027",
+    "season": "New Year 2027",
+    "name": "New Year at Cape Town Harbour",
+    "asset": "newyear-2027-cape-town-countdown-2026-12-25.webp",
+    "dateAdded": "2026-12-25",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "newyear-2027-clockwork-countdown-2026-12-25",
+    "collection": "newyear-2027",
+    "season": "New Year 2027",
+    "name": "Clockwork Countdown to 2027",
+    "asset": "newyear-2027-clockwork-countdown-2026-12-25.webp",
+    "dateAdded": "2026-12-25",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "newyear-2027-hong-kong-harbour-2026-12-25",
+    "collection": "newyear-2027",
+    "season": "New Year 2027",
+    "name": "Hong Kong Harbour at Midnight",
+    "asset": "newyear-2027-hong-kong-harbour-2026-12-25.webp",
+    "dateAdded": "2026-12-25",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "newyear-2027-london-midnight-2026-12-25",
+    "collection": "newyear-2027",
+    "season": "New Year 2027",
+    "name": "London Rings in 2027",
+    "asset": "newyear-2027-london-midnight-2026-12-25.webp",
+    "dateAdded": "2026-12-25",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "newyear-2027-mexico-city-fiesta-2026-12-25",
+    "collection": "newyear-2027",
+    "season": "New Year 2027",
+    "name": "Mexico City Fiesta for 2027",
+    "asset": "newyear-2027-mexico-city-fiesta-2026-12-25.webp",
+    "dateAdded": "2026-12-25",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "newyear-2027-mumbai-midnight-2026-12-25",
+    "collection": "newyear-2027",
+    "season": "New Year 2027",
+    "name": "Mumbai Midnight Celebration",
+    "asset": "newyear-2027-mumbai-midnight-2026-12-25.webp",
+    "dateAdded": "2026-12-25",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "newyear-2027-times-square-ball-drop-2026-12-25",
+    "collection": "newyear-2027",
+    "season": "New Year 2027",
+    "name": "Times Square Ball Drop 2027",
+    "asset": "newyear-2027-times-square-ball-drop-2026-12-25.webp",
+    "dateAdded": "2026-12-25",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "newyear-2027-paris-eve-2026-12-25",
+    "collection": "newyear-2027",
+    "season": "New Year 2027",
+    "name": "Paris New Year's Eve",
+    "asset": "newyear-2027-paris-eve-2026-12-25.webp",
+    "dateAdded": "2026-12-25",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "newyear-2027-rio-waterfront-2026-12-25",
+    "collection": "newyear-2027",
+    "season": "New Year 2027",
+    "name": "Rio's New Year Waterfront",
+    "asset": "newyear-2027-rio-waterfront-2026-12-25.webp",
+    "dateAdded": "2026-12-25",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "newyear-2027-rome-midnight-2026-12-25",
+    "collection": "newyear-2027",
+    "season": "New Year 2027",
+    "name": "Rome at Midnight",
+    "asset": "newyear-2027-rome-midnight-2026-12-25.webp",
+    "dateAdded": "2026-12-25",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
+  },
+  {
+    "id": "newyear-2027-tokyo-lanterns-2026-12-25",
+    "collection": "newyear-2027",
+    "season": "New Year 2027",
+    "name": "Tokyo Lanterns and New Year Lights",
+    "asset": "newyear-2027-tokyo-lanterns-2026-12-25.webp",
+    "dateAdded": "2026-12-25",
+    "row": 0,
+    "rows": 1,
+    "orientation": "landscape"
   }
 ]
