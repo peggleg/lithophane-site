@@ -51,10 +51,11 @@ function controls(){for(const id of buttons)$(id).disabled=!model||busy;$('panor
 function stop(){clearTimeout(timer);worker?.terminate();worker=null;busy=false;controls();}
 function workerFor(token){const w=new Worker(new URL('./cylinder-worker.js',import.meta.url),{type:'module'});worker=w;w.onerror=()=>{if(token===revision){stop();$('feedback').textContent='Could not build the design. Change a setting to retry.';}};return w;}
 function save(chunks,name,type='application/octet-stream'){const url=URL.createObjectURL(new Blob(chunks,{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
-function drawArt(value,name=design.name){
+function drawArt(value,activeDesign=design){
  const target=$('panorama');target.width=value.width;target.height=value.height;target.getContext('2d').drawImage(value.canvas,0,0);
- const seam=$('seam-preview'),strip=Math.round(value.width*.14);seam.width=strip*2;seam.height=value.height;const ctx=seam.getContext('2d');ctx.drawImage(value.canvas,value.width-strip,0,strip,value.height,0,0,strip,value.height);ctx.drawImage(value.canvas,0,0,strip,value.height,strip,0,strip,value.height);
- $('seam-status').textContent=`${name} · full landscape · 360° wrap · boundary difference ${value.seam.maximum}/255. Expand below to inspect the join.`;
+ const seam=$('seam-preview'),balanced=activeDesign?.seamMode==='balanced',strip=Math.round(value.width*(balanced ? .05 : .14));seam.width=strip*2;seam.height=value.height;const ctx=seam.getContext('2d');ctx.drawImage(value.canvas,value.width-strip,0,strip,value.height,0,0,strip,value.height);ctx.drawImage(value.canvas,0,0,strip,value.height,strip,0,strip,value.height);
+ if(balanced){const x=strip,scale=value.width/1536;ctx.fillStyle='rgba(0,0,0,.68)';ctx.fillRect(x-scale,0,scale*2,value.height);ctx.fillStyle='rgba(255,255,255,.92)';ctx.fillRect(x-scale*.25,0,scale*.5,value.height);}
+ $('seam-status').textContent=`${activeDesign.name} · full landscape · 360° wrap · boundary difference ${value.seam.maximum}/255. Expand below to inspect the join.`;
 }
 function clipNote(clip){
  const parts=[];
@@ -75,7 +76,7 @@ function generate(){
  timer=setTimeout(async()=>{try{
   const {cols,rows}=cylinderImageGrid(settings);
   const [full,grid]=await Promise.all([cylinderArtwork(activeDesign,1536,512,settings.brightness,settings.invert,settings.gamma,photoMode?photos:null,photoWrap,photoAdjustmentsForSlots),cylinderArtwork(activeDesign,cols,rows,settings.brightness,settings.invert,settings.gamma,photoMode?photos:null,photoWrap,photoAdjustmentsForSlots)]);
-  if(token!==revision)return;art=full;drawArt(full,activeDesign.name);
+  if(token!==revision)return;art=full;drawArt(full,activeDesign);
   const w=workerFor(token);w.onmessage=({data})=>{if(token!==revision)return;if(data.error){stop();$('feedback').textContent=data.error;return;}model=data.model;model.previewAzimuth=activeDesign.previewAzimuth;stop();preview?.setModel(model);
    $('dimensions').textContent=`Cylinder: 90 mm diameter × ${settings.height} mm${settings.lid?' · solid top lid':''} · ${cylinderStands.find(s=>s.id===settings.stand).name} · ${model.seatZ} mm elevation`;
    $('assembly-note').textContent=model.note;
