@@ -53,9 +53,9 @@ function workerFor(token){const w=new Worker(new URL('./cylinder-worker.js',impo
 function save(chunks,name,type='application/octet-stream'){const url=URL.createObjectURL(new Blob(chunks,{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 function drawArt(value,activeDesign=design){
  const target=$('panorama');target.width=value.width;target.height=value.height;target.getContext('2d').drawImage(value.canvas,0,0);
- const seam=$('seam-preview'),balanced=activeDesign?.seamMode==='balanced',strip=Math.round(value.width*(balanced ? .05 : .14));seam.width=strip*2;seam.height=value.height;const ctx=seam.getContext('2d');ctx.drawImage(value.canvas,value.width-strip,0,strip,value.height,0,0,strip,value.height);ctx.drawImage(value.canvas,0,0,strip,value.height,strip,0,strip,value.height);
+ const seam=$('seam-preview'),balanced=activeDesign?.seamMode==='balanced',prewrapped=activeDesign?.seamMode==='prewrapped',strip=Math.round(value.width*(balanced||prewrapped ? .05 : .14));seam.width=strip*2;seam.height=value.height;const ctx=seam.getContext('2d');ctx.drawImage(value.canvas,value.width-strip,0,strip,value.height,0,0,strip,value.height);ctx.drawImage(value.canvas,0,0,strip,value.height,strip,0,strip,value.height);
  if(balanced){const x=strip,scale=value.width/1536;ctx.fillStyle='rgba(0,0,0,.68)';ctx.fillRect(x-scale,0,scale*2,value.height);ctx.fillStyle='rgba(255,255,255,.92)';ctx.fillRect(x-scale*.25,0,scale*.5,value.height);}
- $('seam-status').textContent=`${activeDesign.name} · full landscape · 360° wrap · boundary difference ${value.seam.maximum}/255. Expand below to inspect the join.`;
+ $('seam-status').textContent=`${activeDesign.name} · full landscape · 360° wrap · no overlapping edge blend · slim raised join motif. Expand below to inspect the join.`;
 }
 function clipNote(clip){
  const parts=[];

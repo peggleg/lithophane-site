@@ -17,6 +17,26 @@ export function periodicTones(source,width,height,brightness=0,overlapFraction=.
  return out;
 }
 export function balancedPeriodicTones(source,width,height,brightness=0){return periodicTones(source,width,height,brightness,.05);}
+// Pick a vertical cut through the existing panorama where adjacent columns
+// differ least. Rotating to this cut preserves one copy of every feature and
+// avoids the doubled shadows caused by crossfading two busy edge strips.
+export function leastChangeSeamCut(source,width,height){
+ if(!Number.isInteger(width)||!Number.isInteger(height)||width<8||height<2||source.length!==width*height)throw Error('Invalid cylinder panorama.');
+ let bestCut=1,bestScore=Infinity;
+ for(let cut=1;cut<width;cut++){
+  let total=0,maximum=0;
+  for(let y=0;y<height;y++){const delta=Math.abs(source[y*width+cut]-source[y*width+cut-1]);total+=delta;maximum=Math.max(maximum,delta);}
+  const score=total/height+maximum*.25;
+  if(score<bestScore){bestScore=score;bestCut=cut;}
+ }
+ return bestCut;
+}
+export function rotateToLeastChangeSeam(source,width,height,cut=leastChangeSeamCut(source,width,height)){
+ if(!Number.isInteger(width)||!Number.isInteger(height)||width<8||height<2||source.length!==width*height||!Number.isInteger(cut)||cut<1||cut>=width)throw Error('Invalid cylinder panorama.');
+ const out=new Uint8Array(source.length);
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++)out[y*width+x]=source[y*width+(cut+x)%width];
+ return out;
+}
 // Give the physical wrap boundary a consistent, very narrow decorative spine.
 // The first and last raster columns are the same line on the closed mesh; two
 // darker shoulders make the line read as an intentional engraved seam detail.

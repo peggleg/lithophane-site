@@ -25,7 +25,7 @@ export async function cylinderArtwork(design,width=1024,height=341,brightness=0,
  const ctx=canvas.getContext('2d',{willReadFrequently:true});
  const rgba=ctx.getImageData(0,0,width,height),source=new Uint8Array(width*height);
  for(let i=0;i<source.length;i++)source[i]=Math.round(rgba.data[i*4]*.2126+rgba.data[i*4+1]*.7152+rgba.data[i*4+2]*.0722);
- const processed=design.seamMode==='divider'?dividerTones(source,width,height,brightness):design.seamMode==='narrow'?narrowPeriodicTones(source,width,height,brightness):design.seamMode==='balanced'?balancedPeriodicTones(source,width,height,brightness):periodicTones(source,width,height,brightness);
+ const processed=design.seamMode==='prewrapped'?Uint8Array.from(source,t=>Math.max(0,Math.min(255,Math.round(t+brightness*2.55)))):design.seamMode==='divider'?dividerTones(source,width,height,brightness):design.seamMode==='narrow'?narrowPeriodicTones(source,width,height,brightness):design.seamMode==='balanced'?balancedPeriodicTones(source,width,height,brightness):periodicTones(source,width,height,brightness);
  const tones=seamMotifTones(invertCylinderTones(gammaCylinderTones(processed,gamma),invert),width,height);
  for(let i=0;i<tones.length;i++){rgba.data[i*4]=rgba.data[i*4+1]=rgba.data[i*4+2]=tones[i];rgba.data[i*4+3]=255;}
  ctx.putImageData(rgba,0,0);return {canvas,tones,width,height,seam:seamMetrics(tones,width,height),clip:cylinderClipFractions(tones)};
